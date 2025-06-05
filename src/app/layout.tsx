@@ -15,11 +15,8 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "SCOPE Research Portal",
+  title: "Faculty Slot Management",
   description: "Book and manage faculty time slots",
-  icons: {
-    icon: "/icon.svg",
-  },
 };
 
 export default function RootLayout({
@@ -29,10 +26,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn(montserrat.className, "min-h-screen flex flex-col")}>
+      <body className={cn(montserrat.className)}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
@@ -40,7 +37,7 @@ export default function RootLayout({
             <AdminProvider>
               <AuthGuard>
                 <Header />
-                <main className="flex-grow flex flex-col">{children}</main>
+                <div className="pt-8">{children}</div>
                 <Toaster />
               </AuthGuard>
             </AdminProvider>
