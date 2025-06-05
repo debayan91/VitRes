@@ -1,5 +1,4 @@
-# Firebase Studio
+# Next.js Starter App
 
-This is a NextJS starter in Firebase Studio.
-
-To get started, take a look at src/app/page.tsx.
+This is a new Next.js project.
+# Faculty-Slot-Management
