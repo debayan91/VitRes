@@ -91,20 +91,26 @@ export function Header() {
   };
 
   const navButtons = [
-    { name: "Documents for DCM", icon: FileText },
-    { name: "Monthly Target", icon: Target },
-    { name: "Claim documents", icon: FilePlus },
-    { name: "Slot booking for DCM", icon: CalendarCheck },
+    { name: "Documents for DCM", icon: FileText, href: "/documents-for-dcm" },
+    { name: "Monthly Target", icon: Target, href: "/monthly-target" },
+    { name: "Claim documents", icon: FilePlus, href: "/claim-documents" },
+    { name: "Slot booking for DCM", icon: CalendarCheck, href: "/slot-booking-for-dcm" },
   ];
+  
+  const isLoginPage = pathname === '/' && !user;
 
   return (
     <header className="sticky top-0 z-50 w-full bg-background/50 backdrop-blur-xl">
       {/* Main Header */}
-      <div className="container flex h-20 max-w-screen-2xl items-center">
-        <div className="mr-4 flex items-center">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Image src="/unnamed.png" alt="Logo" width={32} height={32} className="dark:hidden filter grayscale invert" />
-            <Image src="/unnamed.png" alt="Logo" width={32} height={32} className="hidden dark:block filter grayscale brightness-200" />
+      <div className="container flex h-[15vh] max-w-screen-2xl items-center">
+        <div className="mr-4 flex">
+          <Link href="/" className="mr-6 flex items-center space-x-4">
+            <div>
+                <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="dark:hidden object-contain" />
+                <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="hidden dark:block filter grayscale brightness-[900%] object-contain" />
+            </div>
+            <div className="border-r border-border/50 h-10"></div>
+            <span className="text-2xl font-light text-primary whitespace-nowrap">SCOPE Research Portal</span>
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-4">
@@ -184,7 +190,7 @@ export function Header() {
                 </DropdownMenuContent>
               </DropdownMenu>
             </>
-          ) : !isAdmin && (
+          ) : !isAdmin && !isLoginPage && (
             <div className="flex items-center gap-2">
               <Button variant="outline" asChild>
                 <Link href="/admin/auth">
@@ -197,22 +203,26 @@ export function Header() {
         </div>
       </div>
       {/* Secondary Navbar */}
-      <nav className="border-b border-border/40">
-        <div className="container flex h-12 max-w-screen-2xl items-center justify-between">
-            <div className="flex items-center space-x-2">
-                {navButtons.map((button) => (
-                    <Button key={button.name} variant="ghost" size="sm" className={cn("h-8 no-shadow", {"bg-transparent": true})}>
-                        <button.icon className="mr-2 h-4 w-4"/>
-                        {button.name}
+      {!isLoginPage && (
+        <nav className="border-b border-border/40">
+          <div className="container flex h-12 max-w-screen-2xl items-center justify-between">
+              <div className="flex items-center space-x-2">
+                  {navButtons.map((button) => (
+                    <Button key={button.name} variant="ghost" size="sm" className={cn("h-8 no-shadow", {"bg-transparent": true})} asChild>
+                      <Link href={button.href}>
+                          <button.icon className="mr-2 h-4 w-4"/>
+                          {button.name}
+                      </Link>
                     </Button>
-                ))}
-            </div>
-            <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input placeholder="Search..." className="pl-9 h-8 w-48 md:w-64 no-shadow" />
-            </div>
-        </div>
-      </nav>
+                  ))}
+              </div>
+              <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input placeholder="Search..." className="pl-9 h-8 w-48 md:w-64 no-shadow" />
+              </div>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
