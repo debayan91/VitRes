@@ -20,13 +20,16 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { createFacultyProfile } from "@/firebase/firestore/user-profiles";
 import { Loader2 } from "lucide-react";
 
-export default function LoginForm() {
+interface LoginFormProps {
+  toggleForm: () => void;
+}
+
+export default function LoginForm({ toggleForm }: LoginFormProps) {
   const auth = useAuth();
   const firestore = useFirestore();
   const router = useRouter();
@@ -151,9 +154,9 @@ export default function LoginForm() {
         <CardFooter className="flex flex-col">
           <div className="mt-4 text-center text-sm">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="underline">
+            <button type="button" onClick={toggleForm} className="underline">
               Sign up
-            </Link>
+            </button>
           </div>
         </CardFooter>
       </form>
