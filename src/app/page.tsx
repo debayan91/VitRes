@@ -2,51 +2,56 @@
 "use client";
 
 import { useUser } from "@/firebase";
-import CourseRegistration from "@/components/course-registration";
-import LoginForm from "@/components/login-form";
+import AuthForm from "@/components/auth-form";
 import { Loader2 } from "lucide-react";
-import { BookOpenCheck } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Home() {
-  const { user, loading } = useUser();
+  const { user, loading, isAuthorized } = useUser();
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen -mt-24">
+      <div className="flex items-center justify-center flex-grow">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
       </div>
     );
   }
 
-  if (!user) {
+  // If user is logged in and authorized, show the welcome page.
+  if (user && isAuthorized) {
     return (
-      <main className="flex-grow flex items-center justify-center -mt-24">
-        <div className="container mx-auto p-4">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="flex pt-[20%] flex-col items-center justify-center">
-              <LoginForm />
-            </div>
-            <div className="hidden md:flex flex-col items-start text-left">
-               <BookOpenCheck className="h-16 w-16 text-primary mb-4" />
-              <h1 className="text-4xl font-bold tracking-tight mb-4">
-                Welcome to the Faculty Slot Management Portal
-              </h1>
-              <p className="text-lg text-muted-foreground">
-                Please sign in to manage your course schedules, book available slots, and view your timetable.
-              </p>
-               <p className="text-lg text-muted-foreground mt-4">
-                This portal provides a centralized system for faculty members to seamlessly coordinate their teaching responsibilities.
-              </p>
-            </div>
-          </div>
-        </div>
+      <main className="flex-grow flex items-center justify-center p-4">
+        <Card className="w-full max-w-lg text-center">
+            <CardHeader>
+                <CardTitle className="text-3xl">Welcome to the SCOPE Research Portal</CardTitle>
+                <CardDescription>
+                    Hello, {user.displayName || user.email}!
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <p className="text-muted-foreground">
+                    You can manage schedules and book slots using the navigation options above.
+                </p>
+            </CardContent>
+        </Card>
       </main>
     );
   }
 
+  // If user is not logged in, show the AuthForm.
+  if (!user) {
+     return (
+      <main className="flex-grow flex items-center justify-center p-4">
+        <AuthForm />
+      </main>
+    );
+  }
+
+  // This covers the case where a user is logged in but not authorized.
+  // The AuthGuard will handle the redirect to the /unauthorized page.
   return (
-    <main className="flex flex-col items-center justify-start p-4 md:p-8">
-      <CourseRegistration />
-    </main>
+     <div className="flex items-center justify-center flex-grow">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
   );
 }
