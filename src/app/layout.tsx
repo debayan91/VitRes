@@ -1,22 +1,25 @@
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/toaster';
+import { cn } from '@/lib/utils';
+import { Header } from '@/components/header';
+import { FirebaseClientProvider } from '@/firebase';
+import { AdminProvider } from '@/context/AdminProvider';
+import { AuthGuard } from '@/components/auth-guard';
 
-import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "@/components/ui/toaster";
-import { cn } from "@/lib/utils";
-import { Header } from "@/components/header";
-import { FirebaseClientProvider } from "@/firebase";
-import { AdminProvider } from "@/context/AdminProvider";
-import { AuthGuard } from "@/components/auth-guard";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-sans',
 });
 
 export const metadata: Metadata = {
-  title: "Faculty Slot Management",
-  description: "Book and manage faculty time slots",
+  title: 'SCOPE Research Portal',
+  description: 'Book and manage faculty time slots',
+  icons: {
+    icon: '/icon.svg',
+  },
 };
 
 export default function RootLayout({
@@ -25,11 +28,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={cn(montserrat.className)}>
+    <html lang='en' suppressHydrationWarning>
+      <body
+        className={cn(inter.className, 'min-h-screen flex flex-col bg-background text-foreground')}
+      >
         <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
+          attribute='class'
+          defaultTheme='light'
           enableSystem
           disableTransitionOnChange
         >
@@ -37,7 +42,7 @@ export default function RootLayout({
             <AdminProvider>
               <AuthGuard>
                 <Header />
-                <div className="pt-8">{children}</div>
+                <main className='flex-grow flex flex-col'>{children}</main>
                 <Toaster />
               </AuthGuard>
             </AdminProvider>

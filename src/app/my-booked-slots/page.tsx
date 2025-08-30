@@ -1,121 +1,120 @@
-
 'use client';
 
 import { useMemo } from 'react';
-import { useUser, useFirestore } from '@/firebase';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Loader2, CalendarOff, PartyPopper } from 'lucide-react';
-import Link from 'next/link';
+import { useUser } from '@/firebase/auth/use-user';
+import { useFirestore } from '@/firebase';
 import { useCollection } from 'react-firebase-hooks/firestore';
-import { collection, query, where } from 'firebase/firestore';
-import type { Slot } from '@/lib/types';
+import { collection, query, where, Timestamp } from 'firebase/firestore';
 import { format } from 'date-fns';
-import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { cancelBooking } from '@/firebase/firestore/slot-booking';
+import type { Slot } from '@/lib/types';
 
-const SlotCard = ({ slot }: { slot: Slot }) => {
-  const firestore = useFirestore();
-  const { user } = useUser();
-  const { toast } = useToast();
-
-  const handleCancel = async () => {
-    if (!user || !user.uid || !slot.id) return;
-    const isConfirmed = confirm(`Are you sure you want to cancel your booking for "${slot.course_name}"?`);
-    if (isConfirmed) {
-        try {
-            await cancelBooking(firestore, slot.id, user.uid);
-            toast({ title: 'Booking Cancelled', description: 'Your slot has been successfully cancelled.'});
-        } catch (error: any) {
-            toast({ variant: 'destructive', title: 'Cancellation Failed', description: error.message });
-        }
-    }
-  };
-
-  return (
-    <div className="border p-4 rounded-lg flex justify-between items-center">
-      <div>
-        <p className="font-semibold text-lg">{slot.course_name || <span className="text-muted-foreground italic">Unnamed Slot</span>}</p>
-        <p className="text-muted-foreground">
-          <span className="font-mono text-xs mr-2">{slot.slot_code}</span>
-          {format(new Date((slot.slot_datetime as any).toDate()), 'eeee, MMMM do, yyyy @ p')}
-        </p>
-        {slot.room_number && <p className="text-sm">Room: {slot.room_number}</p>}
-      </div>
-      <Button variant="destructive" size="sm" onClick={handleCancel}>Cancel</Button>
-    </div>
-  );
-}
-
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Loader2, Trash2, Calendar, Clock, ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 
 export default function MyBookedSlotsPage() {
   const { user, loading: userLoading } = useUser();
   const firestore = useFirestore();
-  
-  const slotsQuery = useMemo(() => {
-    if (!firestore || !user?.uid) return null;
+  const { toast } = useToast();
+
+  const bookedSlotsQuery = useMemo(() => {
+    if (!firestore || !user) return null;
     return query(
-        collection(firestore, 'slots'),
-        where('booked_by', '==', user.uid)
+      collection(firestore, 'slots'),
+      where('booked_by', '==', user.uid),
+      where('slot_datetime', '>=', Timestamp.now()),
     );
   }, [firestore, user]);
 
-  const [slotsSnapshot, slotsLoading] = useCollection(slotsQuery);
+  const [bookedSlotsSnapshot, bookedSlotsLoading] = useCollection(bookedSlotsQuery);
 
-  const bookedSlots: Slot[] = useMemo(() => {
-    if (!slotsSnapshot) return [];
-    return slotsSnapshot.docs
-      .map(doc => ({ id: doc.id, ...doc.data() } as Slot))
-      .sort((a, b) => (a.slot_datetime as any).toMillis() - (b.slot_datetime as any).toMillis());
-  }, [slotsSnapshot]);
+  const mySlots: Slot[] = useMemo(() => {
+    if (!bookedSlotsSnapshot) return [];
+    return bookedSlotsSnapshot.docs
+      .map((doc) => ({ id: doc.id, ...doc.data() }) as Slot)
+      .sort((a, b) => a.slot_datetime.toDate().getTime() - b.slot_datetime.toDate().getTime());
+  }, [bookedSlotsSnapshot]);
 
-  if (userLoading || slotsLoading) {
+  const handleCancelBooking = async (slotId: string) => {
+    if (!firestore) return;
+    if (!confirm('Are you sure you want to cancel this booking?')) return;
+
+    try {
+      await cancelBooking(firestore, slotId);
+      toast({ title: 'Cancelled', description: 'Your slot has been cancelled.' });
+    } catch (error: any) {
+      toast({ title: 'Failed', description: error.message, variant: 'destructive' });
+    }
+  };
+
+  if (userLoading || bookedSlotsLoading) {
     return (
-      <div className="flex items-center justify-center h-screen -mt-24">
-        <Loader2 className="h-12 w-12 animate-spin text-primary" />
-      </div>
-    );
-  }
-
-  if (!user) {
-    return (
-      <div className="flex justify-center items-center h-screen -mt-24">
-        <Card className="w-full max-w-md text-center">
-          <CardHeader>
-            <CardTitle>Access Denied</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p>You must be logged in to view your booked slots.</p>
-            <Link href="/" className="text-primary underline mt-4 inline-block">
-              Go to Login
-            </Link>
-          </CardContent>
-        </Card>
+      <div className='flex justify-center items-center h-64'>
+        <Loader2 className='h-8 w-8 animate-spin text-muted-foreground' />
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto p-4 md:p-8">
+    <div className='container mx-auto p-4 md:p-8 animate-fade-in space-y-6'>
+      <div className='flex items-center gap-3'>
+        <Button asChild variant='ghost' size='icon' className='h-8 w-8'>
+          <Link href='/slot-booking-for-dcm'>
+            <ArrowLeft className='h-4 w-4' />
+          </Link>
+        </Button>
+        <div>
+          <h1 className='text-2xl font-bold tracking-tight'>My Bookings</h1>
+          <p className='text-sm text-muted-foreground'>Manage your upcoming appointments.</p>
+        </div>
+      </div>
+
       <Card>
         <CardHeader>
-          <CardTitle>My Booked Slots ({bookedSlots.length})</CardTitle>
+          <CardTitle className='text-sm font-medium'>Upcoming Sessions</CardTitle>
         </CardHeader>
         <CardContent>
-          {bookedSlots.length > 0 ? (
-             <div className="space-y-4">
-              {bookedSlots.map(slot => <SlotCard key={slot.id} slot={slot} />)}
+          {mySlots.length === 0 ? (
+            <div className='flex flex-col items-center justify-center py-12 text-center'>
+              <Calendar className='h-10 w-10 text-muted-foreground/50 mb-3' />
+              <h3 className='font-medium'>No Bookings Found</h3>
+              <p className='text-sm text-muted-foreground mt-1 max-w-xs'>
+                You don't have any upcoming slots scheduled.
+              </p>
+              <Button asChild className='mt-4'>
+                <Link href='/slot-booking-for-dcm'>Book a Slot</Link>
+              </Button>
             </div>
           ) : (
-            <div className="text-center py-16">
-              <PartyPopper className="h-16 w-16 text-primary mx-auto mb-4" />
-              <h3 className="text-xl font-semibold">No Booked Slots</h3>
-              <p className="text-muted-foreground mt-2">
-                You haven't booked any slots yet. Why not find one?
-              </p>
-              <Button asChild className="mt-4">
-                <Link href="/">Book a Slot</Link>
-              </Button>
+            <div className='space-y-2'>
+              {mySlots.map((slot) => (
+                <div
+                  key={slot.id}
+                  className='flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 rounded-lg border hover:bg-secondary/50 transition-colors'
+                >
+                  <div>
+                    <h4 className='font-medium'>{slot.course_name || 'Meeting Session'}</h4>
+                    <div className='flex items-center gap-3 text-sm text-muted-foreground mt-1'>
+                      <span className='flex items-center'>
+                        <Clock className='mr-1 h-3 w-3' />
+                        {format(slot.slot_datetime.toDate(), 'PPP p')}
+                      </span>
+                      {slot.room_number && <span>Room {slot.room_number}</span>}
+                    </div>
+                  </div>
+                  <Button
+                    variant='outline'
+                    size='sm'
+                    className='mt-3 sm:mt-0 text-destructive hover:bg-destructive/10 hover:text-destructive border-destructive/30'
+                    onClick={() => handleCancelBooking(slot.id)}
+                  >
+                    <Trash2 className='mr-1 h-3 w-3' /> Cancel
+                  </Button>
+                </div>
+              ))}
             </div>
           )}
         </CardContent>
