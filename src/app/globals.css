@@ -4,101 +4,95 @@
 
 @layer base {
   :root {
-    --background: 0 0% 0%; /* Black */
+    --background: 210 10% 9%; /* Near-black */
     --foreground: 210 40% 98%;
 
-    --card-hsl: 224 15% 11%;
-    --card: hsla(var(--card-hsl) / 0.5);
+    --card: 210 10% 9%;
     --card-foreground: 210 40% 98%;
 
-    --popover-hsl: 224 15% 11%;
-    --popover: hsla(var(--popover-hsl) / 0.5);
+    --popover: 210 10% 9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 142 76% 36%; /* Green */
+    --primary: 158 64% 37%; /* Supabase Green */
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 224 15% 15%;
+    --secondary: 210 10% 13%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 224 15% 15%;
-    --muted-foreground: 210 40% 60%;
+    --muted: 210 10% 13%;
+    --muted-foreground: 210 40% 60%; /* Lighter gray for muted text */
 
-    --accent: 142 76% 36%; /* Green */
+    --accent: 158 64% 37%; /* Using green for accent */
     --accent-foreground: 210 40% 98%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 142 76% 46%;
+    --border: 210 10% 20%;
+    --input: 210 10% 11%;
+    --ring: 158 64% 37%;
 
-    --radius: 0.2rem;
+    --radius: 0.5rem;
   }
 
   .dark {
-    --background: 0 0% 0%; /* Black */
+    --background: 210 10% 9%; /* Near-black */
     --foreground: 210 40% 98%;
 
-    --card-hsl: 224 15% 11%;
-    --card: hsla(var(--card-hsl) / 0.5);
+    --card: 210 10% 9%;
     --card-foreground: 210 40% 98%;
 
-    --popover-hsl: 224 15% 11%;
-    --popover: hsla(var(--popover-hsl) / 0.5);
+    --popover: 210 10% 9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 142 76% 36%; /* Green */
+    --primary: 158 64% 37%; /* Supabase Green */
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 224 15% 15%;
+    --secondary: 210 10% 13%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 224 15% 15%;
-    --muted-foreground: 210 40% 60%;
+    --muted: 210 10% 13%;
+    --muted-foreground: 210 40% 60%; /* Lighter gray for muted text */
 
-    --accent: 142 76% 36%; /* Green */
+    --accent: 158 64% 37%; /* Using green for accent */
     --accent-foreground: 210 40% 98%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 142 76% 46%;
+    --border: 210 10% 20%;
+    --input: 210 10% 11%;
+    --ring: 158 64% 37%;
   }
 
   html.light {
-    --background: 0 0% 100%;
-    --foreground: 224 15% 8%;
+    --background: 210 20% 98%; /* Light Mode Background */
+    --foreground: 210 10% 13%;
 
-    --card-hsl: 0 0% 96%;
-    --card: hsla(var(--card-hsl) / 0.6);
-    --card-foreground: 224 15% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 10% 13%;
 
-    --popover-hsl: 0 0% 100%;
-    --popover: hsla(var(--popover-hsl) / 0.6);
-    --popover-foreground: 224 15% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 13%;
 
-    --primary: 142 76% 36%;
+    --primary: 158 64% 37%; /* Supabase Green */
     --primary-foreground: 210 40% 98%;
     
-    --secondary: 0 0% 94%;
-    --secondary-foreground: 224 15% 8%;
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 210 10% 13%;
 
-    --muted: 0 0% 94%;
-    --muted-foreground: 224 15% 40%;
+    --muted: 210 20% 94%;
+    --muted-foreground: 210 10% 40%;
 
-    --accent: 142 76% 36%;
+    --accent: 158 64% 37%; /* Using green for accent */
     --accent-foreground: 210 40% 98%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 142 76% 36%;
+    --border: 210 20% 87%;
+    --input: 0 0% 100%;
+    --ring: 158 64% 37%;
   }
 }
 
@@ -109,89 +103,10 @@
   body {
     @apply bg-background text-foreground;
   }
-
-  .dark body {
-    background-image: radial-gradient(hsl(var(--accent) / 0.5) 1px, transparent 1px);
-    background-size: 32px 32px;
-  }
-  
-  html.light body {
-    background-image: radial-gradient(hsl(var(--primary) / 0.35) 1px, transparent 1px);
-    background-size: 32px 32px;
-  }
-}
-
-/* Glassmorphism styles */
-@layer components {
-  .glass-effect {
-    @apply bg-card/50 backdrop-blur-lg border shadow-lg rounded-sm;
-    box-shadow: 0 0 20px 0 hsla(var(--primary) / 0.3);
-  }
-
-  /* Apply effect to ShadCN components */
-  .card, .dialog-content, .popover-content, .sheet-content, .alert-dialog-content, .toast, .hover-card-content, .dropdown-menu-content, .menubar-content, .context-menu-content {
-    @apply glass-effect;
-  }
-  
-  .card-container {
-    @apply text-card-foreground p-6 glass-effect;
-  }
-
-  .button, .input, .textarea, .select-trigger {
-    @apply glass-effect bg-transparent border-border;
-  }
-
-  .button:hover:not(:disabled) {
-     box-shadow: 0 0 30px 0 hsla(var(--primary) / 0.5);
-  }
-
-  .tabs-list {
-    @apply bg-transparent backdrop-blur-sm border rounded-sm;
-  }
-  
-  .tabs-trigger[data-state=active] {
-     @apply glass-effect;
-  }
-}
-
-.main-heading {
-  @apply text-3xl font-bold tracking-tight mb-2;
-}
-
-.sub-heading {
-  @apply text-lg text-muted-foreground mb-6;
 }
 
 .gradient-text {
   @apply text-primary;
-}
-
-.text-light {
-  @apply text-muted-foreground;
-}
-
-.font-medium-theme {
-  @apply font-medium;
-}
-
-.text-normal {
-  @apply text-foreground;
-}
-
-.course-card {
-  @apply border p-4 text-left transition-colors hover:bg-muted/30 rounded-sm;
-}
-
-.section-divider {
-  @apply mt-8 pt-6 border-t;
-}
-
-.section-heading {
-  @apply text-2xl font-semibold mb-2;
-}
-
-.slot-button {
-  @apply justify-center;
 }
 
 .supabase-button {
@@ -219,9 +134,4 @@
 }
 .button-selected:hover {
   @apply bg-primary/90 transform-none;
-}
-
-.no-shadow, .no-shadow:hover {
-  @apply shadow-none;
-  box-shadow: none !important;
 }

@@ -1,22 +1,17 @@
-
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Roboto } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
-import { cn } from "@/lib/utils";
-import { Header } from "@/components/header";
-import { FirebaseClientProvider } from "@/firebase";
-import { AdminProvider } from "@/context/AdminProvider";
-import { AuthGuard } from "@/components/auth-guard";
 
-const montserrat = Montserrat({
+const roboto = Roboto({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Faculty Slot Management",
-  description: "Book and manage faculty time slots",
+  title: "Faculty Course Registration",
+  description: "Register for new courses",
 };
 
 export default function RootLayout({
@@ -26,22 +21,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn(montserrat.className)}>
+      <body className={roboto.className}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          <FirebaseClientProvider>
-            <AdminProvider>
-              <AuthGuard>
-                <Header />
-                <div className="pt-8">{children}</div>
-                <Toaster />
-              </AuthGuard>
-            </AdminProvider>
-          </FirebaseClientProvider>
+          {children}
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

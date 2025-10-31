@@ -1,192 +1,255 @@
-
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import type { Slot } from "@/lib/types";
+import React, { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon, CheckCircle, Loader2 } from "lucide-react";
-import { useFirestore, useUser } from "@/firebase";
-import Link from "next/link";
-import { collection, query, where, Timestamp, orderBy } from "firebase/firestore";
-import { useCollection } from 'react-firebase-hooks/firestore';
-import { bookSlot } from "@/firebase/firestore/slot-booking";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { format, startOfDay } from 'date-fns';
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar } from "@/components/ui/calendar";
+import { ThemeToggle } from "./theme-toggle";
+import { CheckCircle } from "lucide-react";
 
-function SlotCard({ slot, onBook, isBookedByOther, facultyName }: { slot: Slot, onBook: (slot: Slot) => void, isBookedByOther: boolean, facultyName: string | null }) {
-    return (
-        <div className="course-card flex flex-col sm:flex-row justify-between sm:items-center p-4">
-            <div>
-                 <h3 className="font-medium-theme text-lg text-normal">{slot.course_name || <span className="text-muted-foreground italic">Unnamed Slot</span>}</h3>
-                <p className="text-light text-sm mt-1">
-                    <span className="font-mono text-xs text-muted-foreground mr-2">{slot.slot_code}</span>
-                    {format(new Date((slot.slot_datetime as any).toDate()), 'p')}
-                    {slot.room_number && ` - Room: ${slot.room_number}`}
-                </p>
-                 {isBookedByOther && facultyName && (
-                    <p className="text-xs text-destructive mt-1">Booked by {facultyName}</p>
-                )}
-            </div>
-            <Button 
-                onClick={() => onBook(slot)} 
-                disabled={isBookedByOther}
-                className="mt-2 sm:mt-0"
-                size="sm"
-            >
-                {isBookedByOther ? 'Booked' : 'Book Slot'}
-            </Button>
-        </div>
-    )
-}
+// --- Mock Data ---
+const MOCK_USER_EMAIL = "jane.doe@university.edu";
 
-export default function CourseRegistration() {
-  const { user, faculty, loading: userLoading } = useUser();
-  const firestore = useFirestore();
+const MOCK_COURSES = [
+  { id: "C1", name: "Advanced Pedagogy", description: "A deep dive into modern teaching methods." },
+  { id: "C2", name: "Digital Learning Tools", description: "Master tools for online education." },
+  { id: "C3", name: "AI in the Classroom", description: "Integrating generative AI responsibly." }
+];
+
+const MOCK_SLOTS_DATA = {
+  "C1": [
+    { id: "S1", time: "Mon, Oct 30 @ 10:00 AM", isBooked: false },
+    { id: "S2", time: "Mon, Oct 30 @ 02:00 PM", isBooked: true },
+    { id: "S3", time: "Tue, Oct 31 @ 10:00 AM", isBooked: false },
+    { id: "S9", time: "Tue, Oct 31 @ 11:00 AM", isBooked: false },
+  ],
+  "C2": [
+    { id: "S4", time: "Wed, Nov 1 @ 09:00 AM", isBooked: false },
+    { id: "S5", time: "Wed, Nov 1 @ 11:00 AM", isBooked: false },
+    { id: "S10", time: "Thu, Nov 2 @ 09:00 AM", isBooked: false },
+  ],
+  "C3": [
+    { id: "S6", time: "Mon, Oct 30 @ 04:00 PM", isBooked: true },
+    { id: "S7", time: "Tue, Oct 31 @ 04:00 PM", isBooked: true },
+    { id: "S8", time: "Wed, Nov 1 @ 04:00 PM", isBooked: false },
+  ]
+};
+
+// --- Type Definitions ---
+type User = { empId: string; name: string; email: string };
+type Course = typeof MOCK_COURSES[0];
+type Slot = { id: string; time: string; isBooked: boolean };
+type View = "verification" | "courseSelection" | "daySelection" | "slotSelection" | "confirmation";
+
+export function CourseRegistration() {
   const { toast } = useToast();
 
-  const [date, setDate] = useState<Date | undefined>(new Date());
-  const [isLoading, setIsLoading] = useState(false);
+  const [view, setView] = useState<View>("verification");
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
+  const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
 
-  // This query is now aligned with the admin page's query for consistency
-  const slotsQuery = useMemo(() => {
-    if (!firestore || !date) return null;
-    const start = startOfDay(date);
-    const end = new Date(start);
-    end.setHours(23, 59, 59, 999);
+  const [empId, setEmpId] = useState("E-1001");
+  const [fullName, setFullName] = useState("Dr. Jane Doe");
+  const [errorMessage, setErrorMessage] = useState("");
+  
+  // State for booked slots
+  const [mockSlots, setMockSlots] = useState(MOCK_SLOTS_DATA);
 
-    return query(
-      collection(firestore, 'slots'),
-      where('slot_datetime', '>=', Timestamp.fromDate(start)),
-      where('slot_datetime', '<=', Timestamp.fromDate(end))
-    );
-  }, [firestore, date]);
-
-  const [slotsSnapshot, slotsLoading, slotsError] = useCollection(slotsQuery);
-
-  // This performs the client-side filtering as per your suggestion
-  const availableSlots: Slot[] = useMemo(() => {
-    if (!slotsSnapshot) return [];
-    return slotsSnapshot.docs
-        .map(doc => ({ id: doc.id, ...doc.data() } as Slot))
-        .filter(slot => slot.is_bookable)
-        .sort((a, b) => (a.slot_datetime as any).toMillis() - (b.slot_datetime as any).toMillis());
-  }, [slotsSnapshot]);
-
-  useEffect(() => {
-    if(slotsError) {
-      console.error("Error fetching available slots:", slotsError);
-      // This toast is helpful for debugging index issues.
-      toast({ variant: 'destructive', title: 'Error', description: 'Could not fetch available slots. An index might be required.' });
+  const handleVerification = (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage("");
+    if (!empId || !fullName) {
+      setErrorMessage("Please enter both fields.");
+      return;
     }
-  }, [slotsError, toast]);
+    const user = { empId, name: fullName, email: MOCK_USER_EMAIL };
+    setCurrentUser(user);
+    setView("courseSelection");
+  };
 
+  const handleCourseSelect = (course: Course) => {
+    setSelectedCourse(course);
+    setSelectedDay(null); // Reset day selection
+    setSelectedSlot(null);
+    setView("daySelection");
+  };
 
-  const handleBookSlot = async (slot: Slot) => {
-    if (!faculty || !user) {
-        toast({ variant: 'destructive', title: 'Error', description: 'You must be logged in as a faculty member to book a slot.' });
-        return;
-    }
-    const formattedTime = format(new Date((slot.slot_datetime as any).toDate()), 'p');
-    const isConfirmed = confirm(
-      `Confirm booking for ${slot.course_name || 'this slot'} at ${formattedTime}?`
-    );
-    if (isConfirmed) {
-      setIsLoading(true);
-      try {
-        await bookSlot(firestore, slot.id, user.uid, faculty.name);
-        toast({ title: 'Slot Booked!', description: `You have successfully booked ${slot.course_name}.` });
-      } catch (error: any)
-      {
-        console.error("Failed to book slot:", error);
-        toast({ variant: 'destructive', title: 'Booking Failed', description: error.message });
-      } finally {
-        setIsLoading(false);
-      }
+  const handleDaySelect = (day: string) => {
+    setSelectedDay(day);
+    setSelectedSlot(null);
+    setView("slotSelection");
+  };
+
+  const handleSlotSelect = (slot: Slot) => {
+    if (window.confirm(`Confirm booking for ${selectedCourse?.name} at ${slot.time}?`)) {
+      setSelectedSlot(slot);
+
+      // --- MOCK DATABASE UPDATE ---
+      setMockSlots(prevSlots => {
+        const updatedCourseSlots = [...(prevSlots[selectedCourse!.id] || [])];
+        const slotIndex = updatedCourseSlots.findIndex(s => s.id === slot.id);
+        if (slotIndex > -1) {
+          updatedCourseSlots[slotIndex] = { ...updatedCourseSlots[slotIndex], isBooked: true };
+        }
+        return { ...prevSlots, [selectedCourse!.id]: updatedCourseSlots };
+      });
+      
+      setView("confirmation");
+      toast({
+        title: "Registration Confirmed!",
+        description: `Your slot for ${selectedCourse?.name} is booked.`,
+      });
     }
   };
 
-  if (userLoading) {
-    return (
-      <div className="flex items-center justify-center h-screen -mt-24">
-        <Loader2 className="h-12 w-12 animate-spin text-primary" />
-      </div>
-    );
-  }
+  const resetApp = () => {
+    setView("verification");
+    setCurrentUser(null);
+    setSelectedCourse(null);
+    setSelectedDay(null);
+    setSelectedSlot(null);
+    setEmpId("E-1001");
+    setFullName("Dr. Jane Doe");
+    setErrorMessage("");
+  };
 
-  if (!user || !faculty) {
-    return (
-      <div className="flex justify-center items-center h-screen -mt-24">
-        <div className="text-center">
-          <h1 className="main-heading">Welcome to the Faculty Portal</h1>
-          <p className="sub-heading">Please <Link href="/" className="underline text-primary">log in</Link> to view and book course slots.</p>
-        </div>
-      </div>
-    )
-  }
+  const availableDays = useMemo(() => {
+    if (!selectedCourse) return [];
+    const slots = mockSlots[selectedCourse.id] || [];
+    return Array.from(new Set(
+      slots.filter(slot => !slot.isBooked).map(slot => slot.time.split(',')[0])
+    ));
+  }, [selectedCourse, mockSlots]);
+
+  const availableSlots = useMemo(() => {
+    if (!selectedCourse || !selectedDay) return [];
+    const slots = mockSlots[selectedCourse.id] || [];
+    return slots.filter(slot => slot.time.startsWith(selectedDay));
+  }, [selectedCourse, selectedDay, mockSlots]);
 
   return (
-    <div className="card-container w-full max-w-4xl mx-auto">
-      {(isLoading) && (
-        <div className="absolute inset-0 bg-background/80 flex items-center justify-center z-50 rounded-lg">
-          <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        </div>
-      )}
+    <>
+      <nav className="w-full max-w-4xl flex justify-between items-center py-6 mb-8 border-b">
+        <div className="text-xl font-medium">Faculty Portal</div>
+        <ThemeToggle />
+      </nav>
 
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-6 gap-4">
-        <div>
-          <h1 className="main-heading">
-            Book an Available <span className="gradient-text">Slot</span>
-          </h1>
-          <h2 className="sub-heading">Welcome, <span className="gradient-text">{faculty?.name || user?.email}</span>!</h2>
-        </div>
-        <div className="flex flex-col sm:flex-row gap-2">
-            <Popover>
-                <PopoverTrigger asChild>
-                <Button
-                    variant={"outline"}
-                    className="w-full sm:w-[240px] justify-start text-left font-normal"
-                >
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {date ? format(date, "PPP") : <span>Pick a date</span>}
-                </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0">
-                <Calendar
-                    mode="single"
-                    selected={date}
-                    onSelect={setDate}
-                    initialFocus
-                />
-                </PopoverContent>
-            </Popover>
-            <Button asChild>
-                <Link href="/my-booked-slots">My Booked Slots</Link>
-            </Button>
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        {slotsLoading ? (
-            <div className="flex items-center justify-center py-10">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      <Card className="w-full max-w-2xl shadow-lg" style={{boxShadow: '0 4px 25px hsl(var(--ring) / 0.15)'}}>
+        <CardContent className="p-10">
+          {view === "verification" && (
+            <div>
+              <h1 className="text-4xl font-medium text-center mb-2">
+                Register for <span className="gradient-text">New Courses</span>
+              </h1>
+              <p className="text-muted-foreground text-center text-lg mb-8">
+                Start by verifying your faculty details below.
+              </p>
+              <form onSubmit={handleVerification}>
+                <div className="grid grid-cols-1 md:grid-cols-2 md:gap-4">
+                  <div className="mb-4 md:mb-0">
+                    <Label htmlFor="empId" className="mb-2 block">Employee ID</Label>
+                    <Input id="empId" value={empId} onChange={(e) => setEmpId(e.target.value)} placeholder="e.g., E-1001" />
+                  </div>
+                  <div>
+                    <Label htmlFor="fullName" className="mb-2 block">Full Name</Label>
+                    <Input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="e.g., Dr. Jane Doe" />
+                  </div>
+                </div>
+                <Button type="submit" className="w-full mt-6 supabase-button">Verify & Proceed</Button>
+                {errorMessage && <p className="text-red-500 mt-4 text-sm">{errorMessage}</p>}
+              </form>
             </div>
-        ) : availableSlots.length > 0 ? availableSlots.map(slot => (
-            <SlotCard 
-                key={slot.id} 
-                slot={slot} 
-                onBook={handleBookSlot}
-                isBookedByOther={slot.is_booked}
-                facultyName={slot.faculty_name}
-            />
-        )) : (
-            <div className="text-center py-10">
-                <p className="text-muted-foreground">No bookable slots found for {date ? format(date, "PPP") : 'this day'}.</p>
-            </div>
-        )}
-      </div>
+          )}
 
-    </div>
+          {view !== "verification" && <div className="border-t -mx-10 mb-8" />}
+
+          {view === "courseSelection" && selectedCourse === null && (
+            <div>
+              <h2 className="text-2xl font-medium">Welcome, <span className="gradient-text">{currentUser?.name}</span>!</h2>
+              <p className="text-muted-foreground mt-1 mb-6">1. Please select a course to continue.</p>
+              <div className="space-y-4">
+                {MOCK_COURSES.map(course => (
+                  <button
+                    key={course.id}
+                    onClick={() => handleCourseSelect(course)}
+                    className="w-full text-left p-4 rounded-lg border bg-secondary hover:border-primary hover:bg-muted transition-all"
+                  >
+                    <h3 className="font-medium text-lg">{course.name}</h3>
+                    <p className="text-muted-foreground text-sm mt-1">{course.description}</p>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {view === "daySelection" && selectedCourse && (
+            <div>
+                <h2 className="text-2xl font-medium">Select a Day</h2>
+                <p className="text-muted-foreground mt-1 mb-6">2. Choose a day for <span className="font-medium text-foreground">{selectedCourse.name}</span>.</p>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {availableDays.length > 0 ? (
+                    availableDays.map(day => (
+                      <Button
+                        key={day}
+                        variant="outline"
+                        onClick={() => handleDaySelect(day)}
+                        className={`supabase-button-secondary h-auto py-3 ${selectedDay === day ? 'button-selected' : ''}`}
+                      >
+                        {day}
+                      </Button>
+                    ))
+                  ) : (
+                    <p className="text-muted-foreground col-span-full">No available days for this course.</p>
+                  )}
+                </div>
+            </div>
+          )}
+          
+          {view === "slotSelection" && selectedCourse && selectedDay && (
+            <div>
+              <h2 className="text-2xl font-medium">Select a Time Slot</h2>
+              <p className="text-muted-foreground mt-1 mb-6">3. Available slots for <span className="font-medium text-foreground">{selectedCourse.name} on {selectedDay}</span>.</p>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {availableSlots.length > 0 ? (
+                  availableSlots.map(slot => (
+                    <Button
+                      key={slot.id}
+                      variant="outline"
+                      disabled={slot.isBooked}
+                      onClick={() => handleSlotSelect(slot)}
+                      className="h-auto py-3 disabled:line-through"
+                    >
+                      {slot.time.split('@')[1].trim()}
+                    </Button>
+                  ))
+                ) : (
+                  <p className="text-muted-foreground col-span-full">No slots found for this day.</p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {view === "confirmation" && selectedSlot && (
+            <div className="text-center">
+              <div className="flex justify-center mb-5">
+                <CheckCircle className="w-20 h-20 text-primary" />
+              </div>
+              <h2 className="text-2xl font-medium">Registration Confirmed!</h2>
+              <p className="text-muted-foreground text-lg mt-1 mb-2">Thank you, <span className="font-medium text-foreground">{currentUser?.name}</span>.</p>
+              <p className="text-muted-foreground mb-4">
+                Your slot for <span className="font-medium text-foreground">{selectedCourse?.name}</span> on <span className="font-medium text-foreground">{selectedSlot.time}</span> is booked.
+              </p>
+              <p className="text-sm text-muted-foreground mb-6">A confirmation email has been *simulated* to <span className="font-medium text-foreground">{currentUser?.email}</span>.</p>
+              <Button onClick={resetApp} className="w-full supabase-button">Register for Another Course</Button>
+            </div>
+          )}
+
+        </CardContent>
+      </Card>
+    </>
   );
 }
