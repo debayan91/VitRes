@@ -1,22 +1,12 @@
-
-import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "@/components/ui/toaster";
-import { cn } from "@/lib/utils";
-import { Header } from "@/components/header";
-import { FirebaseClientProvider } from "@/firebase";
-import { AdminProvider } from "@/context/AdminProvider";
-import { AuthGuard } from "@/components/auth-guard";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-});
+import type { Metadata } from 'next';
+import './globals.css';
+import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/toaster';
+import { Header } from '@/components/header';
 
 export const metadata: Metadata = {
-  title: "Faculty Slot Management",
-  description: "Book and manage faculty time slots",
+  title: 'React Start',
+  description: 'A minimalist starting point for your Next.js application.',
 };
 
 export default function RootLayout({
@@ -26,22 +16,30 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn(montserrat.className)}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-body antialiased min-h-screen bg-background">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          <FirebaseClientProvider>
-            <AdminProvider>
-              <AuthGuard>
-                <Header />
-                <div className="pt-8">{children}</div>
-                <Toaster />
-              </AuthGuard>
-            </AdminProvider>
-          </FirebaseClientProvider>
+          <div className="relative flex min-h-dvh flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+          </div>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
