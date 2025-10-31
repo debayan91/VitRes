@@ -4,67 +4,95 @@
 
 @layer base {
   :root {
-    /* Linear Light Mode */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 9%;
+    --background: 210 10% 9%; /* Near-black */
+    --foreground: 210 40% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
+    --card: 210 10% 9%;
+    --card-foreground: 210 40% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
+    --popover: 210 10% 9%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 158 64% 37%; /* Supabase Green */
+    --primary-foreground: 210 40% 98%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 9%;
+    --secondary: 210 10% 13%;
+    --secondary-foreground: 210 40% 98%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 210 10% 13%;
+    --muted-foreground: 210 40% 60%; /* Lighter gray for muted text */
 
-    --accent: 0 0% 96%;
-    --accent-foreground: 0 0% 9%;
+    --accent: 158 64% 37%; /* Using green for accent */
+    --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 0 0% 64%;
+    --border: 210 10% 20%;
+    --input: 210 10% 11%;
+    --ring: 158 64% 37%;
 
     --radius: 0.5rem;
   }
 
   .dark {
-    /* Linear Dark Mode - Deep, rich blacks */
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
+    --background: 210 10% 9%; /* Near-black */
+    --foreground: 210 40% 98%;
 
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 98%;
+    --card: 210 10% 9%;
+    --card-foreground: 210 40% 98%;
 
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 210 10% 9%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
+    --primary: 158 64% 37%; /* Supabase Green */
+    --primary-foreground: 210 40% 98%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 210 10% 13%;
+    --secondary-foreground: 210 40% 98%;
 
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 64%;
+    --muted: 210 10% 13%;
+    --muted-foreground: 210 40% 60%; /* Lighter gray for muted text */
 
-    --accent: 0 0% 12%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 158 64% 37%; /* Using green for accent */
+    --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83%;
+    --border: 210 10% 20%;
+    --input: 210 10% 11%;
+    --ring: 158 64% 37%;
+  }
+
+  html.light {
+    --background: 210 20% 98%; /* Light Mode Background */
+    --foreground: 210 10% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 10% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 13%;
+
+    --primary: 158 64% 37%; /* Supabase Green */
+    --primary-foreground: 210 40% 98%;
+    
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 210 10% 13%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 210 10% 40%;
+
+    --accent: 158 64% 37%; /* Using green for accent */
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 20% 87%;
+    --input: 0 0% 100%;
+    --ring: 158 64% 37%;
   }
 }
 
@@ -72,43 +100,38 @@
   * {
     @apply border-border;
   }
-
   body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings:
-      'rlig' 1,
-      'calt' 1;
+    @apply bg-background text-foreground;
   }
 }
 
-@layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 0.3s ease-out forwards;
-  }
+.gradient-text {
+  @apply text-primary;
+}
 
-  .animate-slide-up {
-    animation: slideUp 0.4s ease-out forwards;
-  }
+.supabase-button {
+  @apply bg-primary text-primary-foreground;
+}
 
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
+.supabase-button:hover {
+  @apply bg-primary/90 -translate-y-px;
+}
 
-    to {
-      opacity: 1;
-    }
-  }
+.supabase-button:disabled {
+  @apply bg-secondary text-muted-foreground cursor-not-allowed transform-none;
+}
 
-  @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
+.supabase-button-secondary {
+  @apply bg-secondary text-muted-foreground border border-border;
+}
 
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+.supabase-button-secondary:hover:not(:disabled) {
+  @apply bg-muted/80 border-border/80 -translate-y-px;
+}
+
+.button-selected {
+  @apply bg-primary/90 border-primary text-primary-foreground transform-none;
+}
+.button-selected:hover {
+  @apply bg-primary/90 transform-none;
 }

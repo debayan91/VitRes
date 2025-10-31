@@ -1,25 +1,17 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import './globals.css';
-import { ThemeProvider } from '@/components/theme-provider';
-import { Toaster } from '@/components/ui/toaster';
-import { cn } from '@/lib/utils';
-import { Header } from '@/components/header';
-import { FirebaseClientProvider } from '@/firebase';
-import { AdminProvider } from '@/context/AdminProvider';
-import { AuthGuard } from '@/components/auth-guard';
+import type { Metadata } from "next";
+import { Montserrat } from "next/font/google";
+import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@/components/ui/toaster";
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "700"],
 });
 
 export const metadata: Metadata = {
-  title: 'SCOPE Research Portal',
-  description: 'Book and manage faculty time slots',
-  icons: {
-    icon: '/icon.svg',
-  },
+  title: "Faculty Course Registration",
+  description: "Register for new courses",
 };
 
 export default function RootLayout({
@@ -28,25 +20,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' suppressHydrationWarning>
-      <body
-        className={cn(inter.className, 'min-h-screen flex flex-col bg-background text-foreground')}
-      >
+    <html lang="en" suppressHydrationWarning>
+      <body className={montserrat.className}>
         <ThemeProvider
-          attribute='class'
-          defaultTheme='light'
+          attribute="class"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          <FirebaseClientProvider>
-            <AdminProvider>
-              <AuthGuard>
-                <Header />
-                <main className='flex-grow flex flex-col'>{children}</main>
-                <Toaster />
-              </AuthGuard>
-            </AdminProvider>
-          </FirebaseClientProvider>
+          {children}
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
