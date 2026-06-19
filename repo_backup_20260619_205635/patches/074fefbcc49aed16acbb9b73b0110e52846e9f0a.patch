@@ -1,0 +1,30 @@
+commit 074fefbcc49aed16acbb9b73b0110e52846e9f0a
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sat Nov 1 19:53:56 2025 +0000
+
+    do you see the admin login button in the navbar????
+    or the login page???
+
+diff --git a/src/app/login/page.tsx b/src/app/login/page.tsx
+index 1018fda..edad79f 100644
+--- a/src/app/login/page.tsx
++++ b/src/app/login/page.tsx
+@@ -131,7 +131,7 @@ export default function LoginPage() {
+               />
+             </div>
+             <Button className="w-full" type="submit" disabled={isLoading}>
+-              {isLoading ? "Signing in..." : "Sign in"}
++              {isLoading ? <Loader2 className="animate-spin" /> : "Sign in"}
+             </Button>
+             <Separator className="my-2" />
+             <Button
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 947cc68..19d140b 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -1,4 +1,5 @@
+ 
++
+ "use client";
+ 
+ import Link from "next/link";

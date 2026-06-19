@@ -1,0 +1,17 @@
+commit bdec99da880f0a9199d0f9188b05df7aa019a1af
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sun Nov 2 01:14:07 2025 +0000
+
+    Try fixing this error: `Runtime Error: Error: Module not found: Can't re
+
+diff --git a/package.json b/package.json
+index 5ddb466..77e060d 100644
+--- a/package.json
++++ b/package.json
+@@ -43,4 +43,4 @@
+     "eslint": "^8",
+     "eslint-config-next": "14.2.3"
+   }
+-}
+\ No newline at end of file
++}

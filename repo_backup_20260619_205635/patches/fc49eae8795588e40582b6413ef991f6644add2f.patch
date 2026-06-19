@@ -1,0 +1,34 @@
+commit fc49eae8795588e40582b6413ef991f6644add2f
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sat Nov 1 19:49:31 2025 +0000
+
+    okay now there will be no white or black borders. we need only really th
+
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 9353089..752900e 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -111,12 +111,12 @@
+   }
+ 
+   .dark body {
+-    background-image: radial-gradient(hsl(var(--accent) / 0.2) 1px, transparent 1px);
++    background-image: radial-gradient(hsl(var(--accent) / 0.35) 1px, transparent 1px);
+     background-size: 32px 32px;
+   }
+   
+   html.light body {
+-    background-image: radial-gradient(hsl(var(--primary) / 0.2) 1px, transparent 1px);
++    background-image: radial-gradient(hsl(var(--primary) / 0.25) 1px, transparent 1px);
+     background-size: 32px 32px;
+   }
+ }
+@@ -156,7 +156,7 @@
+ 
+ 
+ .google-signin-button {
+-    @apply flex items-center justify-center w-full bg-white text-gray-700 border border-gray-300 shadow-sm px-4 py-2 text-sm font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500;
++    @apply flex items-center justify-center w-full bg-white text-gray-700 border border-border shadow-sm px-4 py-2 text-sm font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500;
+ }
+ 
+ .google-icon {

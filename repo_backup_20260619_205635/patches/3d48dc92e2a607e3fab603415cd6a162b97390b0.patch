@@ -1,0 +1,24 @@
+commit 3d48dc92e2a607e3fab603415cd6a162b97390b0
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Tue Aug 12 16:17:00 2025 +0530
+
+    Perform project structure and file updates
+
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 83fa06d..d13b3b0 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -105,8 +105,11 @@ export function Header() {
+       <div className="container flex h-[15vh] max-w-screen-2xl items-center">
+         <div className="mr-4 flex">
+           <Link href="/" className="mr-6 flex items-center space-x-4">
+-            <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="dark:hidden object-contain" />
+-            <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="hidden dark:block filter grayscale brightness-[900%] object-contain" />
++            <div>
++                <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="dark:hidden object-contain" />
++                <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="hidden dark:block filter grayscale brightness-[900%] object-contain" />
++            </div>
++            <div className="border-r border-border/50 h-10"></div>
+             <span className="text-2xl font-light text-primary whitespace-nowrap">SCOPE Research Portal</span>
+           </Link>
+         </div>

@@ -1,0 +1,37 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/admin/page.tsx",
+    "src/app/admin/templates/page.tsx",
+    "src/app/my-booked-slots/page.tsx",
+    "src/app/signup/page.tsx",
+    "src/components/course-registration.tsx",
+    "src/components/header.tsx",
+    "src/components/login-form.tsx",
+    "src/firebase/auth/use-user.tsx",
+    "src/firebase/firestore/schedule-management.ts",
+    "src/firebase/firestore/slot-booking.ts",
+    "src/firebase/firestore/template-setup.ts",
+    "src/firebase/firestore/templates.ts",
+    "src/firebase/firestore/user-profiles.ts",
+    "src/lib/timetable.ts",
+    "src/lib/types.ts"
+  ],
+  "metadata": {
+    "author_date": "2025-11-02T03:06:33+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-02T03:06:33+00:00",
+    "commit_message": "what happened",
+    "hash": "3573220067ec5b5e1e9f8937be46d940e7419911",
+    "parent_hashes": [
+      "e4e7fbad27c1deb7be3fcdd5697aa66a310d6a45"
+    ]
+  },
+  "patch_id": "18ff2ab6da368c10ec13c9cda5ed7cd98c1affee"
+}

@@ -1,0 +1,19 @@
+commit d17cb9ad326b2daaaf7e68766801e7b318cde812
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Fri Oct 31 11:58:51 2025 +0000
+
+    that is nice but i need some contrast
+
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 2904607..c0bcbd5 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -102,7 +102,7 @@
+   }
+   body {
+     @apply bg-background text-foreground;
+-    background-image: radial-gradient(hsl(var(--foreground) / 0.05) 1px, transparent 1px);
++    background-image: radial-gradient(hsl(var(--foreground) / 0.1) 1px, transparent 1px);
+     background-size: 16px 16px;
+   }
+ }

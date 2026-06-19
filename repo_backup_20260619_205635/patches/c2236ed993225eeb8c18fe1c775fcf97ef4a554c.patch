@@ -1,0 +1,27 @@
+commit c2236ed993225eeb8c18fe1c775fcf97ef4a554c
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sun Nov 2 04:12:40 2025 +0000
+
+    well i still cannot see the bookable slots for a day other than the curr
+
+diff --git a/src/firebase/auth/use-user.tsx b/src/firebase/auth/use-user.tsx
+index 678bc87..ab5fee7 100644
+--- a/src/firebase/auth/use-user.tsx
++++ b/src/firebase/auth/use-user.tsx
+@@ -30,6 +30,7 @@ export function useUser() {
+     }
+ 
+     const unsubscribe = onIdTokenChanged(auth, async (user) => {
++      setUserState(prevState => ({ ...prevState, loading: true }));
+       if (user) {
+         // User is signed in. Fetch their profile.
+         try {
+@@ -52,7 +53,3 @@ export function useUser() {
+ 
+   return userState;
+ }
+-
+-    
+-
+-    
+\ No newline at end of file

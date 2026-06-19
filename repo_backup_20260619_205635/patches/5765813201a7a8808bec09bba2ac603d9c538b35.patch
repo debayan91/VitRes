@@ -1,0 +1,21 @@
+commit 5765813201a7a8808bec09bba2ac603d9c538b35
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sat Nov 1 19:55:51 2025 +0000
+
+    They still dont look correct.
+    
+    I like the look of the theme switcher but
+
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 19d140b..3e38875 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -152,7 +152,7 @@ export function Header() {
+                   Admin Login
+                 </Link>
+               </Button>
+-              <Button asChild>
++              <Button asChild variant="outline">
+                 <Link href="/login">
+                   <LogIn className="mr-2 h-4 w-4" />
+                   Faculty Login

@@ -1,0 +1,91 @@
+commit 94449f6ae5159bcd000824950118fe9a6a779a92
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Tue Nov 4 14:24:47 2025 +0000
+
+    I cannot see the firestore change
+
+diff --git a/src/components/auth-guard.tsx b/src/components/auth-guard.tsx
+index f40a7f0..3a20417 100644
+--- a/src/components/auth-guard.tsx
++++ b/src/components/auth-guard.tsx
+@@ -6,7 +6,7 @@ import { useEffect } from 'react';
+ import { useUser } from '@/firebase';
+ import { Loader2 } from 'lucide-react';
+ 
+-// List of routes that are publicly accessible
++// List of routes that are publicly accessible or part of the auth flow
+ const PUBLIC_ROUTES = ['/', '/login', '/signup', '/unauthorized'];
+ 
+ export function AuthGuard({ children }: { children: React.ReactNode }) {
+@@ -23,19 +23,20 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
+ 
+     if (user && isAuthorized) {
+       // User is logged in and authorized
++      // If they are on a public page (like /login or /unauthorized), redirect to home
+       if (isPublicRoute && pathname !== '/') {
+-        // If they are on a public page (like /login), redirect to home
+         router.push('/');
+       }
+     } else if (user && !isAuthorized) {
+       // User is logged in but NOT authorized
++      // If they are not on the unauthorized page, redirect them there
+       if (pathname !== '/unauthorized') {
+         router.push('/unauthorized');
+       }
+     } else {
+       // User is not logged in
++      // If trying to access a protected page, redirect to the login page (which is '/')
+       if (!isPublicRoute) {
+-        // If trying to access a protected page, redirect to login
+         router.push('/');
+       }
+     }
+@@ -49,12 +50,14 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
+     );
+   }
+ 
+-  // Prevent flicker while redirecting
++  // This logic prevents content "flickering" while redirects are in flight.
+   const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
+   if (!user && !isPublicRoute) {
++    // If not logged in and trying to access protected route, show nothing while redirecting.
+     return null;
+   }
+   if (user && !isAuthorized && pathname !== '/unauthorized') {
++     // If logged in, not authorized, and not on the unauthorized page, show nothing.
+     return null;
+   }
+ 
+diff --git a/src/firebase/auth/use-user.tsx b/src/firebase/auth/use-user.tsx
+index d49365d..951f293 100644
+--- a/src/firebase/auth/use-user.tsx
++++ b/src/firebase/auth/use-user.tsx
+@@ -4,7 +4,7 @@
+ import type { User } from 'firebase/auth';
+ import { onIdTokenChanged } from 'firebase/auth';
+ import { useEffect, useState } from 'react';
+-import { doc, getDoc } from 'firebase/firestore';
++import { doc, getDoc, type Firestore } from 'firebase/firestore';
+ 
+ import { useAuth, useFirestore } from '@/firebase';
+ import { type Faculty, getFacultyProfile } from '@/firebase/firestore/user-profiles';
+@@ -16,9 +16,10 @@ export type UserState = {
+   loading: boolean;
+ };
+ 
+-async function checkAuthorization(db: any, email: string): Promise<boolean> {
++async function checkAuthorization(db: Firestore, email: string): Promise<boolean> {
+   if (!db || !email) return false;
+   try {
++    // The document ID is the email address itself for easy lookup
+     const authEmailRef = doc(db, 'authorized_emails', email);
+     const docSnap = await getDoc(authEmailRef);
+     return docSnap.exists();
+@@ -58,6 +59,7 @@ export function useUser() {
+             setUserState({ user, faculty: facultyProfile, isAuthorized: true, loading: false });
+           } catch (error) {
+             console.error("[useUser] Failed to fetch faculty profile:", error);
++            // Still authorized, but profile fetch failed.
+             setUserState({ user, faculty: null, isAuthorized: true, loading: false });
+           }
+         } else {

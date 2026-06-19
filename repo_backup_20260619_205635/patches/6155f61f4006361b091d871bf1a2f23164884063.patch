@@ -1,0 +1,39 @@
+commit 6155f61f4006361b091d871bf1a2f23164884063
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sat Nov 1 19:57:09 2025 +0000
+
+    the borders are still black not grey consistent w everything
+
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 5ea7bda..f9e1f07 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -154,15 +154,6 @@
+   }
+ }
+ 
+-
+-.google-signin-button {
+-    @apply flex items-center justify-center w-full bg-white text-gray-700 border border-border shadow-sm px-4 py-2 text-sm font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 rounded-sm;
+-}
+-
+-.google-icon {
+-    @apply mr-3 h-5 w-5;
+-}
+-
+ .main-heading {
+   @apply text-3xl font-bold tracking-tight mb-2;
+ }
+diff --git a/src/app/login/page.tsx b/src/app/login/page.tsx
+index edad79f..242828e 100644
+--- a/src/app/login/page.tsx
++++ b/src/app/login/page.tsx
+@@ -141,7 +141,7 @@ export default function LoginPage() {
+               disabled={isLoading}
+               type="button"
+             >
+-              <svg className="google-icon" viewBox="0 0 48 48">
++              <svg className="mr-3 h-5 w-5" viewBox="0 0 48 48">
+                 <path
+                   fill="#EA4335"
+                   d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"

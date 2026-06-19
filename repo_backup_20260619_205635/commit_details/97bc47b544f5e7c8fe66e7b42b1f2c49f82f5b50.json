@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/icon.svg"
+  ],
+  "metadata": {
+    "author_date": "2025-07-16T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-07-16T16:17:00+05:30",
+    "commit_message": "Standardize background to solid dark mode",
+    "hash": "97bc47b544f5e7c8fe66e7b42b1f2c49f82f5b50",
+    "parent_hashes": [
+      "9e01e0a43ea03620eaa1dac00df443d928200eab"
+    ]
+  },
+  "patch_id": "20835363ae6be1b65ced0ca5f834b3bb4e2dade1"
+}

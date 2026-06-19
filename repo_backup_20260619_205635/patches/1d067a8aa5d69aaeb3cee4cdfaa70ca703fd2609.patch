@@ -1,0 +1,148 @@
+commit 1d067a8aa5d69aaeb3cee4cdfaa70ca703fd2609
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sat Nov 1 19:52:13 2025 +0000
+
+    i see no change, want the thinnest borders and make them rounded-sm not
+
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 752900e..5ea7bda 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -30,11 +30,11 @@
+     --destructive: 0 63% 31%;
+     --destructive-foreground: 210 40% 98%;
+ 
+-    --border: 142 76% 26%; /* Greenish border */
++    --border: 240 3.7% 15.9%;
+     --input: 224 15% 15%;
+     --ring: 142 76% 46%;
+ 
+-    --radius: 0rem;
++    --radius: 0.2rem;
+   }
+ 
+   .dark {
+@@ -64,7 +64,7 @@
+     --destructive: 0 63% 31%;
+     --destructive-foreground: 210 40% 98%;
+ 
+-    --border: 142 76% 26%; /* Greenish border */
++    --border: 240 3.7% 15.9%;
+     --input: hsla(224 15% 15% / 0.5);
+     --ring: 142 76% 46%;
+   }
+@@ -96,7 +96,7 @@
+     --destructive: 0 84.2% 60.2%;
+     --destructive-foreground: 210 40% 98%;
+ 
+-    --border: 142 76% 30%;
++    --border: 240 5.9% 90%;
+     --input: hsla(0 0% 92% / 0.5);
+     --ring: 142 76% 36%;
+   }
+@@ -124,7 +124,7 @@
+ /* Glassmorphism styles */
+ @layer components {
+   .glass-effect {
+-    @apply bg-card backdrop-blur-lg border shadow-lg;
++    @apply bg-card backdrop-blur-lg border shadow-lg rounded-sm;
+     box-shadow: 0 0 20px 0 hsla(var(--primary) / 0.3);
+   }
+ 
+@@ -138,7 +138,7 @@
+   }
+ 
+   .button, .input, .textarea, .select-trigger {
+-    @apply glass-effect bg-transparent;
++    @apply glass-effect bg-transparent rounded-sm;
+   }
+ 
+   .button:hover:not(:disabled) {
+@@ -146,7 +146,7 @@
+   }
+ 
+   .tabs-list {
+-    @apply bg-transparent backdrop-blur-sm border;
++    @apply bg-transparent backdrop-blur-sm border rounded-sm;
+   }
+   
+   .tabs-trigger[data-state=active] {
+@@ -156,7 +156,7 @@
+ 
+ 
+ .google-signin-button {
+-    @apply flex items-center justify-center w-full bg-white text-gray-700 border border-border shadow-sm px-4 py-2 text-sm font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500;
++    @apply flex items-center justify-center w-full bg-white text-gray-700 border border-border shadow-sm px-4 py-2 text-sm font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 rounded-sm;
+ }
+ 
+ .google-icon {
+@@ -188,7 +188,7 @@
+ }
+ 
+ .course-card {
+-  @apply border p-4 text-left transition-colors hover:bg-muted/30;
++  @apply border p-4 text-left transition-colors hover:bg-muted/30 rounded-sm;
+ }
+ 
+ .section-divider {
+diff --git a/src/components/ui/avatar.tsx b/src/components/ui/avatar.tsx
+index 2d4ee22..51e507b 100644
+--- a/src/components/ui/avatar.tsx
++++ b/src/components/ui/avatar.tsx
+@@ -12,7 +12,7 @@ const Avatar = React.forwardRef<
+   <AvatarPrimitive.Root
+     ref={ref}
+     className={cn(
+-      "relative flex h-10 w-10 shrink-0 overflow-hidden",
++      "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
+       className
+     )}
+     {...props}
+@@ -39,7 +39,7 @@ const AvatarFallback = React.forwardRef<
+   <AvatarPrimitive.Fallback
+     ref={ref}
+     className={cn(
+-      "flex h-full w-full items-center justify-center bg-muted",
++      "flex h-full w-full items-center justify-center rounded-full bg-muted",
+       className
+     )}
+     {...props}
+diff --git a/src/components/ui/switch.tsx b/src/components/ui/switch.tsx
+index 56e98e1..bc69cf2 100644
+--- a/src/components/ui/switch.tsx
++++ b/src/components/ui/switch.tsx
+@@ -11,7 +11,7 @@ const Switch = React.forwardRef<
+ >(({ className, ...props }, ref) => (
+   <SwitchPrimitives.Root
+     className={cn(
+-      "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
++      "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
+       className
+     )}
+     {...props}
+@@ -19,7 +19,7 @@ const Switch = React.forwardRef<
+   >
+     <SwitchPrimitives.Thumb
+       className={cn(
+-        "pointer-events-none block h-5 w-5 bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
++        "pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
+       )}
+     />
+   </SwitchPrimitives.Root>
+diff --git a/tailwind.config.ts b/tailwind.config.ts
+index c011030..1bc1efa 100644
+--- a/tailwind.config.ts
++++ b/tailwind.config.ts
+@@ -54,9 +54,9 @@ const config = {
+         },
+       },
+       borderRadius: {
+-        lg: "0",
+-        md: "0",
+-        sm: "0",
++        lg: "var(--radius)",
++        md: "var(--radius)",
++        sm: "var(--radius)",
+       },
+       keyframes: {
+         "accordion-down": {

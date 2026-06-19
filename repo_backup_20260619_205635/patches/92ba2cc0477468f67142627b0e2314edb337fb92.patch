@@ -1,0 +1,60 @@
+commit 92ba2cc0477468f67142627b0e2314edb337fb92
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Mon Jun 30 16:17:00 2025 +0530
+
+    Implement navigation header component
+
+diff --git a/.firebaserc b/.firebaserc
+index 34e06bf..4ff5c9b 100644
+--- a/.firebaserc
++++ b/.firebaserc
+@@ -1,5 +1,6 @@
++
+ {
+   "projects": {
+     "default": "studio-5664654425-1c128"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/firebase.json b/firebase.json
+new file mode 100644
+index 0000000..985b2e9
+--- /dev/null
++++ b/firebase.json
+@@ -0,0 +1,11 @@
++
++{
++  "hosting": {
++    "source": ".",
++    "ignore": [
++      "firebase.json",
++      "**/.*",
++      "**/node_modules/**"
++    ]
++  }
++}
+diff --git a/src/app/slot-booking-for-dcm/page.tsx b/src/app/slot-booking-for-dcm/page.tsx
+index 5398264..24e33c0 100644
+--- a/src/app/slot-booking-for-dcm/page.tsx
++++ b/src/app/slot-booking-for-dcm/page.tsx
+@@ -1,4 +1,3 @@
+-
+ 'use client';
+ 
+ import CourseRegistration from "@/components/course-registration";
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 0839c67..19b6c86 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -105,8 +105,8 @@ export function Header() {
+       <div className="container flex h-[15vh] max-w-screen-2xl items-center">
+         <div className="mr-4 flex items-center">
+           <Link href="/" className="mr-6 flex items-center space-x-2">
+-            <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={150} height={80} className=" filter grayscale invert -brightness-100 dark:hidden" />
+-            <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={150} height={80} className="hidden dark:block filter grayscale brightness-[300%]" />
++            <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={250} height={80} className="dark:hidden" />
++            <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={250} height={80} className="hidden dark:block filter grayscale brightness-[900%]" />
+           </Link>
+         </div>
+         <div className="flex flex-1 items-center justify-end space-x-4">

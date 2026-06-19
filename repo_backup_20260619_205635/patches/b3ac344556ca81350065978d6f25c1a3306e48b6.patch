@@ -1,0 +1,164 @@
+commit b3ac344556ca81350065978d6f25c1a3306e48b6
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Tue Nov 4 14:59:17 2025 +0000
+
+    in admin mode there must be a button always in the navbar that takes the
+
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index f8cbe2d..8203f3f 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -2,7 +2,7 @@
+ 'use client';
+ 
+ import Link from "next/link";
+-import { useRouter } from "next/navigation";
++import { usePathname, useRouter } from "next/navigation";
+ import { signOut } from "firebase/auth";
+ import { useAuth, useUser } from "@/firebase";
+ import { ThemeToggle } from "./theme-toggle";
+@@ -16,6 +16,8 @@ import {
+   UserCog,
+   Home,
+   DatabaseZap,
++  ArrowLeftOnRectangleIcon,
++  XCircle,
+ } from "lucide-react";
+ import {
+   DropdownMenu,
+@@ -35,8 +37,9 @@ export function Header() {
+   const auth = useAuth();
+   const { user, faculty } = useUser();
+   const router = useRouter();
++  const pathname = usePathname();
+   const { toast } = useToast();
+-  const { isAdmin, setIsAdmin } = useAdmin();
++  const { isAdmin, setIsAdmin, previousPath, setPreviousPath } = useAdmin();
+ 
+   const handleSignOut = async () => {
+     try {
+@@ -55,15 +58,22 @@ export function Header() {
+ 
+   const handleAdminToggle = (isChecked: boolean) => {
+     if (isChecked) {
+-      // If turning ON, navigate to admin auth page
++      // If turning ON, save current path and navigate to admin auth page
++      setPreviousPath(pathname);
+       router.push('/admin/auth');
+     } else {
+-      // If turning OFF, deactivate admin and go home
++      // If turning OFF, deactivate admin and go home or to previous path
+       setIsAdmin(false);
+       toast({ title: "Admin Mode Deactivated" });
+-      router.push('/');
++      router.push(previousPath || '/');
+     }
+   };
++  
++  const handleExitAdminMode = () => {
++      setIsAdmin(false);
++      toast({ title: "Admin Mode Deactivated" });
++      router.push(previousPath || '/');
++  }
+ 
+   const getInitials = (name: string) => {
+     const names = name.split(" ");
+@@ -84,18 +94,27 @@ export function Header() {
+         </div>
+         <div className="flex flex-1 items-center justify-end space-x-4">
+           <ThemeToggle />
++          {isAdmin && (
++            <Button variant="outline" size="sm" onClick={handleExitAdminMode}>
++                <XCircle className="mr-2 h-4 w-4" />
++                Exit Admin Mode
++            </Button>
++          )}
++
+           {user ? (
+             <>
+-              <div className="flex items-center space-x-2">
+-                <Label htmlFor="admin-mode-switch" className="text-sm font-medium">
+-                  Admin
+-                </Label>
+-                <Switch
+-                  id="admin-mode-switch"
+-                  checked={isAdmin}
+-                  onCheckedChange={handleAdminToggle}
+-                />
+-              </div>
++              {!isAdmin && (
++                <div className="flex items-center space-x-2">
++                  <Label htmlFor="admin-mode-switch" className="text-sm font-medium">
++                    Admin
++                  </Label>
++                  <Switch
++                    id="admin-mode-switch"
++                    checked={isAdmin}
++                    onCheckedChange={handleAdminToggle}
++                  />
++                </div>
++              )}
+               <DropdownMenu>
+                 <DropdownMenuTrigger asChild>
+                   <Button variant="ghost" className="relative h-8 w-8">
+@@ -150,7 +169,7 @@ export function Header() {
+                 </DropdownMenuContent>
+               </DropdownMenu>
+             </>
+-          ) : (
++          ) : !isAdmin && (
+             <div className="flex items-center gap-2">
+               <Button variant="outline" asChild>
+                 <Link href="/admin/auth">
+diff --git a/src/context/AdminProvider.tsx b/src/context/AdminProvider.tsx
+index 5c3ee7c..ee6f8de 100644
+--- a/src/context/AdminProvider.tsx
++++ b/src/context/AdminProvider.tsx
+@@ -1,3 +1,4 @@
++
+ 'use client';
+ 
+ import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
+@@ -6,6 +7,8 @@ interface AdminContextType {
+   isAdmin: boolean;
+   setIsAdmin: (isAdmin: boolean) => void;
+   loading: boolean;
++  previousPath: string | null;
++  setPreviousPath: (path: string) => void;
+ }
+ 
+ const AdminContext = createContext<AdminContextType | undefined>(undefined);
+@@ -13,11 +16,14 @@ const AdminContext = createContext<AdminContextType | undefined>(undefined);
+ export function AdminProvider({ children }: { children: ReactNode }) {
+   const [isAdmin, setIsAdminState] = useState(false);
+   const [loading, setLoading] = useState(true);
++  const [previousPath, setPreviousPathState] = useState<string | null>(null);
+ 
+   useEffect(() => {
+     // Check session storage for admin status on initial load
+     const storedIsAdmin = sessionStorage.getItem('isAdmin') === 'true';
++    const storedPath = sessionStorage.getItem('previousPath');
+     setIsAdminState(storedIsAdmin);
++    setPreviousPathState(storedPath);
+     setLoading(false);
+   }, []);
+ 
+@@ -28,11 +34,17 @@ export function AdminProvider({ children }: { children: ReactNode }) {
+       sessionStorage.setItem('isAdmin', 'true');
+     } else {
+       sessionStorage.removeItem('isAdmin');
++      sessionStorage.removeItem('previousPath'); // Clear path when exiting admin mode
+     }
+   };
+ 
++  const setPreviousPath = (path: string) => {
++    setPreviousPathState(path);
++    sessionStorage.setItem('previousPath', path);
++  }
++
+   return (
+-    <AdminContext.Provider value={{ isAdmin, setIsAdmin, loading }}>
++    <AdminContext.Provider value={{ isAdmin, setIsAdmin, loading, previousPath, setPreviousPath }}>
+       {children}
+     </AdminContext.Provider>
+   );

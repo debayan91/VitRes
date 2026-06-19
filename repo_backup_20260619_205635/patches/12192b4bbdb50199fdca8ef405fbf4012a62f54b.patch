@@ -1,0 +1,98 @@
+commit 12192b4bbdb50199fdca8ef405fbf4012a62f54b
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Fri Oct 31 12:13:06 2025 +0000
+
+    the sign in is completely broken. i cant access anything post signin
+
+diff --git a/firestore.rules b/firestore.rules
+index 4c69d62..a8363e1 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -19,9 +19,9 @@ service cloud.firestore {
+       allow read: if request.auth != null;
+       // Allow a user to update a slot only if they are booking it (isBooked: false -> true)
+       allow update: if request.auth != null
+-                    && resource.data.isBooked == true
+-                    && resource.data.bookedBy == request.resource.data.bookedBy // User can't change who booked it
+-                    && request.resource.data.isBooked == true;
++                    && request.resource.data.isBooked == true
++                    && request.resource.data.bookedBy != null
++                    && resource.data.isBooked == false;
+     }
+ 
+     // Activity logs are for admins, so we restrict access for now.
+diff --git a/src/app/login/page.tsx b/src/app/login/page.tsx
+index 7a66e5f..1018fda 100644
+--- a/src/app/login/page.tsx
++++ b/src/app/login/page.tsx
+@@ -67,6 +67,7 @@ export default function LoginPage() {
+       const result = await signInWithPopup(auth, provider);
+       const user = result.user;
+ 
++      // Ensure the profile is created or exists before redirecting
+       await createFacultyProfile(firestore, user.uid, {
+         empId: user.uid.slice(0, 8),
+         name: user.displayName || "Google User",
+diff --git a/src/firebase/auth/use-user.tsx b/src/firebase/auth/use-user.tsx
+index 954ebc6..020303e 100644
+--- a/src/firebase/auth/use-user.tsx
++++ b/src/firebase/auth/use-user.tsx
+@@ -17,38 +17,36 @@ export function useUser() {
+   const auth = useAuth();
+   const firestore = useFirestore();
+   const [userState, setUserState] = useState<UserState>({
+-    user: null,
++    user: auth.currentUser, // Initialize with currentUser if available
+     faculty: null,
+     loading: true,
+   });
+ 
+   useEffect(() => {
+-    if (auth && firestore) {
+-      // Set initial state from currentUser, if available, but keep loading true
+-      // until the onIdTokenChanged listener has had a chance to run.
+-      if (auth.currentUser) {
+-        getFacultyProfile(firestore, auth.currentUser.uid).then(facultyProfile => {
+-          // We set the user here to avoid a flicker, but loading remains true
+-          setUserState(prevState => ({ ...prevState, user: auth.currentUser, faculty: facultyProfile }));
+-        });
+-      } else {
+-        // If there's no current user, we can be pretty sure we're done loading.
+-        setUserState({ user: null, faculty: null, loading: false });
+-      }
++    if (!auth || !firestore) {
++      setUserState({ user: null, faculty: null, loading: false });
++      return;
++    }
+ 
+-      const unsubscribe = onIdTokenChanged(auth, async (user) => {
+-        if (user) {
++    const unsubscribe = onIdTokenChanged(auth, async (user) => {
++      if (user) {
++        // User is signed in. Fetch their profile.
++        try {
+           const facultyProfile = await getFacultyProfile(firestore, user.uid);
+           setUserState({ user, faculty: facultyProfile, loading: false });
+-        } else {
+-          setUserState({ user: null, faculty: null, loading: false });
++        } catch (error) {
++          console.error("Failed to fetch faculty profile:", error);
++          // Still set loading to false, but profile will be null
++          setUserState({ user, faculty: null, loading: false });
+         }
+-      });
+-      return () => unsubscribe();
+-    } else {
+-        // If firebase services aren't available, we aren't loading.
++      } else {
++        // User is signed out.
+         setUserState({ user: null, faculty: null, loading: false });
+-    }
++      }
++    });
++
++    // Cleanup subscription on unmount
++    return () => unsubscribe();
+   }, [auth, firestore]);
+ 
+   return userState;

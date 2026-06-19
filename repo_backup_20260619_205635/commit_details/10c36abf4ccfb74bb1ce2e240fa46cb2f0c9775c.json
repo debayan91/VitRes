@@ -1,0 +1,26 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "package-lock.json",
+    "package.json",
+    "src/app/admin/auth/page.tsx",
+    "src/components/header.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-01T19:06:25+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-01T19:06:25+00:00",
+    "commit_message": "this is not working at all.\nso this is how its gonna go.\n\nAfter logging",
+    "hash": "10c36abf4ccfb74bb1ce2e240fa46cb2f0c9775c",
+    "parent_hashes": [
+      "0064ebd7582fb49e1507d05cc80d90282b885cca"
+    ]
+  },
+  "patch_id": "482cfe25e1c1c93cd75399fdc0e47cfcc3e901e0"
+}

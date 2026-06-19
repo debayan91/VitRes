@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/components/course-registration.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-02T04:17:20+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-02T04:17:20+00:00",
+    "commit_message": "now the thing is when i am in admin mode, i can see what is bookable and",
+    "hash": "29e7a53f2c4b3f788597f9124645e1de8d49943f",
+    "parent_hashes": [
+      "c2236ed993225eeb8c18fe1c775fcf97ef4a554c"
+    ]
+  },
+  "patch_id": "bffc1ada9eaa05f0c90b094ecc540139bbc98f71"
+}

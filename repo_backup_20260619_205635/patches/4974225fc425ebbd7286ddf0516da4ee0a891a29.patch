@@ -1,0 +1,50 @@
+commit 4974225fc425ebbd7286ddf0516da4ee0a891a29
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Tue Nov 4 15:43:01 2025 +0000
+
+    .We need to remove the current logo from the navbar. Instead use the one
+
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 828921c..63dd71b 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -2,6 +2,7 @@
+ 'use client';
+ 
+ import Link from "next/link";
++import Image from "next/image";
+ import { usePathname, useRouter } from "next/navigation";
+ import { signOut } from "firebase/auth";
+ import { useAuth, useUser } from "@/firebase";
+@@ -102,7 +103,8 @@ export function Header() {
+       <div className="container flex h-20 max-w-screen-2xl items-center">
+         <div className="mr-4 flex items-center">
+           <Link href="/" className="mr-6 flex items-center space-x-2">
+-            <BookOpenCheck className="h-6 w-6" />
++            <Image src="/logo-dark.png" alt="Logo" width={24} height={24} className="dark:hidden" />
++            <Image src="/logo-light.png" alt="Logo" width={24} height={24} className="hidden dark:block" />
+             <span className="font-bold">Faculty Slot Management</span>
+           </Link>
+         </div>
+@@ -215,3 +217,5 @@ export function Header() {
+     </header>
+   );
+ }
++
++    
+\ No newline at end of file
+diff --git a/src/components/ui/dropdown-menu.tsx b/src/components/ui/dropdown-menu.tsx
+index e457798..692b7ec 100644
+--- a/src/components/ui/dropdown-menu.tsx
++++ b/src/components/ui/dropdown-menu.tsx
+@@ -198,3 +198,5 @@ export {
+   DropdownMenuSubTrigger,
+   DropdownMenuRadioGroup,
+ }
++
++    
+\ No newline at end of file
+diff --git a/unnamed.png b/unnamed.png
+new file mode 100644
+index 0000000..e49f3e0
+Binary files /dev/null and b/unnamed.png differ

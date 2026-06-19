@@ -1,0 +1,30 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "firestore.rules",
+    "package-lock.json",
+    "package.json",
+    "src/components/course-registration.tsx",
+    "src/firebase/firestore/slots.ts",
+    "src/firebase/firestore/users.ts",
+    "src/lib/mock-data.ts",
+    "src/lib/types.ts"
+  ],
+  "metadata": {
+    "author_date": "2025-10-31T12:07:00+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-10-31T12:07:00+00:00",
+    "commit_message": "for every booking that is made - the backend db needs to be upadated and",
+    "hash": "b042c9432e35135aec1e7fc5aef4227d8898aafd",
+    "parent_hashes": [
+      "bf92d6c7be6d7b50be1df515a9c4c5d4aa3a481a"
+    ]
+  },
+  "patch_id": "7ac18de8a0464c631b333330c61f93eaea8c8b97"
+}

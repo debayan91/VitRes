@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/components/theme-toggle.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-10-31T12:03:52+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-10-31T12:03:52+00:00",
+    "commit_message": "interchange night mode and light mode logos",
+    "hash": "bf92d6c7be6d7b50be1df515a9c4c5d4aa3a481a",
+    "parent_hashes": [
+      "7ba4be4b3ef67a5555c7dd86df6edd267a49f58f"
+    ]
+  },
+  "patch_id": "5b27b3591ae070d53b68ce1e3c6d2b540ed088a1"
+}

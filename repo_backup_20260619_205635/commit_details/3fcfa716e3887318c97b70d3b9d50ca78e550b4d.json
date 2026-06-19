@@ -1,0 +1,24 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "README.md",
+    "src/components/header.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-07-10T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-07-10T16:17:00+05:30",
+    "commit_message": "Initialize system documentation and project roles",
+    "hash": "3fcfa716e3887318c97b70d3b9d50ca78e550b4d",
+    "parent_hashes": [
+      "01cc917c2784b2e1590f37f252affcc732d257b7"
+    ]
+  },
+  "patch_id": "adf36910214a1992c1789d784d558d72e3164a12"
+}

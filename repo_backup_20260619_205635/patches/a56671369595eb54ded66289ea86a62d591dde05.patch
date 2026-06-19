@@ -1,0 +1,60 @@
+commit a56671369595eb54ded66289ea86a62d591dde05
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Tue Nov 4 14:47:35 2025 +0000
+
+    recheck just the entire admin flow route - end to end
+
+diff --git a/src/components/auth-guard.tsx b/src/components/auth-guard.tsx
+index 11ad28b..9659fcc 100644
+--- a/src/components/auth-guard.tsx
++++ b/src/components/auth-guard.tsx
+@@ -22,7 +22,14 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
+     }
+ 
+     const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
+-    const isAdminRoute = pathname.startsWith('/admin') && pathname !== '/admin/auth';
++    const isAdminRoute = pathname.startsWith('/admin');
++
++    // **NEW LOGIC**: Prioritize admin access to admin routes
++    if (isAdmin && isAdminRoute) {
++      // If user is an admin and on an admin route, allow access.
++      // This includes the case where they are not logged in as a faculty member.
++      return;
++    }
+ 
+     // If user is logged in and authorized
+     if (user && isAuthorized) {
+@@ -30,11 +37,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
+       if (pathname === '/login' || pathname === '/signup' || pathname === '/unauthorized') {
+         router.push('/');
+       }
+-      // If they are an admin on a non-admin page, that's fine.
+-      // If they are NOT an admin but try to access admin pages, redirect.
+-      if (!isAdmin && isAdminRoute) {
+-        router.push('/admin/auth'); // or '/'
+-      }
+       return;
+     }
+ 
+@@ -46,7 +48,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
+       return;
+     }
+ 
+-    // If user is NOT logged in
++    // If user is NOT logged in (and not an admin trying to access admin pages)
+     if (!user) {
+       if (!isPublicRoute) {
+         router.push('/');
+@@ -66,6 +68,12 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
+ 
+   // This logic prevents content "flickering" while redirects are in flight.
+   const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
++  const isAdminRoute = pathname.startsWith('/admin');
++  
++  if (isAdmin && isAdminRoute) {
++    return <>{children}</>;
++  }
++  
+   if (!user && !isPublicRoute) {
+     // If not logged in and trying to access protected route, show nothing while redirecting.
+     return null;

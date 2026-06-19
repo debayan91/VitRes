@@ -1,0 +1,57 @@
+commit 9e01e0a43ea03620eaa1dac00df443d928200eab
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Wed Jul 16 16:17:00 2025 +0530
+
+    Implement core business logic functions
+
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index eb837b1..9cbf037 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -3,8 +3,7 @@
+ 
+ import { useUser } from "@/firebase";
+ import LoginForm from "@/components/login-form";
+-import { Loader2 } from "lucide-react";
+-import Image from "next/image";
++import { BookOpenCheck, Loader2 } from "lucide-react";
+ 
+ export default function Home() {
+   const { user, loading } = useUser();
+@@ -26,12 +25,10 @@ export default function Home() {
+               <LoginForm />
+             </div>
+             <div className="hidden md:flex flex-col items-start text-left">
+-                <div className="flex items-center gap-4 mb-4">
+-                    <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={100} height={40} className="dark:filter dark:grayscale dark:brightness-[900%]" />
+-                    <h1 className="text-4xl font-bold tracking-tight">
+-                        Faculty Slot Management Portal
+-                    </h1>
+-                </div>
++              <BookOpenCheck className="h-16 w-16 text-primary mb-4" />
++              <h1 className="text-4xl font-bold tracking-tight">
++                Faculty Slot Management Portal
++              </h1>
+               <p className="text-lg text-muted-foreground">
+                 Please sign in to manage your course schedules, book available slots, and view your timetable.
+               </p>
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 750f27c..1d4b372 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -103,11 +103,10 @@ export function Header() {
+     <header className="sticky top-0 z-50 w-full bg-background/50 backdrop-blur-xl">
+       {/* Main Header */}
+       <div className="container flex h-[15vh] max-w-screen-2xl items-center">
+-        <div className="mr-4 flex items-center">
+-          <Link href="/" className="mr-6 flex items-center space-x-4">
+-            <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={180} height={60} className="dark:hidden object-contain" />
+-            <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={180} height={60} className="hidden dark:block filter grayscale brightness-[900%] object-contain" />
+-            <span className="font-bold text-lg hidden sm:inline-block">Faculty Slot Management</span>
++        <div className="mr-4 flex">
++          <Link href="/" className="mr-6 flex items-center space-x-2">
++            <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="dark:hidden object-contain" />
++            <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="hidden dark:block filter grayscale brightness-[900%] object-contain" />
+           </Link>
+         </div>
+         <div className="flex flex-1 items-center justify-end space-x-4">

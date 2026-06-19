@@ -1,0 +1,263 @@
+commit 7d8da4b6dd51aa15e5cbc2702bca34f5b2c7964b
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Fri Oct 31 11:54:35 2025 +0000
+
+    why do i still see the signin page once im signedin
+
+diff --git a/src/app/login/page.tsx b/src/app/login/page.tsx
+index 00c7aff..8fec641 100644
+--- a/src/app/login/page.tsx
++++ b/src/app/login/page.tsx
+@@ -1,13 +1,13 @@
+ "use client";
+ 
+-import { useState } from "react";
++import { useEffect, useState } from "react";
+ import { useRouter } from "next/navigation";
+ import {
+   signInWithEmailAndPassword,
+   GoogleAuthProvider,
+   signInWithPopup,
+ } from "firebase/auth";
+-import { useAuth, useFirestore } from "@/firebase";
++import { useAuth, useFirestore, useUser } from "@/firebase";
+ import { Button } from "@/components/ui/button";
+ import {
+   Card,
+@@ -22,17 +22,25 @@ import { Label } from "@/components/ui/label";
+ import Link from "next/link";
+ import { useToast } from "@/hooks/use-toast";
+ import { Separator } from "@/components/ui/separator";
+-import { createFacultyProfile, getFacultyProfile } from "@/firebase/firestore/users";
++import { createFacultyProfile } from "@/firebase/firestore/users";
+ 
+ export default function LoginPage() {
+   const auth = useAuth();
+   const firestore = useFirestore();
+   const router = useRouter();
+   const { toast } = useToast();
++  const { user, loading: userLoading } = useUser();
++
+   const [email, setEmail] = useState("");
+   const [password, setPassword] = useState("");
+   const [isLoading, setIsLoading] = useState(false);
+ 
++  useEffect(() => {
++    if (!userLoading && user) {
++      router.push("/");
++    }
++  }, [user, userLoading, router]);
++
+   const handleLogin = async (e: React.FormEvent) => {
+     e.preventDefault();
+     setIsLoading(true);
+@@ -58,17 +66,13 @@ export default function LoginPage() {
+       const result = await signInWithPopup(auth, provider);
+       const user = result.user;
+ 
+-      // Check if user profile already exists, if not create one
+-      const existingProfile = await getFacultyProfile(firestore, user.uid);
+-      if (!existingProfile) {
+-        await createFacultyProfile(firestore, user.uid, {
+-            empId: user.uid.slice(0, 8), // simplified empId
+-            name: user.displayName || 'Google User',
+-            email: user.email!,
+-            role: 'faculty',
+-        });
+-      }
+-      
++      await createFacultyProfile(firestore, user.uid, {
++        empId: user.uid.slice(0, 8),
++        name: user.displayName || "Google User",
++        email: user.email!,
++        role: "faculty",
++      });
++
+       toast({ title: "Signed in with Google" });
+       router.push("/");
+     } catch (error: any) {
+@@ -82,6 +86,10 @@ export default function LoginPage() {
+     }
+   };
+ 
++  if (userLoading || (!userLoading && user)) {
++    return null; // Render nothing while checking auth status or if user is already logged in
++  }
++
+   return (
+     <div className="flex justify-center items-center h-screen -mt-24">
+       <Card className="w-full max-w-sm">
+@@ -119,16 +127,34 @@ export default function LoginPage() {
+             <Button className="w-full" type="submit" disabled={isLoading}>
+               {isLoading ? "Signing in..." : "Sign in"}
+             </Button>
+-             <Separator className="my-2" />
+-             <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading} type="button">
+-                <svg className="google-icon" viewBox="0 0 48 48">
+-                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+-                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+-                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+-                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+-                    <path fill="none" d="M0 0h48v48H0z"></path>
+-                </svg>
+-                Sign in with Google
++            <Separator className="my-2" />
++            <Button
++              variant="outline"
++              className="w-full"
++              onClick={handleGoogleSignIn}
++              disabled={isLoading}
++              type="button"
++            >
++              <svg className="google-icon" viewBox="0 0 48 48">
++                <path
++                  fill="#EA4335"
++                  d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
++                ></path>
++                <path
++                  fill="#4285F4"
++                  d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
++                ></path>
++                <path
++                  fill="#FBBC05"
++                  d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
++                ></path>
++                <path
++                  fill="#34A853"
++                  d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
++                ></path>
++                <path fill="none" d="M0 0h48v48H0z"></path>
++              </svg>
++              Sign in with Google
+             </Button>
+           </CardContent>
+           <CardFooter className="flex flex-col">
+diff --git a/src/app/my-booked-slots/page.tsx b/src/app/my-booked-slots/page.tsx
+new file mode 100644
+index 0000000..29d99e7
+--- /dev/null
++++ b/src/app/my-booked-slots/page.tsx
+@@ -0,0 +1,53 @@
++
++'use client';
++
++import { useUser } from '@/firebase';
++import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
++import { Loader2 } from 'lucide-react';
++import Link from 'next/link';
++
++export default function MyBookedSlotsPage() {
++  const { user, loading: userLoading } = useUser();
++
++  if (userLoading) {
++    return (
++      <div className="flex items-center justify-center h-64">
++        <Loader2 className="h-12 w-12 animate-spin text-primary" />
++      </div>
++    );
++  }
++
++  if (!user) {
++    return (
++      <div className="flex justify-center items-center h-screen -mt-24">
++        <Card className="w-full max-w-md text-center">
++          <CardHeader>
++            <CardTitle>Access Denied</CardTitle>
++          </CardHeader>
++          <CardContent>
++            <p>You must be logged in to view your booked slots.</p>
++            <Link href="/login" className="text-primary underline mt-4 inline-block">
++              Go to Login
++            </Link>
++          </CardContent>
++        </Card>
++      </div>
++    );
++  }
++
++  return (
++    <div className="container mx-auto p-4 md:p-8">
++      <Card>
++        <CardHeader>
++          <CardTitle>My Booked Slots</CardTitle>
++        </CardHeader>
++        <CardContent>
++          <p className="text-muted-foreground">
++            You have no booked slots yet.
++          </p>
++          {/* Placeholder for where the list of booked slots will go */}
++        </CardContent>
++      </Card>
++    </div>
++  );
++}
+diff --git a/src/components/course-registration.tsx b/src/components/course-registration.tsx
+index d3ffb9d..4899fc1 100644
+--- a/src/components/course-registration.tsx
++++ b/src/components/course-registration.tsx
+@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
+ import { CheckCircle, Loader2 } from "lucide-react";
+ import { useUser } from "@/firebase";
+ import Link from "next/link";
++import { CardDescription, CardTitle } from "./ui/card";
+ 
+ export default function CourseRegistration() {
+   const { user, faculty, loading: userLoading } = useUser();
+@@ -96,10 +97,17 @@ export default function CourseRegistration() {
+ 
+       {currentView === "courseSelection" && selectedCourse === null && (
+         <div id="course-selection-section">
+-           <h1 className="main-heading">
+-            Register for <span className="gradient-text">New Courses</span>
+-          </h1>
+-          <h2 className="sub-heading">Welcome, <span className="gradient-text">{faculty?.name || user?.email}</span>!</h2>
++           <div className="flex justify-between items-center mb-4">
++            <div>
++              <h1 className="main-heading">
++                Register for <span className="gradient-text">New Courses</span>
++              </h1>
++              <h2 className="sub-heading">Welcome, <span className="gradient-text">{faculty?.name || user?.email}</span>!</h2>
++            </div>
++            <Button asChild>
++                <Link href="/my-booked-slots">My Booked Slots</Link>
++            </Button>
++           </div>
+           <p className="mb-6 text-light">1. Please select a course to continue.</p>
+           <div className="space-y-4">
+             {MOCK_COURSES.map((course) => (
+diff --git a/src/firebase/auth/use-user.tsx b/src/firebase/auth/use-user.tsx
+index 7b773d1..03d913c 100644
+--- a/src/firebase/auth/use-user.tsx
++++ b/src/firebase/auth/use-user.tsx
+@@ -17,12 +17,21 @@ export function useUser() {
+   const auth = useAuth();
+   const firestore = useFirestore();
+   const [userState, setUserState] = useState<UserState>({
+-    user: auth?.currentUser ?? null,
++    user: null,
+     faculty: null,
+     loading: true,
+   });
+ 
+   useEffect(() => {
++    // Set initial state from currentUser, if available
++    if (auth?.currentUser) {
++      getFacultyProfile(firestore, auth.currentUser.uid).then(facultyProfile => {
++        setUserState({ user: auth.currentUser, faculty: facultyProfile, loading: false });
++      });
++    } else {
++        setUserState({ user: null, faculty: null, loading: false });
++    }
++
+     if (auth && firestore) {
+       const unsubscribe = onIdTokenChanged(auth, async (user) => {
+         if (user) {
+@@ -33,9 +42,6 @@ export function useUser() {
+         }
+       });
+       return () => unsubscribe();
+-    } else {
+-      // If auth or firestore is not available, we are not authenticated.
+-      setUserState({ user: null, faculty: null, loading: false });
+     }
+   }, [auth, firestore]);

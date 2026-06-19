@@ -1,0 +1,26 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/login/page.tsx",
+    "src/app/my-booked-slots/page.tsx",
+    "src/components/course-registration.tsx",
+    "src/firebase/auth/use-user.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-10-31T12:09:28+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-10-31T12:09:28+00:00",
+    "commit_message": "im again being asked to log in even when logged in",
+    "hash": "999dce2d63665d28c8c295e747395b7f516d3726",
+    "parent_hashes": [
+      "b042c9432e35135aec1e7fc5aef4227d8898aafd"
+    ]
+  },
+  "patch_id": "88248c8334abfca66df1d4c8212b5a4eb4ccf895"
+}

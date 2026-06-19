@@ -1,0 +1,78 @@
+commit 7d97534d7be6f9956928ebca65c7486d5e44a158
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Tue Nov 4 15:07:05 2025 +0000
+
+    add a 2nd thinner navbar below the current navbar and add  6 buttons
+
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 0d0e142..0be7d4b 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -37,7 +37,7 @@ export default function RootLayout({
+             <AdminProvider>
+               <AuthGuard>
+                 <Header />
+-                {children}
++                <div className="pt-8">{children}</div>
+                 <Toaster />
+               </AuthGuard>
+             </AdminProvider>
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 8203f3f..fd29be6 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -16,7 +16,11 @@ import {
+   UserCog,
+   Home,
+   DatabaseZap,
+-  ArrowLeftOnRectangleIcon,
++  LayoutDashboard,
++  BarChart3,
++  FileText,
++  Settings,
++  HelpCircle,
+   XCircle,
+ } from "lucide-react";
+ import {
+@@ -83,9 +87,19 @@ export function Header() {
+     return name.substring(0, 2).toUpperCase();
+   };
+ 
++  const navButtons = [
++    { name: "Dashboard", icon: LayoutDashboard },
++    { name: "Analytics", icon: BarChart3 },
++    { name: "Reports", icon: FileText },
++    { name: "Settings", icon: Settings },
++    { name: "Profile", icon: UserIcon },
++    { name: "Help", icon: HelpCircle },
++  ];
++
+   return (
+-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/50 backdrop-blur-xl">
+-      <div className="container flex h-24 max-w-screen-2xl items-center">
++    <header className="sticky top-0 z-50 w-full bg-background/50 backdrop-blur-xl">
++      {/* Main Header */}
++      <div className="container flex h-20 max-w-screen-2xl items-center">
+         <div className="mr-4 flex items-center">
+           <Link href="/" className="mr-6 flex items-center space-x-2">
+             <BookOpenCheck className="h-6 w-6" />
+@@ -181,6 +195,19 @@ export function Header() {
+           )}
+         </div>
+       </div>
++      {/* Secondary Navbar */}
++      <nav className="border-t border-border/40">
++        <div className="container flex h-12 max-w-screen-2xl items-center">
++            <div className="flex items-center space-x-2">
++                {navButtons.map((button) => (
++                    <Button key={button.name} variant="ghost" size="sm" className="h-8">
++                        <button.icon className="mr-2 h-4 w-4"/>
++                        {button.name}
++                    </Button>
++                ))}
++            </div>
++        </div>
++      </nav>
+     </header>
+   );
+ }

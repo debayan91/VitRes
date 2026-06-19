@@ -1,0 +1,35 @@
+commit 57b0264f8159cb15dad745126437c556dc16e776
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Thu Jun 5 16:17:00 2025 +0530
+
+    Initialize project and Firebase configuration
+
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 0c66713..55285ea 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -103,8 +103,8 @@ export function Header() {
+       <div className="container flex h-20 max-w-screen-2xl items-center">
+         <div className="mr-4 flex items-center">
+           <Link href="/" className="mr-6 flex items-center space-x-2">
+-            <Image src="/logo-dark.png" alt="Logo" width={32} height={32} className="dark:hidden" />
+-            <Image src="/logo-light.png" alt="Logo" width={32} height={32} className="hidden dark:block" />
++            <Image src="/unnamed.png" alt="Logo" width={32} height={32} className="dark:hidden filter grayscale invert" />
++            <Image src="/unnamed.png" alt="Logo" width={32} height={32} className="hidden dark:block filter grayscale brightness-200" />
+           </Link>
+         </div>
+         <div className="flex flex-1 items-center justify-end space-x-4">
+diff --git a/tailwind.config.ts b/tailwind.config.ts
+index 1bc1efa..9c2d272 100644
+--- a/tailwind.config.ts
++++ b/tailwind.config.ts
+@@ -18,6 +18,9 @@ const config = {
+       },
+     },
+     extend: {
++      brightness: {
++        200: '2',
++      },
+       colors: {
+         border: "hsl(var(--border))",
+         input: "hsl(var(--input))",

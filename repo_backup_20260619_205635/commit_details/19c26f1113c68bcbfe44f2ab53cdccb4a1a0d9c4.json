@@ -1,0 +1,25 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "package.json",
+    "public/unnamed.png",
+    "src/components/ui/unnamed.png"
+  ],
+  "metadata": {
+    "author_date": "2025-06-18T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-06-18T16:17:00+05:30",
+    "commit_message": "Define core HTML5 document structure",
+    "hash": "19c26f1113c68bcbfe44f2ab53cdccb4a1a0d9c4",
+    "parent_hashes": [
+      "3d10562862fee286aa902aa0da204c0a4a494374"
+    ]
+  },
+  "patch_id": "93ac1a577fe2401ee673f2c8412814f68cd1e957"
+}

@@ -1,0 +1,25 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/components/header.tsx",
+    "src/components/login-form.tsx",
+    "src/components/theme-toggle.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-04T15:32:37+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-04T15:32:37+00:00",
+    "commit_message": "in the navbar top right, I want to see the actual gmail picture of the u",
+    "hash": "9889d3dfa46256ff845c9425d20705177aa97845",
+    "parent_hashes": [
+      "5139b97ab664adfaeab7464d798b9492319ce60b"
+    ]
+  },
+  "patch_id": "b4376589c89ef4526a015a54a4f2cefcca97f615"
+}

@@ -1,0 +1,24 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/page.tsx",
+    "src/components/header.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-07-16T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-07-16T16:17:00+05:30",
+    "commit_message": "Implement core business logic functions",
+    "hash": "9e01e0a43ea03620eaa1dac00df443d928200eab",
+    "parent_hashes": [
+      "65760debd22921bf24bda33422dcca596e8ee345"
+    ]
+  },
+  "patch_id": "e5e011897659641150f17fc2fb94d0beef427f8e"
+}

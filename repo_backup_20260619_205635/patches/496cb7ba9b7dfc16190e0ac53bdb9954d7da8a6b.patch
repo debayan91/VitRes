@@ -1,0 +1,124 @@
+commit 496cb7ba9b7dfc16190e0ac53bdb9954d7da8a6b
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Tue Nov 4 14:28:18 2025 +0000
+
+    make sure that the admin can get into admin password and no need to sign
+
+diff --git a/src/app/admin/auth/page.tsx b/src/app/admin/auth/page.tsx
+index ef69777..8d1ae51 100644
+--- a/src/app/admin/auth/page.tsx
++++ b/src/app/admin/auth/page.tsx
+@@ -3,7 +3,6 @@
+ 
+ import { useState, useEffect } from 'react';
+ import { useRouter } from 'next/navigation';
+-import { useUser } from '@/firebase';
+ import { useAdmin } from '@/context/AdminProvider';
+ import { Button } from '@/components/ui/button';
+ import {
+@@ -17,33 +16,27 @@ import { Input } from '@/components/ui/input';
+ import { Label } from '@/components/ui/label';
+ import { useToast } from '@/hooks/use-toast';
+ import { Loader2 } from 'lucide-react';
+-import Link from 'next/link';
+ 
+ export default function AdminAuthPage() {
+   const router = useRouter();
+-  const { user, loading: userLoading } = useUser();
+-  const { isAdmin, setIsAdmin } = useAdmin();
++  const { isAdmin, setIsAdmin, loading: adminLoading } = useAdmin();
+   const { toast } = useToast();
+ 
+   const [password, setPassword] = useState('');
+   const [isLoading, setIsLoading] = useState(false);
+ 
+   useEffect(() => {
+-    // If user is not logged in and loading is finished, redirect them
+-    if (!userLoading && !user) {
+-      toast({ variant: 'destructive', title: 'Access Denied', description: 'You must be logged in to access this page.' });
+-      router.push('/login');
+-    }
+     // If user is already an admin, redirect to dashboard
+     if (isAdmin) {
+         router.push('/admin');
+     }
+-  }, [user, userLoading, isAdmin, router, toast]);
++  }, [isAdmin, router]);
+ 
+   const handlePasswordSubmit = (e: React.FormEvent) => {
+     e.preventDefault();
+     setIsLoading(true);
+ 
++    // This should be a secure, server-side check in a real application
+     if (password === 'password1234') {
+       setIsAdmin(true);
+       toast({ title: 'Admin Mode Activated', description: 'Redirecting to dashboard...' });
+@@ -59,7 +52,8 @@ export default function AdminAuthPage() {
+     }
+   };
+ 
+-  if (userLoading || !user || isAdmin) {
++  // While checking admin status from session or if already admin, show loader
++  if (adminLoading || isAdmin) {
+     return (
+       <div className="flex items-center justify-center h-screen -mt-24">
+         <Loader2 className="h-12 w-12 animate-spin text-primary" />
+@@ -72,9 +66,9 @@ export default function AdminAuthPage() {
+       <Card className="w-full max-w-sm">
+         <form onSubmit={handlePasswordSubmit}>
+           <CardHeader>
+-            <CardTitle className="text-2xl">Admin Verification</CardTitle>
++            <CardTitle className="text-2xl">Admin Authentication</CardTitle>
+             <CardDescription>
+-              Please enter the admin password to continue.
++              Enter the admin password to access the dashboard.
+             </CardDescription>
+           </CardHeader>
+           <CardContent className="grid gap-4">
+@@ -99,4 +93,3 @@ export default function AdminAuthPage() {
+     </div>
+   );
+ }
+-
+diff --git a/src/components/auth-guard.tsx b/src/components/auth-guard.tsx
+index 3a20417..d4b215d 100644
+--- a/src/components/auth-guard.tsx
++++ b/src/components/auth-guard.tsx
+@@ -7,7 +7,7 @@ import { useUser } from '@/firebase';
+ import { Loader2 } from 'lucide-react';
+ 
+ // List of routes that are publicly accessible or part of the auth flow
+-const PUBLIC_ROUTES = ['/', '/login', '/signup', '/unauthorized'];
++const PUBLIC_ROUTES = ['/', '/login', '/signup', '/unauthorized', '/admin/auth'];
+ 
+ export function AuthGuard({ children }: { children: React.ReactNode }) {
+   const { user, loading, isAuthorized } = useUser();
+@@ -25,6 +25,8 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
+       // User is logged in and authorized
+       // If they are on a public page (like /login or /unauthorized), redirect to home
+       if (isPublicRoute && pathname !== '/') {
++        // Exception: allow authorized users to still access admin auth
++        if (pathname === '/admin/auth') return;
+         router.push('/');
+       }
+     } else if (user && !isAuthorized) {
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 275c9e5..9f8eacf 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -152,7 +152,7 @@ export function Header() {
+             </>
+           ) : (
+             <div className="flex items-center gap-2">
+-              <Button asChild variant="outline" onClick={() => router.push('/admin/auth')}>
++              <Button variant="outline" onClick={() => router.push('/admin/auth')}>
+                 <Link href="/admin/auth">
+                   <UserCog className="mr-2 h-4 w-4" />
+                   Admin
+@@ -165,5 +165,3 @@ export function Header() {
+     </header>
+   );
+ }
+-
+-    
+\ No newline at end of file

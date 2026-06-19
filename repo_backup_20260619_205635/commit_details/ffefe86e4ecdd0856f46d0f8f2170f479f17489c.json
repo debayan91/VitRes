@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/components/header.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-04T15:18:20+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-04T15:18:20+00:00",
+    "commit_message": "including the search one",
+    "hash": "ffefe86e4ecdd0856f46d0f8f2170f479f17489c",
+    "parent_hashes": [
+      "84191478b4990f802f4bd2d46751139b05f86d29"
+    ]
+  },
+  "patch_id": "eb046d852faa34e69a1b5d95d69572b6b79e2654"
+}

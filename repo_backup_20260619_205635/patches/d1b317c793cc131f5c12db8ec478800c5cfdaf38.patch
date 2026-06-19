@@ -1,0 +1,791 @@
+commit d1b317c793cc131f5c12db8ec478800c5cfdaf38
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Tue Aug 12 16:17:00 2025 +0530
+
+    Enhance state management for user sessions
+
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 0be7d4b..b95ab06 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -15,8 +15,11 @@ const montserrat = Montserrat({
+ });
+ 
+ export const metadata: Metadata = {
+-  title: "Faculty Slot Management",
++  title: "SCOPE Research Portal",
+   description: "Book and manage faculty time slots",
++  icons: {
++    icon: "/icon.svg",
++  },
+ };
+ 
+ export default function RootLayout({
+@@ -26,7 +29,7 @@ export default function RootLayout({
+ }>) {
+   return (
+     <html lang="en" suppressHydrationWarning>
+-      <body className={cn(montserrat.className)}>
++      <body className={cn(montserrat.className, "min-h-screen flex flex-col")}>
+         <ThemeProvider
+           attribute="class"
+           defaultTheme="dark"
+@@ -37,7 +40,7 @@ export default function RootLayout({
+             <AdminProvider>
+               <AuthGuard>
+                 <Header />
+-                <div className="pt-8">{children}</div>
++                <main className="flex-grow flex flex-col">{children}</main>
+                 <Toaster />
+               </AuthGuard>
+             </AdminProvider>
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index 3dd2aa2..18c87b7 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -2,7 +2,7 @@
+ "use client";
+ 
+ import { useUser } from "@/firebase";
+-import LoginForm from "@/components/login-form";
++import AuthForm from "@/components/auth-form";
+ import { Loader2 } from "lucide-react";
+ 
+ export default function Home() {
+@@ -10,7 +10,7 @@ export default function Home() {
+ 
+   if (loading) {
+     return (
+-      <div className="flex items-center justify-center min-h-[calc(100vh-128px)]">
++      <div className="flex items-center justify-center flex-grow">
+         <Loader2 className="h-12 w-12 animate-spin text-primary" />
+       </div>
+     );
+@@ -18,15 +18,15 @@ export default function Home() {
+ 
+   if (!user) {
+     return (
+-      <main className="flex-grow flex items-center justify-center min-h-[calc(100vh-128px)]">
+-        <LoginForm />
++      <main className="flex-grow flex items-center justify-center">
++        <AuthForm />
+       </main>
+     );
+   }
+ 
+   // This is the view for logged-in users.
+   return (
+-     <main className="flex-grow flex items-center justify-center min-h-[calc(100vh-128px)]">
++     <main className="flex-grow flex items-center justify-center">
+         <div className="container mx-auto p-4 text-center">
+              <h1 className="text-4xl font-bold tracking-tight mb-4">
+                 Welcome, {user.displayName || user.email}!
+diff --git a/src/app/signup/page.tsx b/src/app/signup/page.tsx
+deleted file mode 100644
+index 0a5eef1..0000000
+--- a/src/app/signup/page.tsx
++++ /dev/null
+@@ -1,156 +0,0 @@
+-
+-"use client";
+-
+-import { useEffect, useState } from "react";
+-import { useRouter } from "next/navigation";
+-import { createUserWithEmailAndPassword } from "firebase/auth";
+-import { useAuth, useFirestore, useUser } from "@/firebase";
+-import { createFacultyProfile } from "@/firebase/firestore/user-profiles";
+-import { Button } from "@/components/ui/button";
+-import {
+-  Card,
+-  CardContent,
+-  CardDescription,
+-  CardFooter,
+-  CardHeader,
+-  CardTitle,
+-} from "@/components/ui/card";
+-import { Input } from "@/components/ui/input";
+-import { Label } from "@/components/ui/label";
+-import Link from "next/link";
+-import { useToast } from "@/hooks/use-toast";
+-import { Loader2 } from "lucide-react";
+-
+-export default function SignupPage() {
+-  const auth = useAuth();
+-  const firestore = useFirestore();
+-  const router = useRouter();
+-  const { toast } = useToast();
+-  const { user, loading: userLoading } = useUser();
+-  const [fullName, setFullName] = useState("");
+-  const [email, setEmail] = useState("");
+-  const [password, setPassword] = useState("");
+-  const [isLoading, setIsLoading] = useState(false);
+-
+-  useEffect(() => {
+-    if (!userLoading && user) {
+-      router.push("/");
+-    }
+-  }, [user, userLoading, router]);
+-
+-  const handleSignUp = async (e: React.FormEvent) => {
+-    e.preventDefault();
+-    setIsLoading(true);
+-
+-    if (password.length < 6) {
+-      toast({
+-        variant: "destructive",
+-        title: "Password Too Short",
+-        description: "Password must be at least 6 characters.",
+-      });
+-      setIsLoading(false);
+-      return;
+-    }
+-
+-    try {
+-      const userCredential = await createUserWithEmailAndPassword(
+-        auth,
+-        email,
+-        password
+-      );
+-      const user = userCredential.user;
+-
+-      await createFacultyProfile(firestore, user.uid, {
+-        empId: user.uid.slice(0, 8), // Use part of UID as a mock employee ID
+-        name: fullName,
+-        email: user.email!,
+-        role: "faculty",
+-      });
+-
+-      toast({ title: "Account Created!", description: "You are now logged in." });
+-      router.push("/");
+-    } catch (error: any) {
+-      toast({
+-        variant: "destructive",
+-        title: "Signup Failed",
+-        description: error.message,
+-      });
+-    } finally {
+-      setIsLoading(false);
+-    }
+-  };
+-
+-  if (userLoading || (!userLoading && user)) {
+-    return (
+-      <div className="flex items-center justify-center h-screen -mt-24">
+-        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+-      </div>
+-    );
+-  }
+-
+-  return (
+-    <div className="flex justify-center items-center h-screen -mt-24">
+-      <Card className="w-full max-w-sm">
+-        <form onSubmit={handleSignUp}>
+-          <CardHeader>
+-            <CardTitle className="text-2xl">Sign Up</CardTitle>
+-            <CardDescription>
+-              Enter your information to create an account.
+-            </CardDescription>
+-          </CardHeader>
+-          <CardContent className="grid gap-4">
+-            <div className="grid gap-2">
+-              <Label htmlFor="full-name">Full name</Label>
+-              <Input
+-                id="full-name"
+-                placeholder="Dr. Jane Doe"
+-                required
+-                value={fullName}
+-                onChange={(e) => setFullName(e.target.value)}
+-                disabled={isLoading}
+-              />
+-            </div>
+-            <div className="grid gap-2">
+-              <Label htmlFor="email">Email</Label>
+-              <Input
+-                id="email"
+-                type="email"
+-                placeholder="m@example.com"
+-                required
+-                value={email}
+-                onChange={(e) => setEmail(e.target.value)}
+-                disabled={isLoading}
+-              />
+-            </div>
+-            <div className="grid gap-2">
+-              <Label htmlFor="password">Password</Label>
+-              <Input
+-                id="password"
+-                type="password"
+-                required
+-                value={password}
+-                onChange={(e) => setPassword(e.target.value)}
+-                disabled={isLoading}
+-              />
+-            </div>
+-          </CardContent>
+-          <CardFooter className="flex flex-col">
+-            <Button className="w-full" type="submit" disabled={isLoading}>
+-              {isLoading ? "Creating account..." : "Create account"}
+-            </Button>
+-            <div className="mt-4 text-center text-sm">
+-              Already have an account?{" "}
+-              <Link href="/login" className="underline">
+-                Login
+-              </Link>
+-            </div>
+-          </CardFooter>
+-        </form>
+-      </Card>
+-    </div>
+-  );
+-}
+-
+-    
+-
+-    
+\ No newline at end of file
+diff --git a/src/components/auth-form.tsx b/src/components/auth-form.tsx
+new file mode 100644
+index 0000000..d9e1eaf
+--- /dev/null
++++ b/src/components/auth-form.tsx
+@@ -0,0 +1,20 @@
++
++"use client";
++
++import { useState } from "react";
++import LoginForm from "./login-form";
++import SignupForm from "./signup-form";
++
++export default function AuthForm() {
++  const [isLogin, setIsLogin] = useState(true);
++
++  const toggleForm = () => {
++    setIsLogin(!isLogin);
++  };
++
++  if (isLogin) {
++    return <LoginForm toggleForm={toggleForm} />;
++  }
++
++  return <SignupForm toggleForm={toggleForm} />;
++}
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index d13b3b0..7eed6ce 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -1,196 +1,104 @@
+ 
+-'use client';
++"use client";
+ 
+ import Link from "next/link";
+ import Image from "next/image";
+-import { usePathname, useRouter } from "next/navigation";
+-import { signOut } from "firebase/auth";
++import { usePathname } from "next/navigation";
+ import { useAuth, useUser } from "@/firebase";
+-import { ThemeToggle } from "./theme-toggle";
+-import { Button } from "./ui/button";
+-import {
+-  BookOpenCheck,
+-  LogOut,
+-  User as UserIcon,
+-  LogIn,
+-  ShieldCheck,
+-  UserCog,
+-  Home,
+-  DatabaseZap,
+-  FileText,
+-  CalendarCheck,
+-  Target,
+-  FilePlus,
+-  Search,
+-  XCircle,
+-} from "lucide-react";
+-import {
+-  DropdownMenu,
+-  DropdownMenuContent,
+-  DropdownMenuItem,
+-  DropdownMenuLabel,
+-  DropdownMenuSeparator,
+-  DropdownMenuTrigger,
+-} from "./ui/dropdown-menu";
+-import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
++import { Button } from "@/components/ui/button";
++import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
++import { signOut } from "firebase/auth";
+ import { useToast } from "@/hooks/use-toast";
+ import { useAdmin } from "@/context/AdminProvider";
+-import { Switch } from "./ui/switch";
+-import { Label } from "./ui/label";
++import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
++import { ChevronDown, LogOut, Search, User, UserCog } from "lucide-react";
+ import { Input } from "./ui/input";
+ import { cn } from "@/lib/utils";
++import { navButtons, adminNavButtons, facultyNavButtons, studentNavButtons } from "@/config/nav-links";
+ 
+ export function Header() {
++  const { user } = useUser();
+   const auth = useAuth();
+-  const { user, faculty } = useUser();
+-  const router = useRouter();
+-  const pathname = usePathname();
+   const { toast } = useToast();
+-  const { isAdmin, setIsAdmin, previousPath, setPreviousPath } = useAdmin();
++  const pathname = usePathname();
++  const { isAdmin, loading: adminLoading } = useAdmin();
+ 
+-  const handleSignOut = async () => {
+-    try {
+-      await signOut(auth);
+-      setIsAdmin(false); // Clear admin state on sign out
+-      toast({ title: "Signed Out", description: "You have been successfully signed out." });
+-      router.push("/");
+-    } catch (error: any) {
+-      toast({
+-        variant: "destructive",
+-        title: "Sign Out Failed",
+-        description: error.message,
+-      });
+-    }
++  const handleLogout = async () => {
++    await signOut(auth);
++    toast({ title: "Logged Out" });
+   };
+ 
+-  const handleAdminToggle = (isChecked: boolean) => {
+-    if (isChecked) {
+-      // If turning ON, save current path and navigate to admin auth page
+-      setPreviousPath(pathname);
+-      router.push('/admin/auth');
+-    } else {
+-      // If turning OFF, deactivate admin and go home or to previous path
+-      setIsAdmin(false);
+-      toast({ title: "Admin Mode Deactivated" });
+-      router.push(previousPath || '/');
+-    }
+-  };
+-  
+-  const handleExitAdminMode = () => {
+-      setIsAdmin(false);
+-      toast({ title: "Admin Mode Deactivated" });
+-      router.push(previousPath || '/');
+-  }
++  const isLoginPage = pathname === '/auth';
+ 
+-  const getInitials = (name: string) => {
+-    const names = name.split(" ");
+-    if (names.length > 1) {
+-      return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
+-    }
+-    return name.substring(0, 2).toUpperCase();
++  const getInitials = (name: string | null | undefined) => {
++    if (!name) return 'U';
++    return name.split(' ').map(n => n[0]).join('');
+   };
+ 
+-  const navButtons = [
+-    { name: "Documents for DCM", icon: FileText, href: "/documents-for-dcm" },
+-    { name: "Monthly Target", icon: Target, href: "/monthly-target" },
+-    { name: "Claim documents", icon: FilePlus, href: "/claim-documents" },
+-    { name: "Slot booking for DCM", icon: CalendarCheck, href: "/slot-booking-for-dcm" },
+-  ];
+-  
+-  const isLoginPage = pathname === '/' && !user;
++  if (adminLoading) {
++    return (
++        <header className="sticky top-0 z-50 w-full bg-background/50 backdrop-blur-xl">
++            <div className="container flex h-[15vh] max-w-screen-2xl items-center justify-between">
++                <div className="flex items-center space-x-4">
++                    <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="dark:hidden object-contain" />
++                    <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="hidden dark:block filter grayscale brightness-[900%] object-contain" />
++                </div>
++            </div>
++        </header>
++    );
++  }
+ 
+   return (
+     <header className="sticky top-0 z-50 w-full bg-background/50 backdrop-blur-xl">
+       {/* Main Header */}
+-      <div className="container flex h-[15vh] max-w-screen-2xl items-center">
+-        <div className="mr-4 flex">
+-          <Link href="/" className="mr-6 flex items-center space-x-4">
+-            <div>
+-                <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="dark:hidden object-contain" />
+-                <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="hidden dark:block filter grayscale brightness-[900%] object-contain" />
++      <div className="container flex h-[15vh] max-w-screen-2xl items-center justify-between">
++        <div className="flex items-center space-x-4">
++            <Link href="/" className="flex items-center space-x-4">
++              <div>
++                  <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="dark:hidden object-contain" />
++                  <Image src="https://d2lk14jtvqry1q.cloudfront.net/media/small_Vellore_Institute_of_Technology_Business_School_VIT_BS_54186d8069_43307f0402_809869aaa7_17ad59e62d.png" alt="Logo" width={220} height={80} className="hidden dark:block filter grayscale brightness-[900%] object-contain" />
++              </div>
++              <div className="border-r border-border/50 h-10"></div>
++            </Link>
++            <div className="hidden md:flex items-center space-x-2">
++                <h1 className="text-lg font-semibold text-foreground">SCOPE Research Portal</h1>
+             </div>
+-            <div className="border-r border-border/50 h-10"></div>
+-            <span className="text-2xl font-light text-primary whitespace-nowrap">SCOPE Research Portal</span>
+-          </Link>
+         </div>
+-        <div className="flex flex-1 items-center justify-end space-x-4">
+-          <ThemeToggle />
+-          {isAdmin && (
+-            <Button variant="outline" size="sm" onClick={handleExitAdminMode}>
+-                <XCircle className="mr-2 h-4 w-4" />
+-                Exit Admin Mode
+-            </Button>
+-          )}
+ 
+-          {user ? (
++        <div className="hidden md:flex items-center gap-4">
++          {user && !isLoginPage && (
+             <>
+-              {!isAdmin && (
+-                <div className="flex items-center space-x-2">
+-                  <Label htmlFor="admin-mode-switch" className="text-sm font-medium">
+-                    Admin
+-                  </Label>
+-                  <Switch
+-                    id="admin-mode-switch"
+-                    checked={isAdmin}
+-                    onCheckedChange={handleAdminToggle}
+-                  />
+-                </div>
+-              )}
+               <DropdownMenu>
+                 <DropdownMenuTrigger asChild>
+-                  <Button variant="ghost" className="backdrop-blur-xl relative h-8 w-8 rounded-full">
++                  <Button variant="ghost" className="flex items-center gap-2 h-10 no-shadow bg-transparent">
+                     <Avatar className="h-8 w-8">
+-                      <AvatarImage
+-                        src={user.photoURL || undefined}
+-                        alt={faculty?.name || user.email || ""}
+-                      />
+-                      <AvatarFallback>
+-                        {faculty?.name
+-                          ? getInitials(faculty.name)
+-                          : user.email
+-                          ? user.email.substring(0, 2).toUpperCase()
+-                          : <UserIcon />}
+-                      </AvatarFallback>
++                      <AvatarImage src={user.photoURL || undefined} />
++                      <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
+                     </Avatar>
++                    <div className="flex flex-col items-start">
++                      <span className="font-medium text-sm">{user.displayName || user.email}</span>
++                      <span className="text-xs text-muted-foreground">{isAdmin ? 'Admin' : 'Faculty'}</span>
++                    </div>
++                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                   </Button>
+                 </DropdownMenuTrigger>
+-                <DropdownMenuContent className="w-56" align="end" forceMount>
+-                  <DropdownMenuLabel className="font-normal">
+-                    <div className="flex flex-col space-y-1">
+-                      <p className="text-sm font-medium leading-none">
+-                        {faculty?.name}
+-                      </p>
+-                      <p className="text-xs leading-none text-muted-foreground">
+-                        {user.email}
+-                      </p>
+-                    </div>
+-                  </DropdownMenuLabel>
+-                  <DropdownMenuSeparator />
+-                   <DropdownMenuItem onClick={() => router.push('/')}>
+-                      <Home className="mr-2 h-4 w-4" />
+-                      <span>Home</span>
+-                    </DropdownMenuItem>
+-                  {isAdmin && (
+-                    <>
+-                      <DropdownMenuItem onClick={() => router.push('/admin')}>
+-                        <ShieldCheck className="mr-2 h-4 w-4" />
+-                        <span>Admin Dashboard</span>
+-                      </DropdownMenuItem>
+-                      <DropdownMenuItem onClick={() => router.push('/admin/templates')}>
+-                        <DatabaseZap className="mr-2 h-4 w-4" />
+-                        <span>Template Manager</span>
+-                      </DropdownMenuItem>
+-                    </>
+-                  )}
++                <DropdownMenuContent align="end" className="w-56">
++                  <DropdownMenuItem asChild>
++                    <Link href="/profile">
++                      <User className="mr-2 h-4 w-4" />
++                      <span>Profile</span>
++                    </Link>
++                  </DropdownMenuItem>
+                   <DropdownMenuSeparator />
+-                  <DropdownMenuItem onClick={handleSignOut}>
++                  <DropdownMenuItem onClick={handleLogout}>
+                     <LogOut className="mr-2 h-4 w-4" />
+-                    <span>Log out</span>
++                    <span>Logout</span>
+                   </DropdownMenuItem>
+                 </DropdownMenuContent>
+               </DropdownMenu>
+             </>
+-          ) : !isAdmin && !isLoginPage && (
++          )}
++          {!isAdmin && !isLoginPage && (
+             <div className="flex items-center gap-2">
+               <Button variant="outline" asChild>
+                 <Link href="/admin/auth">
+@@ -204,13 +112,13 @@ export function Header() {
+       </div>
+       {/* Secondary Navbar */}
+       {!isLoginPage && (
+-        <nav className="border-b border-border/40">
++        <nav className="hidden md:block border-b border-border/40">
+           <div className="container flex h-12 max-w-screen-2xl items-center justify-between">
+               <div className="flex items-center space-x-2">
+                   {navButtons.map((button) => (
+                     <Button key={button.name} variant="ghost" size="sm" className={cn("h-8 no-shadow", {"bg-transparent": true})} asChild>
+                       <Link href={button.href}>
+-                          <button.icon className="mr-2 h-4 w-4"/>
++                        <button.icon className="mr-2 h-4 w-4"/>
+                           {button.name}
+                       </Link>
+                     </Button>
+diff --git a/src/components/login-form.tsx b/src/components/login-form.tsx
+index 7f52f8d..0b993af 100644
+--- a/src/components/login-form.tsx
++++ b/src/components/login-form.tsx
+@@ -20,13 +20,16 @@ import {
+ } from "@/components/ui/card";
+ import { Input } from "@/components/ui/input";
+ import { Label } from "@/components/ui/label";
+-import Link from "next/link";
+ import { useToast } from "@/hooks/use-toast";
+ import { Separator } from "@/components/ui/separator";
+ import { createFacultyProfile } from "@/firebase/firestore/user-profiles";
+ import { Loader2 } from "lucide-react";
+ 
+-export default function LoginForm() {
++interface LoginFormProps {
++  toggleForm: () => void;
++}
++
++export default function LoginForm({ toggleForm }: LoginFormProps) {
+   const auth = useAuth();
+   const firestore = useFirestore();
+   const router = useRouter();
+@@ -151,9 +154,9 @@ export default function LoginForm() {
+         <CardFooter className="flex flex-col">
+           <div className="mt-4 text-center text-sm">
+             Don&apos;t have an account?{" "}
+-            <Link href="/signup" className="underline">
++            <button type="button" onClick={toggleForm} className="underline">
+               Sign up
+-            </Link>
++            </button>
+           </div>
+         </CardFooter>
+       </form>
+diff --git a/src/components/signup-form.tsx b/src/components/signup-form.tsx
+new file mode 100644
+index 0000000..d3d357b
+--- /dev/null
++++ b/src/components/signup-form.tsx
+@@ -0,0 +1,200 @@
++
++"use client";
++
++import { useState } from "react";
++import { useRouter } from "next/navigation";
++import {
++  createUserWithEmailAndPassword,
++  GoogleAuthProvider,
++  signInWithPopup,
++} from "firebase/auth";
++import { useAuth, useFirestore } from "@/firebase";
++import { createFacultyProfile } from "@/firebase/firestore/user-profiles";
++import { Button } from "@/components/ui/button";
++import {
++  Card,
++  CardContent,
++  CardDescription,
++  CardFooter,
++  CardHeader,
++  CardTitle,
++} from "@/components/ui/card";
++import { Input } from "@/components/ui/input";
++import { Label } from "@/components/ui/label";
++import { useToast } from "@/hooks/use-toast";
++import { Loader2 } from "lucide-react";
++import { Separator } from "./ui/separator";
++
++interface SignupFormProps {
++  toggleForm: () => void;
++}
++
++export default function SignupForm({ toggleForm }: SignupFormProps) {
++  const auth = useAuth();
++  const firestore = useFirestore();
++  const router = useRouter();
++  const { toast } = useToast();
++  const [fullName, setFullName] = useState("");
++  const [email, setEmail] = useState("");
++  const [password, setPassword] = useState("");
++  const [isLoading, setIsLoading] = useState(false);
++
++  const handleSignUp = async (e: React.FormEvent) => {
++    e.preventDefault();
++    setIsLoading(true);
++
++    if (password.length < 6) {
++      toast({
++        variant: "destructive",
++        title: "Password Too Short",
++        description: "Password must be at least 6 characters.",
++      });
++      setIsLoading(false);
++      return;
++    }
++
++    try {
++      const userCredential = await createUserWithEmailAndPassword(
++        auth,
++        email,
++        password
++      );
++      const user = userCredential.user;
++
++      await createFacultyProfile(firestore, user.uid, {
++        empId: user.uid.slice(0, 8), // Use part of UID as a mock employee ID
++        name: fullName,
++        email: user.email!,
++        role: "faculty",
++      });
++
++      toast({ title: "Account Created!", description: "You are now logged in." });
++      router.push("/");
++    } catch (error: any) {
++      toast({
++        variant: "destructive",
++        title: "Signup Failed",
++        description: error.message,
++      });
++    } finally {
++      setIsLoading(false);
++    }
++  };
++
++  const handleGoogleSignIn = async () => {
++    setIsLoading(true);
++    const provider = new GoogleAuthProvider();
++    try {
++      const result = await signInWithPopup(auth, provider);
++      const user = result.user;
++
++      // Check if a profile already exists before creating a new one
++      await createFacultyProfile(firestore, user.uid, {
++        empId: user.uid.slice(0, 8),
++        name: user.displayName || "Google User",
++        email: user.email!,
++        role: "faculty",
++      });
++
++      toast({ title: "Signed in with Google" });
++      router.push("/");
++    } catch (error: any) {
++      toast({
++        variant: "destructive",
++        title: "Google Sign-In Failed",
++        description: error.message,
++      });
++    } finally {
++      setIsLoading(false);
++    }
++  };
++
++  return (
++    <Card className="w-full max-w-sm">
++      <form onSubmit={handleSignUp}>
++        <CardHeader>
++          <CardTitle className="text-2xl">Sign Up</CardTitle>
++          <CardDescription>
++            Enter your information to create an account.
++          </CardDescription>
++        </CardHeader>
++        <CardContent className="grid gap-4">
++          <div className="grid gap-2">
++            <Label htmlFor="full-name">Full name</Label>
++            <Input
++              id="full-name"
++              placeholder="Dr. Jane Doe"
++              required
++              value={fullName}
++              onChange={(e) => setFullName(e.target.value)}
++              disabled={isLoading}
++            />
++          </div>
++          <div className="grid gap-2">
++            <Label htmlFor="email">Email</Label>
++            <Input
++              id="email"
++              type="email"
++              placeholder="m@example.com"
++              required
++              value={email}
++              onChange={(e) => setEmail(e.target.value)}
++              disabled={isLoading}
++            />
++          </div>
++          <div className="grid gap-2">
++            <Label htmlFor="password">Password</Label>
++            <Input
++              id="password"
++              type="password"
++              required
++              value={password}
++              onChange={(e) => setPassword(e.target.value)}
++              disabled={isLoading}
++            />
++          </div>
++          <Button className="w-full" type="submit" disabled={isLoading}>
++              {isLoading ? <Loader2 className="animate-spin" /> : "Create account"}
++          </Button>
++          <Separator className="my-2" />
++          <Button
++            variant="outline"
++            className="w-full"
++            onClick={handleGoogleSignIn}
++            disabled={isLoading}
++            type="button"
++          >
++            <svg className="mr-3 h-5 w-5" viewBox="0 0 48 48">
++              <path
++                fill="#EA4335"
++                d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
++              ></path>
++              <path
++                fill="#4285F4"
++                d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
++              ></path>
++              <path
++                fill="#FBBC05"
++                d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
++              ></path>
++              <path
++                fill="#34A853"
++                d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
++              ></path>
++              <path fill="none" d="M0 0h48v48H0z"></path>
++            </svg>
++            Sign up with Google
++          </Button>
++        </CardContent>
++        <CardFooter>
++          <div className="mt-4 text-center text-sm">
++            Already have an account?{" "}
++            <button type="button" onClick={toggleForm} className="underline">
++              Login
++            </button>
++          </div>
++        </CardFooter>
++      </form>
++    </Card>
++  );
++}

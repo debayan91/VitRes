@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "README.md"
+  ],
+  "metadata": {
+    "author_date": "2025-11-01T15:42:53+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-01T15:42:53+00:00",
+    "commit_message": "first commit",
+    "hash": "f0b6047aabde6a57517576ea9b64d096fb12bc9f",
+    "parent_hashes": [
+      "d2e29cf27784cf6690184ec343de9ea9ffab2116"
+    ]
+  },
+  "patch_id": "eb263e6dc6f1ff8023835f73abfb38e9505e8518"
+}

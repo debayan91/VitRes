@@ -1,0 +1,24 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/components/header.tsx",
+    "src/context/AdminProvider.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-04T14:59:17+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-04T14:59:17+00:00",
+    "commit_message": "in admin mode there must be a button always in the navbar that takes the",
+    "hash": "b3ac344556ca81350065978d6f25c1a3306e48b6",
+    "parent_hashes": [
+      "ddbe63475599dc696155532f6197cf68ba25e45f"
+    ]
+  },
+  "patch_id": "d45a918077657d3453f33ff88ca2396afe1b9c52"
+}

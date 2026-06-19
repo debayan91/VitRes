@@ -1,0 +1,37 @@
+commit 48cdefb3cbc0085672c6709a7d324b50de4ef550
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Fri Oct 31 10:45:33 2025 +0000
+
+    i need a slower animation and a much more transparent green and a predom
+
+diff --git a/src/app/globals.css b/src/app/globals.css
+index ea59e61..0070754 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -4,7 +4,7 @@
+ 
+ @layer base {
+   :root {
+-    --background: 0 0% 4%; /* Black */
++    --background: 0 0% 0%; /* Black */
+     --foreground: 210 40% 98%;
+ 
+     --card: 0 0% 4%;
+@@ -36,7 +36,7 @@
+   }
+ 
+   .dark {
+-    --background: 0 0% 4%; /* Black */
++    --background: 0 0% 0%; /* Black */
+     --foreground: 210 40% 98%;
+ 
+     --card: 0 0% 4%;
+@@ -120,7 +120,7 @@
+ .animated-gradient-bg {
+   background: linear-gradient(-45deg, hsl(var(--background)), hsl(var(--secondary)), hsl(var(--background)));
+   background-size: 400% 400%;
+-  animation: gradient-animation 15s ease infinite;
++  animation: gradient-animation 25s ease infinite;
+ }
+ 
+ .gradient-text {

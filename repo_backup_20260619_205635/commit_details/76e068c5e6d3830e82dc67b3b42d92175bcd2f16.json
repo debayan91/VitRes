@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "package.json"
+  ],
+  "metadata": {
+    "author_date": "2025-11-02T01:12:12+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-02T01:12:12+00:00",
+    "commit_message": "Try fixing this error: `Build Error: Module not found: Can't resolve '@r",
+    "hash": "76e068c5e6d3830e82dc67b3b42d92175bcd2f16",
+    "parent_hashes": [
+      "0991d6ba445c9ffd7f54f0c19d7da3ff874921fb"
+    ]
+  },
+  "patch_id": "d8f90fa38cfa82b063c5150dd904dd32d0d05042"
+}

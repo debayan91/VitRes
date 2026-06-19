@@ -1,0 +1,24 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/globals.css",
+    "src/components/header.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-04T15:17:25+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-04T15:17:25+00:00",
+    "commit_message": "can you remove the shadows behind just the buttons in the 2nd navbar",
+    "hash": "84191478b4990f802f4bd2d46751139b05f86d29",
+    "parent_hashes": [
+      "46d511b69d52595906259173166b1f5a1cb4507d"
+    ]
+  },
+  "patch_id": "f8a7334cfb5a9700ef9eb3846080d6a776f8901a"
+}

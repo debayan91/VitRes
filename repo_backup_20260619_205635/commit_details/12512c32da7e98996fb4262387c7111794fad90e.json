@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/icon.svg"
+  ],
+  "metadata": {
+    "author_date": "2025-07-23T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-07-23T16:17:00+05:30",
+    "commit_message": "Resolve module resolution errors for custom aliases",
+    "hash": "12512c32da7e98996fb4262387c7111794fad90e",
+    "parent_hashes": [
+      "2bd2c74919703c296b818d35637c704eb3744816"
+    ]
+  },
+  "patch_id": "657f0092a49448ff9abbab8c4e1cd0929b681d25"
+}

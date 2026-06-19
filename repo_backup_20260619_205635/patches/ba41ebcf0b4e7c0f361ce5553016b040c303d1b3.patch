@@ -1,0 +1,90 @@
+commit ba41ebcf0b4e7c0f361ce5553016b040c303d1b3
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Tue Nov 4 14:30:11 2025 +0000
+
+    you messed up somewhere. I am seeing a 404. make sure to recheck everyth
+
+diff --git a/src/components/auth-guard.tsx b/src/components/auth-guard.tsx
+index d4b215d..11ad28b 100644
+--- a/src/components/auth-guard.tsx
++++ b/src/components/auth-guard.tsx
+@@ -5,12 +5,14 @@ import { usePathname, useRouter } from 'next/navigation';
+ import { useEffect } from 'react';
+ import { useUser } from '@/firebase';
+ import { Loader2 } from 'lucide-react';
++import { useAdmin } from '@/context/AdminProvider';
+ 
+ // List of routes that are publicly accessible or part of the auth flow
+ const PUBLIC_ROUTES = ['/', '/login', '/signup', '/unauthorized', '/admin/auth'];
+ 
+ export function AuthGuard({ children }: { children: React.ReactNode }) {
+   const { user, loading, isAuthorized } = useUser();
++  const { isAdmin } = useAdmin();
+   const router = useRouter();
+   const pathname = usePathname();
+ 
+@@ -20,29 +22,39 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
+     }
+ 
+     const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
++    const isAdminRoute = pathname.startsWith('/admin') && pathname !== '/admin/auth';
+ 
++    // If user is logged in and authorized
+     if (user && isAuthorized) {
+-      // User is logged in and authorized
+-      // If they are on a public page (like /login or /unauthorized), redirect to home
+-      if (isPublicRoute && pathname !== '/') {
+-        // Exception: allow authorized users to still access admin auth
+-        if (pathname === '/admin/auth') return;
++      // If they are on a public auth page (like /login or /unauthorized), redirect to home
++      if (pathname === '/login' || pathname === '/signup' || pathname === '/unauthorized') {
+         router.push('/');
+       }
+-    } else if (user && !isAuthorized) {
+-      // User is logged in but NOT authorized
+-      // If they are not on the unauthorized page, redirect them there
++      // If they are an admin on a non-admin page, that's fine.
++      // If they are NOT an admin but try to access admin pages, redirect.
++      if (!isAdmin && isAdminRoute) {
++        router.push('/admin/auth'); // or '/'
++      }
++      return;
++    }
++
++    // If user is logged in but NOT authorized
++    if (user && !isAuthorized) {
+       if (pathname !== '/unauthorized') {
+         router.push('/unauthorized');
+       }
+-    } else {
+-      // User is not logged in
+-      // If trying to access a protected page, redirect to the login page (which is '/')
++      return;
++    }
++
++    // If user is NOT logged in
++    if (!user) {
+       if (!isPublicRoute) {
+         router.push('/');
+       }
++      return;
+     }
+-  }, [user, loading, isAuthorized, router, pathname]);
++
++  }, [user, loading, isAuthorized, router, pathname, isAdmin]);
+ 
+   if (loading) {
+     return (
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 9f8eacf..f8cbe2d 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -152,7 +152,7 @@ export function Header() {
+             </>
+           ) : (
+             <div className="flex items-center gap-2">
+-              <Button variant="outline" onClick={() => router.push('/admin/auth')}>
++              <Button variant="outline" asChild>
+                 <Link href="/admin/auth">
+                   <UserCog className="mr-2 h-4 w-4" />
+                   Admin

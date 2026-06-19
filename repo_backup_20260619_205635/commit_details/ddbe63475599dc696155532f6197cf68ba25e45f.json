@@ -1,0 +1,26 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/admin/page.tsx",
+    "src/components/auth-guard.tsx",
+    "src/firebase/firestore/admin.ts",
+    "src/lib/types.ts"
+  ],
+  "metadata": {
+    "author_date": "2025-11-04T14:55:03+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-04T14:55:03+00:00",
+    "commit_message": "now add a feature to the admin dashboard that will let the admin add som",
+    "hash": "ddbe63475599dc696155532f6197cf68ba25e45f",
+    "parent_hashes": [
+      "a56671369595eb54ded66289ea86a62d591dde05"
+    ]
+  },
+  "patch_id": "e7affdaed9b1624b2c7b27ec8546870696d3caff"
+}

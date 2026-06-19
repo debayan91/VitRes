@@ -1,0 +1,115 @@
+commit 1b02bcc1f488d3ac30e81ad4a3d989c5a90cf4b9
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sun Nov 2 03:45:27 2025 +0000
+
+    can you go thru the backend part and just check if everything is fine in
+
+diff --git a/src/firebase/firestore/slot-booking.ts b/src/firebase/firestore/slot-booking.ts
+index dd01484..6f0a60b 100644
+--- a/src/firebase/firestore/slot-booking.ts
++++ b/src/firebase/firestore/slot-booking.ts
+@@ -9,7 +9,7 @@ import {
+ } from 'firebase/firestore';
+ 
+ // This function is for a FACULTY member to book an available slot
+-export async function bookSlot(db: Firestore, slotId: string, facultyEmpId: string, facultyName: string) {
++export async function bookSlot(db: Firestore, slotId: string, facultyUserId: string, facultyName: string) {
+   const slotRef = doc(db, 'slots', slotId);
+ 
+   try {
+@@ -29,7 +29,7 @@ export async function bookSlot(db: Firestore, slotId: string, facultyEmpId: stri
+ 
+       transaction.update(slotRef, {
+         is_booked: true,
+-        booked_by: facultyEmpId,
++        booked_by: facultyUserId, // Use the unique User ID
+         faculty_name: facultyName, // Also store the name for easier display
+       });
+     });
+@@ -40,7 +40,7 @@ export async function bookSlot(db: Firestore, slotId: string, facultyEmpId: stri
+ }
+ 
+ // This function is for a FACULTY member to cancel their own booking
+-export async function cancelBooking(db: Firestore, slotId: string, facultyEmpId: string) {
++export async function cancelBooking(db: Firestore, slotId: string, facultyUserId: string) {
+     const slotRef = doc(db, 'slots', slotId);
+   
+     try {
+@@ -51,7 +51,7 @@ export async function cancelBooking(db: Firestore, slotId: string, facultyEmpId:
+         }
+         
+         const slotData = slotSnap.data();
+-        if (slotData.booked_by !== facultyEmpId) {
++        if (slotData.booked_by !== facultyUserId) {
+           throw new Error("You can only cancel your own bookings.");
+         }
+   
+@@ -70,3 +70,4 @@ export async function cancelBooking(db: Firestore, slotId: string, facultyEmpId:
+     
+ 
+     
++
+diff --git a/src/firebase/firestore/user-profiles.ts b/src/firebase/firestore/user-profiles.ts
+index 506ff76..69ff62b 100644
+--- a/src/firebase/firestore/user-profiles.ts
++++ b/src/firebase/firestore/user-profiles.ts
+@@ -10,9 +10,9 @@ import {
+ } from 'firebase/firestore';
+ 
+ export interface Faculty extends DocumentData {
+-  id: string; // Add id to the interface
++  id: string; // The document ID, which is the same as the user's uid
+   empId: string;
+-  userId?: string; // Is on the document, but not required for creation
++  userId?: string; 
+   name: string;
+   email: string;
+   department?: string;
+@@ -26,22 +26,22 @@ export async function getFacultyProfile(db: Firestore, userId: string): Promise<
+     if (facultySnap.exists()) {
+         return { id: facultySnap.id, ...facultySnap.data() } as Faculty;
+     } else {
+-        // Return null instead of logging an error, as this is an expected case for new users.
+         return null;
+     }
+ }
+ 
+-export async function createFacultyProfile(db: Firestore, userId: string, data: Omit<Faculty, 'userId' | 'id'>) {
++export async function createFacultyProfile(db: Firestore, userId: string, data: { name: string, email: string, role: 'faculty' | 'admin' }) {
+     const facultyRef = doc(db, 'faculties', userId);
+     const facultySnap = await getDoc(facultyRef);
+ 
+     if (!facultySnap.exists()) {
+       await setDoc(facultyRef, {
++          empId: userId.slice(0, 8), // For mock purposes
+           ...data,
+           userId,
+           createdAt: serverTimestamp(),
+           updatedAt: serverTimestamp(),
+-      }, { merge: true }); // Use merge to be safe
++      }, { merge: true });
+     }
+ }
+ 
+diff --git a/src/lib/types.ts b/src/lib/types.ts
+index 8dbde77..2edc47b 100644
+--- a/src/lib/types.ts
++++ b/src/lib/types.ts
+@@ -28,14 +28,14 @@ export interface ScheduleTemplate {
+ // Represents a specific, final slot document in the main 'slots' collection
+ export interface Slot {
+   id: string; // The document ID from Firestore
+-  slot_datetime: string | Date; // Should be treated as a Date object
++  slot_datetime: any; // Firestore Timestamp object - use .toDate()
+   duration_minutes: number;
+   course_name: string | null;
+   faculty_name: string | null;
+   room_number: string | null;
+   is_bookable: boolean;
+   is_booked: boolean;
+-  booked_by: string | null; // The empId of the faculty who booked it
++  booked_by: string | null; // The faculty's user ID (uid)
+ }
+ 
+     
+\ No newline at end of file

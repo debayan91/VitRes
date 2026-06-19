@@ -1,0 +1,156 @@
+commit 6f3551cc7f722e8278f16b5e2ef071df24e6b3f9
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Fri Aug 15 16:17:00 2025 +0530
+
+    Add conditional rendering for authenticated routes
+
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index b95ab06..7e22f39 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -32,7 +32,7 @@ export default function RootLayout({
+       <body className={cn(montserrat.className, "min-h-screen flex flex-col")}>
+         <ThemeProvider
+           attribute="class"
+-          defaultTheme="dark"
++          defaultTheme="light"
+           enableSystem
+           disableTransitionOnChange
+         >
+diff --git a/src/components/admin-toggler.tsx b/src/components/admin-toggler.tsx
+new file mode 100644
+index 0000000..a922a09
+--- /dev/null
++++ b/src/components/admin-toggler.tsx
+@@ -0,0 +1,36 @@
++
++"use client";
++
++import { useAdmin } from "@/context/AdminProvider";
++import { Switch } from "@/components/ui/switch";
++import { Label } from "@/components/ui/label";
++import { useRouter, usePathname } from "next/navigation";
++
++export function AdminToggler() {
++  const { isAdmin, setIsAdmin, setPreviousPath, previousPath } = useAdmin();
++  const router = useRouter();
++  const pathname = usePathname();
++
++  const handleToggle = (isChecked: boolean) => {
++    if (isChecked) {
++      if (!pathname.startsWith("/admin")) {
++        setPreviousPath(pathname);
++      }
++      router.push("/admin/auth");
++    } else {
++      setIsAdmin(false);
++      router.push(previousPath || "/");
++    }
++  };
++
++  return (
++    <div className="flex items-center space-x-2">
++      <Switch
++        id="admin-mode"
++        checked={isAdmin}
++        onCheckedChange={handleToggle}
++      />
++      <Label htmlFor="admin-mode">Admin Mode</Label>
++    </div>
++  );
++}
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 9549c42..b4f33d0 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -6,20 +6,13 @@ import Image from "next/image";
+ import { usePathname } from "next/navigation";
+ import { useAuth, useUser } from "@/firebase";
+ import { Button } from "@/components/ui/button";
+-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+ import { signOut } from "firebase/auth";
+ import { useToast } from "@/hooks/use-toast";
+-import {
+-  DropdownMenu,
+-  DropdownMenuTrigger,
+-  DropdownMenuContent,
+-  DropdownMenuItem,
+-  DropdownMenuSeparator,
+-} from "@/components/ui/dropdown-menu";
+-import { ChevronDown, LogOut, User } from "lucide-react";
++import { LogOut } from "lucide-react";
+ import { cn } from "@/lib/utils";
+ import { navButtons } from "@/config/nav-links";
+ import { ThemeToggle } from "./theme-toggle";
++import { AdminToggler } from "./admin-toggler";
+ 
+ export function Header() {
+   const { user, isAuthorized, loading } = useUser();
+@@ -34,14 +27,6 @@ export function Header() {
+ 
+   const isLoginPage = pathname === "/auth";
+ 
+-  const getInitials = (name: string | null | undefined) => {
+-    if (!name) return "U";
+-    return name
+-      .split(" ")
+-      .map((n) => n[0])
+-      .join("");
+-  };
+-
+   if (loading) {
+     return (
+       <header className="sticky top-0 z-50 w-full bg-background/50 backdrop-blur-xl">
+@@ -101,44 +86,15 @@ export function Header() {
+         <div className="hidden md:flex items-center gap-4">
+           {user && isAuthorized ? (
+             <>
+-              <DropdownMenu>
+-                <DropdownMenuTrigger asChild>
+-                  <Button
+-                    variant="ghost"
+-                    className="flex items-center gap-2 h-10 no-shadow bg-transparent"
+-                  >
+-                    <Avatar className="h-8 w-8">
+-                      <AvatarImage src={user.photoURL || undefined} />
+-                      <AvatarFallback>
+-                        {getInitials(user.displayName)}
+-                      </AvatarFallback>
+-                    </Avatar>
+-                    <div className="flex flex-col items-start">
+-                      <span className="font-medium text-sm">
+-                        {user.displayName || user.email}
+-                      </span>
+-                      <span className="text-xs text-muted-foreground">
+-                        Faculty
+-                      </span>
+-                    </div>
+-                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
+-                  </Button>
+-                </DropdownMenuTrigger>
+-                <DropdownMenuContent align="end" className="w-56">
+-                  <DropdownMenuItem asChild>
+-                    <Link href="/profile">
+-                      <User className="mr-2 h-4 w-4" />
+-                      <span>Profile</span>
+-                    </Link>
+-                  </DropdownMenuItem>
+-                  <DropdownMenuSeparator />
+-                  <DropdownMenuItem onClick={handleLogout}>
+-                    <LogOut className="mr-2 h-4 w-4" />
+-                    <span>Logout</span>
+-                  </DropdownMenuItem>
+-                </DropdownMenuContent>
+-              </DropdownMenu>
+               <ThemeToggle />
++              <span className="text-green-600 font-thin">
++                {user.displayName || user.email}
++              </span>
++              <AdminToggler />
++              <Button onClick={handleLogout} variant="outline">
++                <LogOut className="mr-2 h-4 w-4" />
++                Logout
++              </Button>
+             </>
+           ) : (
+             <ThemeToggle />

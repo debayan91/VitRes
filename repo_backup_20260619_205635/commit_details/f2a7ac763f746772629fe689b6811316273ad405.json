@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "firestore.indexes.json"
+  ],
+  "metadata": {
+    "author_date": "2025-11-02T04:18:31+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-02T04:18:31+00:00",
+    "commit_message": "FirebaseError: The query requires an index. You can create it here: http",
+    "hash": "f2a7ac763f746772629fe689b6811316273ad405",
+    "parent_hashes": [
+      "29e7a53f2c4b3f788597f9124645e1de8d49943f"
+    ]
+  },
+  "patch_id": "a7cf7dcae577074ed59f9e3cf7510617cd8fe961"
+}

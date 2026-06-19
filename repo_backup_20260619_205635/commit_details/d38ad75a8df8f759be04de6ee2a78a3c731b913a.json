@@ -1,0 +1,24 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "next.config.ts",
+    "src/components/header.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-06-29T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-06-29T16:17:00+05:30",
+    "commit_message": "Adjust accent color transparency for UI blending",
+    "hash": "d38ad75a8df8f759be04de6ee2a78a3c731b913a",
+    "parent_hashes": [
+      "5d32aef601db8c06ec2f14bdb281171ae2ac825d"
+    ]
+  },
+  "patch_id": "3e2f3159e4b1fb5fb68788a28c9fb649a2dc960f"
+}

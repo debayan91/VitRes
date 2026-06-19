@@ -1,0 +1,24 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/login/page.tsx",
+    "src/components/header.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-01T19:53:56+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-01T19:53:56+00:00",
+    "commit_message": "do you see the admin login button in the navbar????\nor the login page???",
+    "hash": "074fefbcc49aed16acbb9b73b0110e52846e9f0a",
+    "parent_hashes": [
+      "1d067a8aa5d69aaeb3cee4cdfaa70ca703fd2609"
+    ]
+  },
+  "patch_id": "2ecb549710d720f0dadae8eac1cb1e1089cc726a"
+}

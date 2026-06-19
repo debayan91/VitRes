@@ -1,0 +1,42 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "firestore.rules",
+    "functions/package.json",
+    "functions/src/index.ts",
+    "functions/tsconfig.json",
+    "src/app/admin/auth/page.tsx",
+    "src/app/admin/page.tsx",
+    "src/app/admin/templates/page.tsx",
+    "src/app/claim/page.tsx",
+    "src/app/documents/page.tsx",
+    "src/app/my-booked-slots/page.tsx",
+    "src/app/slot-booking-for-dcm/page.tsx",
+    "src/components/admin-nav.tsx",
+    "src/components/admin-toggler.tsx",
+    "src/components/course-registration.tsx",
+    "src/config/nav-links.ts",
+    "src/context/AdminProvider.tsx",
+    "src/firebase/firestore/schedule-management.ts",
+    "src/firebase/firestore/seed.ts",
+    "src/firebase/firestore/slot-booking.ts",
+    "src/lib/types.ts"
+  ],
+  "metadata": {
+    "author_date": "2025-08-20T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-08-20T16:17:00+05:30",
+    "commit_message": "Integrate 3D icosahedron animation",
+    "hash": "aed7dc270a05d1b593ac4721ee767721bbbd3960",
+    "parent_hashes": [
+      "6f3551cc7f722e8278f16b5e2ef071df24e6b3f9"
+    ]
+  },
+  "patch_id": "47a06fc8e8407b23abe205bc79af22986e659eb2"
+}

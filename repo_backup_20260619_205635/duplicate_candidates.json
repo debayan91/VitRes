@@ -1,0 +1,26 @@
+[
+  {
+    "commit_a": {
+      "hash": "bdec99da880f0a9199d0f9188b05df7aa019a1af",
+      "message": "Try fixing this error: `Runtime Error: Error: Module not found: Can't re"
+    },
+    "commit_b": {
+      "hash": "76e068c5e6d3830e82dc67b3b42d92175bcd2f16",
+      "message": "Try fixing this error: `Build Error: Module not found: Can't resolve '@r"
+    },
+    "score": 98.46,
+    "reasons": [
+      "identical patch-id",
+      "same files changed",
+      "similar insertion/deletion counts",
+      "similar commit messages"
+    ],
+    "details": {
+      "file_overlap_ratio": 1.0,
+      "insertion_similarity": 1.0,
+      "deletion_similarity": 1.0,
+      "message_similarity": 0.833,
+      "patch_similarity": 0.675
+    }
+  }
+]

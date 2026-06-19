@@ -1,0 +1,60 @@
+commit 6c22348e754cab6ca5c2f2a7a9096d7416b21dee
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sun Nov 2 01:17:43 2025 +0000
+
+    new
+
+diff --git a/package-lock.json b/package-lock.json
+index 46a5182..faaedbf 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -25,6 +25,7 @@
+         "lucide-react": "^0.379.0",
+         "next": "15.3.3",
+         "next-themes": "^0.3.0",
++        "radix": "^0.0.0",
+         "react": "^18",
+         "react-day-picker": "^8.10.1",
+         "react-dom": "^18",
+@@ -6745,6 +6746,12 @@
+         }
+       ]
+     },
++    "node_modules/radix": {
++      "version": "0.0.0",
++      "resolved": "https://registry.npmjs.org/radix/-/radix-0.0.0.tgz",
++      "integrity": "sha512-7hNRr3nbJH3vMepLpg5Je0B6ezlW8PdZuaPI79vVE2BslBKOOpP5/q9GILJ9JFFlhqNorDe4EFMwTkzlskyUUg==",
++      "license": "MIT"
++    },
+     "node_modules/react": {
+       "version": "18.3.1",
+       "resolved": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+diff --git a/package.json b/package.json
+index 77e060d..15041c8 100644
+--- a/package.json
++++ b/package.json
+@@ -26,6 +26,7 @@
+     "lucide-react": "^0.379.0",
+     "next": "15.3.3",
+     "next-themes": "^0.3.0",
++    "radix": "^0.0.0",
+     "react": "^18",
+     "react-day-picker": "^8.10.1",
+     "react-dom": "^18",
+@@ -34,13 +35,13 @@
+     "tailwindcss-animate": "^1.0.7"
+   },
+   "devDependencies": {
+-    "typescript": "^5",
+     "@types/node": "^20",
+     "@types/react": "^18",
+     "@types/react-dom": "^18",
++    "eslint": "^8",
++    "eslint-config-next": "14.2.3",
+     "postcss": "^8",
+     "tailwindcss": "^3.4.1",
+-    "eslint": "^8",
+-    "eslint-config-next": "14.2.3"
++    "typescript": "^5"
+   }
+ }

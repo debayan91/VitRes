@@ -1,0 +1,406 @@
+commit b042c9432e35135aec1e7fc5aef4227d8898aafd
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Fri Oct 31 12:07:00 2025 +0000
+
+    for every booking that is made - the backend db needs to be upadated and
+
+diff --git a/firestore.rules b/firestore.rules
+index aa25004..4c69d62 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -4,18 +4,24 @@ rules_version = '2';
+ service cloud.firestore {
+   match /databases/{database}/documents {
+ 
++    function isOwner(userId) {
++      return request.auth.uid == userId;
++    }
++
+     // Allow a user to read and create their own faculty document.
+     // Update and delete are disallowed for now to prevent users from changing their role.
+     match /faculties/{userId} {
+-      allow get, create: if request.auth.uid == userId;
++      allow get, create: if isOwner(userId);
+     }
+ 
+     // Slots can be read by any authenticated user.
+-    // Booking/releasing a slot (write) should be handled by secure backend functions,
+-    // so we will keep this restrictive for now.
+     match /slots/{slotId} {
+       allow read: if request.auth != null;
+-      allow write: if false; // To be handled by backend functions later
++      // Allow a user to update a slot only if they are booking it (isBooked: false -> true)
++      allow update: if request.auth != null
++                    && resource.data.isBooked == true
++                    && resource.data.bookedBy == request.resource.data.bookedBy // User can't change who booked it
++                    && request.resource.data.isBooked == true;
+     }
+ 
+     // Activity logs are for admins, so we restrict access for now.
+diff --git a/package-lock.json b/package-lock.json
+index 4ae1092..3fc95d7 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -22,6 +22,7 @@
+         "next-themes": "^0.3.0",
+         "react": "^18",
+         "react-dom": "^18",
++        "react-firebase-hooks": "^5.1.1",
+         "tailwind-merge": "^2.3.0",
+         "tailwindcss-animate": "^1.0.7"
+       },
+@@ -6564,6 +6565,16 @@
+         "react": "^18.3.1"
+       }
+     },
++    "node_modules/react-firebase-hooks": {
++      "version": "5.1.1",
++      "resolved": "https://registry.npmjs.org/react-firebase-hooks/-/react-firebase-hooks-5.1.1.tgz",
++      "integrity": "sha512-y2UpWs82xs+39q5Rc/wq316ca52QsC0n8m801V+yM4IC4hbfOL4yQPVSh7w+ydstdvjN9F+lvs1WrO2VYxpmdA==",
++      "license": "Apache-2.0",
++      "peerDependencies": {
++        "firebase": ">= 9.0.0",
++        "react": ">= 16.8.0"
++      }
++    },
+     "node_modules/react-is": {
+       "version": "16.13.1",
+       "resolved": "https://registry.npmjs.org/react-is/-/react-is-16.13.1.tgz",
+diff --git a/package.json b/package.json
+index b75eefc..d7d71e8 100644
+--- a/package.json
++++ b/package.json
+@@ -17,12 +17,14 @@
+     "@radix-ui/react-toast": "^1.1.5",
+     "class-variance-authority": "^0.7.0",
+     "clsx": "^2.1.1",
++
+     "firebase": "^10.12.2",
+     "lucide-react": "^0.379.0",
+     "next": "15.3.3",
+     "next-themes": "^0.3.0",
+     "react": "^18",
+     "react-dom": "^18",
++    "react-firebase-hooks": "^5.1.1",
+     "tailwind-merge": "^2.3.0",
+     "tailwindcss-animate": "^1.0.7"
+   },
+diff --git a/src/components/course-registration.tsx b/src/components/course-registration.tsx
+index 4899fc1..d625360 100644
+--- a/src/components/course-registration.tsx
++++ b/src/components/course-registration.tsx
+@@ -1,22 +1,39 @@
++
+ "use client";
+ 
+ import { useState } from "react";
+-import { MOCK_COURSES, MOCK_SLOTS } from "@/lib/mock-data";
++import { MOCK_COURSES } from "@/lib/mock-data";
+ import type { Course, Slot } from "@/lib/types";
+ import { Button } from "@/components/ui/button";
+ import { CheckCircle, Loader2 } from "lucide-react";
+-import { useUser } from "@/firebase";
++import { useFirestore, useUser } from "@/firebase";
+ import Link from "next/link";
++import { useCollection } from "react-firebase-hooks/firestore";
++import { collection } from "firebase/firestore";
++import { bookSlot } from "@/firebase/firestore/slots";
+ import { CardDescription, CardTitle } from "./ui/card";
+ 
++function formatSlotTime(date: Date) {
++  const day = date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
++  const time = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
++  return `${day} @ ${time}`;
++}
++
++function getDisplayTime(date: Date) {
++  return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
++}
++
+ export default function CourseRegistration() {
+   const { user, faculty, loading: userLoading } = useUser();
++  const firestore = useFirestore();
++
++  const [slotsData, slotsLoading, slotsError] = useCollection(collection(firestore, "slots"));
++
+   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+   const [selectedDay, setSelectedDay] = useState<string | null>(null);
+   const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
+   const [currentView, setCurrentView] = useState("courseSelection");
+   const [isLoading, setIsLoading] = useState(false);
+-  const [slotsData, setSlotsData] = useState(MOCK_SLOTS);
+ 
+   const resetApp = () => {
+     setSelectedCourse(null);
+@@ -25,20 +42,22 @@ export default function CourseRegistration() {
+     setCurrentView("courseSelection");
+   };
+ 
+-  if (userLoading) {
+-     return (
++  const loading = userLoading || slotsLoading;
++
++  if (loading) {
++    return (
+       <div className="flex items-center justify-center h-64">
+         <Loader2 className="h-12 w-12 animate-spin text-primary" />
+       </div>
+     );
+   }
+ 
+-  if (!user) {
++  if (!user || !faculty) {
+     return (
+-        <div className="text-center">
+-            <h1 className="main-heading">Welcome to the Faculty Portal</h1>
+-            <p className="sub-heading">Please <Link href="/login" className="underline text-primary">log in</Link> to register for courses.</p>
+-        </div>
++      <div className="text-center">
++        <h1 className="main-heading">Welcome to the Faculty Portal</h1>
++        <p className="sub-heading">Please <Link href="/login" className="underline text-primary">log in</Link> to register for courses.</p>
++      </div>
+     )
+   }
+ 
+@@ -55,41 +74,52 @@ export default function CourseRegistration() {
+     setCurrentView("slotSelection");
+   };
+ 
+-  const handleSlotSelect = (slot: Slot) => {
++  const handleSlotSelect = async (slot: Slot) => {
++    const formattedTime = formatSlotTime(new Date(slot.slotDatetime));
+     const isConfirmed = confirm(
+-      `Confirm booking for ${selectedCourse?.name} at ${slot.time}?`
++      `Confirm booking for ${selectedCourse?.name} at ${formattedTime}?`
+     );
+     if (isConfirmed) {
+       setIsLoading(true);
+-      setTimeout(() => {
+-        // Simulate booking
+-        const updatedSlots = { ...slotsData };
+-        const courseSlots = updatedSlots[selectedCourse!.id];
+-        const slotIndex = courseSlots.findIndex((s) => s.id === slot.id);
+-        if (slotIndex > -1) {
+-          updatedSlots[selectedCourse!.id][slotIndex].isBooked = true;
+-        }
+-        setSlotsData(updatedSlots);
+-        setSelectedSlot(slot);
++      try {
++        await bookSlot(firestore, slot.id, faculty.empId);
++        // We need to shape the selected slot to have the right data for confirmation screen
++        const confirmedSlot = { ...slot, time: formattedTime };
++        setSelectedSlot(confirmedSlot as any); // hack for now for demonstration
+         setCurrentView("confirmation");
++      } catch (error: any) {
++        console.error("Failed to book slot:", error);
++        alert(`Error booking slot: ${error.message}`);
++      } finally {
+         setIsLoading(false);
+-      }, 500);
++      }
+     }
+   };
+   
++  const allSlots: Slot[] = slotsData ? slotsData.docs.map(doc => ({ id: doc.id, ...doc.data() } as Slot)) : [];
++  
+   const getAvailableDays = () => {
+     if (!selectedCourse) return [];
+-    const slots = slotsData[selectedCourse.id] || [];
+-    const availableDays = slots
+-      .filter((slot) => !slot.isBooked)
+-      .map((slot) => slot.time.split(",")[0])
+-      .filter((day, index, self) => self.indexOf(day) === index);
++    
++    const courseSlots = allSlots.filter(slot => slot.courseId === selectedCourse.id && !slot.isBooked);
++    const availableDays = [...new Set(courseSlots.map(slot => new Date(slot.slotDatetime).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })))];
++    
+     return availableDays;
+   };
++  
++  const getSlotsForDay = () => {
++    if (!selectedCourse || !selectedDay) return [];
++    
++    return allSlots.filter(slot => {
++        const slotDate = new Date(slot.slotDatetime);
++        const slotDayString = slotDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
++        return slot.courseId === selectedCourse.id && slotDayString === selectedDay;
++    });
++  }
+ 
+   return (
+     <div className="card-container w-full max-w-2xl mx-auto">
+-      {isLoading && (
++      {(isLoading || loading) && (
+         <div className="absolute inset-0 bg-background/80 flex items-center justify-center z-50 rounded-lg">
+           <Loader2 className="h-12 w-12 animate-spin text-primary" />
+         </div>
+@@ -144,7 +174,7 @@ export default function CourseRegistration() {
+             <h2 className="section-heading">Select a Time Slot</h2>
+             <p className="mb-6 text-light">3. Available slots for <span className="font-medium-theme text-normal">{selectedCourse.name}</span> on <span className="font-medium-theme text-normal">{selectedDay}</span>.</p>
+             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+-                {slotsData[selectedCourse.id].filter(slot => slot.time.startsWith(selectedDay!)).map(slot => (
++                {getSlotsForDay().map(slot => (
+                     <Button 
+                         key={slot.id} 
+                         className="slot-button"
+@@ -152,7 +182,7 @@ export default function CourseRegistration() {
+                         disabled={slot.isBooked}
+                         onClick={() => handleSlotSelect(slot)}
+                     >
+-                        {slot.time.split('@')[1].trim()}
++                        {getDisplayTime(new Date(slot.slotDatetime))}
+                     </Button>
+                 ))}
+             </div>
+@@ -168,7 +198,7 @@ export default function CourseRegistration() {
+           <h2 className="section-heading !text-center">Registration Confirmed!</h2>
+           <p className="sub-heading !text-center !mb-1">Thank you, <span className="font-medium-theme text-normal">{faculty?.name}</span>.</p>
+           <p className="mb-4 text-light">
+-            Your slot for <span className="font-medium-theme text-normal">{selectedCourse?.name}</span> on <span className="font-medium-theme text-normal">{selectedSlot.time}</span> is booked.
++            Your slot for <span className="font-medium-theme text-normal">{selectedCourse?.name}</span> on <span className="font-medium-theme text-normal">{(selectedSlot as any).time}</span> is booked.
+           </p>
+           <p className="text-sm mb-6 text-light">A confirmation email has been *simulated* to <span className="font-medium-theme text-light">{user?.email}</span>.</p>
+ 
+diff --git a/src/firebase/firestore/slots.ts b/src/firebase/firestore/slots.ts
+new file mode 100644
+index 0000000..06d2842
+--- /dev/null
++++ b/src/firebase/firestore/slots.ts
+@@ -0,0 +1,25 @@
++
++'use client';
++import {
++  doc,
++  updateDoc,
++  serverTimestamp,
++  type Firestore,
++  getDoc,
++} from 'firebase/firestore';
++
++export async function bookSlot(db: Firestore, slotId: string, facultyEmpId: string) {
++    const slotRef = doc(db, 'slots', slotId);
++
++    // Check if slot is already booked in a transaction to be safe
++    const slotSnap = await getDoc(slotRef);
++    if (slotSnap.exists() && slotSnap.data().isBooked) {
++        throw new Error("This slot has already been booked by someone else.");
++    }
++
++    await updateDoc(slotRef, {
++        isBooked: true,
++        bookedBy: facultyEmpId,
++        updatedAt: serverTimestamp(),
++    });
++}
+diff --git a/src/firebase/firestore/users.ts b/src/firebase/firestore/users.ts
+index 2314c7f..805541d 100644
+--- a/src/firebase/firestore/users.ts
++++ b/src/firebase/firestore/users.ts
+@@ -1,3 +1,4 @@
++
+ 'use client';
+ import {
+   doc,
+@@ -17,12 +18,21 @@ export interface Faculty extends DocumentData {
+   role: 'faculty' | 'admin';
+ }
+ 
++export interface Slot extends DocumentData {
++  id: string;
++  slotDatetime: string;
++  durationMinutes: number;
++  courseId: string;
++  isBooked: boolean;
++  bookedBy?: string;
++}
++
+ export async function getFacultyProfile(db: Firestore, userId: string): Promise<Faculty | null> {
+     const facultyRef = doc(db, 'faculties', userId);
+     const facultySnap = await getDoc(facultyRef);
+ 
+     if (facultySnap.exists()) {
+-        return facultySnap.data() as Faculty;
++        return { id: facultySnap.id, ...facultySnap.data() } as Faculty;
+     } else {
+         // Return null instead of logging an error, as this is an expected case for new users.
+         return null;
+@@ -31,13 +41,14 @@ export async function getFacultyProfile(db: Firestore, userId: string): Promise<
+ 
+ export async function createFacultyProfile(db: Firestore, userId: string, data: Omit<Faculty, 'userId'>) {
+     const facultyRef = doc(db, 'faculties', userId);
+-    // The user document may not exist yet, so we don't need to check with getDoc first.
+-    // setDoc with { merge: true } will create it if it's missing, or update it if it exists.
+-    // For this flow, we only expect to be creating.
+-    await setDoc(facultyRef, {
+-        ...data,
+-        userId,
+-        createdAt: serverTimestamp(),
+-        updatedAt: serverTimestamp(),
+-    });
++    const facultySnap = await getDoc(facultyRef);
++
++    if (!facultySnap.exists()) {
++      await setDoc(facultyRef, {
++          ...data,
++          userId,
++          createdAt: serverTimestamp(),
++          updatedAt: serverTimestamp(),
++      });
++    }
+ }
+diff --git a/src/lib/mock-data.ts b/src/lib/mock-data.ts
+index ff55781..8fec420 100644
+--- a/src/lib/mock-data.ts
++++ b/src/lib/mock-data.ts
+@@ -1,4 +1,4 @@
+-import { Course, Slot, User } from './types';
++import { Course } from './types';
+ 
+ export const MOCK_USER_EMAIL = "jane.doe@university.edu";
+ 
+@@ -8,21 +8,4 @@ export const MOCK_COURSES: Course[] = [
+   { id: "C3", name: "AI in the Classroom", description: "Integrating generative AI responsibly." }
+ ];
+ 
+-export const MOCK_SLOTS: { [courseId: string]: Slot[] } = {
+-  "C1": [
+-    { id: "S1", time: "Mon, Oct 30 @ 10:00 AM", isBooked: false },
+-    { id: "S2", time: "Mon, Oct 30 @ 02:00 PM", isBooked: true },
+-    { id: "S3", time: "Tue, Oct 31 @ 10:00 AM", isBooked: false },
+-    { id: "S9", time: "Tue, Oct 31 @ 11:00 AM", isBooked: false },
+-  ],
+-  "C2": [
+-    { id: "S4", time: "Wed, Nov 1 @ 09:00 AM", isBooked: false },
+-    { id: "S5", time: "Wed, Nov 1 @ 11:00 AM", isBooked: false },
+-    { id: "S10", time: "Thu, Nov 2 @ 09:00 AM", isBooked: false },
+-  ],
+-  "C3": [
+-    { id: "S6", time: "Mon, Oct 30 @ 04:00 PM", isBooked: true },
+-    { id: "S7", time: "Tue, Oct 31 @ 04:00 PM", isBooked: true },
+-    { id: "S8", time: "Wed, Nov 1 @ 04:00 PM", isBooked: false },
+-  ]
+-};
++// MOCK_SLOTS is no longer needed as we will fetch from Firestore.
+diff --git a/src/lib/types.ts b/src/lib/types.ts
+index 0176607..7dc6ab6 100644
+--- a/src/lib/types.ts
++++ b/src/lib/types.ts
+@@ -1,5 +1,5 @@
+ import { type User as FirebaseUser } from "firebase/auth";
+-import type { Faculty as FacultyDoc } from "@/firebase/firestore/users";
++import type { Faculty as FacultyDoc, Slot as SlotDoc } from "@/firebase/firestore/users";
+ 
+ // We can extend the base user with our own faculty profile data
+ export interface User extends FirebaseUser, Partial<FacultyDoc> {}
+@@ -10,8 +10,7 @@ export interface Course {
+   description: string;
+ }
+ 
+-export interface Slot {
+-  id: string;
+-  time: string;
+-  isBooked: boolean;
++// Update Slot type to match Firestore schema
++export interface Slot extends SlotDoc {
++  id: string; // The document ID from Firestore
+ }

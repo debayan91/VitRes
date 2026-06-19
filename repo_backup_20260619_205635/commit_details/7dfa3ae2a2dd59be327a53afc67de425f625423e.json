@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/components/header.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-01T18:59:20+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-01T18:59:20+00:00",
+    "commit_message": "the activate admin button doesnt take me to the dashboard i want and whe",
+    "hash": "7dfa3ae2a2dd59be327a53afc67de425f625423e",
+    "parent_hashes": [
+      "01420505b1d90f33e706f0d2eb16e0bcd3aa364a"
+    ]
+  },
+  "patch_id": "22b2c9a9e38eb5205af5b0a2b5c4654fed36d809"
+}

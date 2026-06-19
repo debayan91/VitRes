@@ -1,0 +1,749 @@
+[
+  {
+    "hash": "726bc72f35c467110ef49c10be68262cb8469f7f",
+    "date": "2025-11-04T15:35:44+00:00",
+    "message": "now on clicking the user logo, i see a menu, that has a transparent bg b",
+    "patch_id": "6a8ecd0a07e425cf46ce9d159209d7e6c067392e",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/theme-toggle.tsx",
+      "src/components/ui/dropdown-menu.tsx"
+    ]
+  },
+  {
+    "hash": "5139b97ab664adfaeab7464d798b9492319ce60b",
+    "date": "2025-11-04T15:24:11+00:00",
+    "message": "now just for that theme switcher button remove all hover effects border",
+    "patch_id": "0ef30b13f7fbca85a2186fbdc5237678982c3fea",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/theme-toggle.tsx"
+    ]
+  },
+  {
+    "hash": "84191478b4990f802f4bd2d46751139b05f86d29",
+    "date": "2025-11-04T15:17:25+00:00",
+    "message": "can you remove the shadows behind just the buttons in the 2nd navbar",
+    "patch_id": "f8a7334cfb5a9700ef9eb3846080d6a776f8901a",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "72a4f0b9605d9e1f18ee116096a3cb5448a22b2b",
+    "date": "2025-11-04T15:13:11+00:00",
+    "message": "now we need to rename the buttons.\n\nDocuments for DCM\nMonthly Target\nCla",
+    "patch_id": "48cee560908c6b2df4469948afa265bbac9ca6e9",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "ddbe63475599dc696155532f6197cf68ba25e45f",
+    "date": "2025-11-04T14:55:03+00:00",
+    "message": "now add a feature to the admin dashboard that will let the admin add som",
+    "patch_id": "e7affdaed9b1624b2c7b27ec8546870696d3caff",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/admin/page.tsx",
+      "src/components/auth-guard.tsx",
+      "src/firebase/firestore/admin.ts",
+      "src/lib/types.ts"
+    ]
+  },
+  {
+    "hash": "496cb7ba9b7dfc16190e0ac53bdb9954d7da8a6b",
+    "date": "2025-11-04T14:28:18+00:00",
+    "message": "make sure that the admin can get into admin password and no need to sign",
+    "patch_id": "d8106f7caa42e76cdc5665a7b6d56e1a549dc4fe",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/admin/auth/page.tsx",
+      "src/components/auth-guard.tsx",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "94449f6ae5159bcd000824950118fe9a6a779a92",
+    "date": "2025-11-04T14:24:47+00:00",
+    "message": "I cannot see the firestore change",
+    "patch_id": "203e5a87f243c5b5f20bd2e815ba4e38411782c4",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/auth-guard.tsx",
+      "src/firebase/auth/use-user.tsx"
+    ]
+  },
+  {
+    "hash": "b62159f3eef521890a19a91711db1fdba40e9716",
+    "date": "2025-11-04T14:17:39+00:00",
+    "message": "now in this entire system I need to additional layer of security. So I n",
+    "patch_id": "778e0533a321eaf90dc26bbe96cfde5876db7f0b",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "docs/backend.json",
+      "package-lock.json",
+      "package.json",
+      "src/app/layout.tsx",
+      "src/app/unauthorized/page.tsx",
+      "src/components/auth-guard.tsx",
+      "src/firebase/auth/use-user.tsx"
+    ]
+  },
+  {
+    "hash": "ec89c33fd881213208c8be5570924d90aa1b7d9a",
+    "date": "2025-11-02T04:24:57+00:00",
+    "message": "1/2\n\nNext.js 15.3.3 (outdated)\nWebpack\nConsole Error\n\nThe final argumen",
+    "patch_id": "3d952d1b3172a5d9453299314ad926a8304e8dc0",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/course-registration.tsx"
+    ]
+  },
+  {
+    "hash": "f12e7608229ada8ff3f0f0ded7388606b1d5ab2b",
+    "date": "2025-11-02T04:23:12+00:00",
+    "message": "1/1\n\nNext.js 15.3.3 (outdated)\nWebpack\nConsole Error\n\nFirebaseError: Th",
+    "patch_id": "4ecb92ae37e638a971012ae8f5e78402d36538a8",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/course-registration.tsx"
+    ]
+  },
+  {
+    "hash": "29e7a53f2c4b3f788597f9124645e1de8d49943f",
+    "date": "2025-11-02T04:17:20+00:00",
+    "message": "now the thing is when i am in admin mode, i can see what is bookable and",
+    "patch_id": "bffc1ada9eaa05f0c90b094ecc540139bbc98f71",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/course-registration.tsx"
+    ]
+  },
+  {
+    "hash": "965e1aa0053063bcfbf51c01824dacbbf547db43",
+    "date": "2025-11-02T04:03:16+00:00",
+    "message": "now in cms view i see one more wrong thing the l1 a2 and all of that are",
+    "patch_id": "6afcc4d809ee1a88ee63d2e2b8a3a8b4537a668b",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/admin/page.tsx",
+      "src/firebase/firestore/schedule-management.ts",
+      "src/firebase/firestore/template-setup.ts",
+      "src/lib/types.ts"
+    ]
+  },
+  {
+    "hash": "ae9ceebf3b31442cfc7f5117a1700413338ca6a9",
+    "date": "2025-11-02T03:50:29+00:00",
+    "message": "now the main thing\n\nwhen i go to admin mode to a certain date and set so",
+    "patch_id": "1df26a1c11087154b968dc3dddf18e038db5b403",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/admin/page.tsx",
+      "src/components/course-registration.tsx"
+    ]
+  },
+  {
+    "hash": "1b02bcc1f488d3ac30e81ad4a3d989c5a90cf4b9",
+    "date": "2025-11-02T03:45:27+00:00",
+    "message": "can you go thru the backend part and just check if everything is fine in",
+    "patch_id": "e2671a8458fbe1633432fdddadc844190a3b3aee",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/firebase/firestore/slot-booking.ts",
+      "src/firebase/firestore/user-profiles.ts",
+      "src/lib/types.ts"
+    ]
+  },
+  {
+    "hash": "c9c7261741b7ebec3c0e09a611006f9aca8ca0ac",
+    "date": "2025-11-02T03:30:15+00:00",
+    "message": "why do all slots show open in admin view to the rightmost column\nand thw",
+    "patch_id": "e4025341d7131d229c78bc8b6588b4071c3dd637",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/course-registration.tsx",
+      "src/firebase/firestore/slot-booking.ts"
+    ]
+  },
+  {
+    "hash": "598286ac831830f37cb594cfed408f32b0dd5b36",
+    "date": "2025-11-02T03:17:50+00:00",
+    "message": "make it green",
+    "patch_id": "9ce901b66b9236e9dc2571dbdd4a8785fc93bdfd",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/icon.svg"
+    ]
+  },
+  {
+    "hash": "3573220067ec5b5e1e9f8937be46d940e7419911",
+    "date": "2025-11-02T03:06:33+00:00",
+    "message": "what happened",
+    "patch_id": "18ff2ab6da368c10ec13c9cda5ed7cd98c1affee",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/admin/page.tsx",
+      "src/app/admin/templates/page.tsx",
+      "src/app/my-booked-slots/page.tsx",
+      "src/app/signup/page.tsx",
+      "src/components/course-registration.tsx",
+      "src/components/header.tsx",
+      "src/components/login-form.tsx",
+      "src/firebase/auth/use-user.tsx",
+      "src/firebase/firestore/schedule-management.ts",
+      "src/firebase/firestore/slot-booking.ts",
+      "src/firebase/firestore/template-setup.ts",
+      "src/firebase/firestore/templates.ts",
+      "src/firebase/firestore/user-profiles.ts",
+      "src/lib/timetable.ts",
+      "src/lib/types.ts"
+    ]
+  },
+  {
+    "hash": "eac01a35924eb80d2b83b1b0b0649c5e32eb5351",
+    "date": "2025-11-02T02:54:30+00:00",
+    "message": "Console Error\n\nError: Schedule template for 'monday' not found.\n\nsrc/fi",
+    "patch_id": "e85ec1458c72d40bb2a7a190bc6c988b8f4108e4",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/admin/page.tsx",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "a6fd13165f5a40bc87cb7e3ea7ad87597e07cf0f",
+    "date": "2025-11-02T02:52:22+00:00",
+    "message": "Console Error\n\nFirebaseError: Missing or insufficient permissions.",
+    "patch_id": "73cf6416e64dac1a554c44e70fcb63a61904ae57",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "firestore.rules"
+    ]
+  },
+  {
+    "hash": "b5b36539dd8c059a9aa024289f266ec46dc460f8",
+    "date": "2025-11-02T02:51:11+00:00",
+    "message": "okay so i am in the admin page and i clicked on generate and it said ins",
+    "patch_id": "8077ef35b905870d8471193c4e7f069e421dd22e",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "firestore.rules"
+    ]
+  },
+  {
+    "hash": "bdec99da880f0a9199d0f9188b05df7aa019a1af",
+    "date": "2025-11-02T01:14:07+00:00",
+    "message": "Try fixing this error: `Runtime Error: Error: Module not found: Can't re",
+    "patch_id": "d8f90fa38cfa82b063c5150dd904dd32d0d05042",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "package.json"
+    ]
+  },
+  {
+    "hash": "56a809e14498d3038f8d0a0320de6b321846bd4e",
+    "date": "2025-11-02T01:13:38+00:00",
+    "message": "Try fixing this error: `Build Error: Module not found: Can't resolve 're",
+    "patch_id": "94520e5c807a617ebf5ac3765e5fdf322a0ca4e0",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "package-lock.json",
+      "package.json"
+    ]
+  },
+  {
+    "hash": "76e068c5e6d3830e82dc67b3b42d92175bcd2f16",
+    "date": "2025-11-02T01:12:12+00:00",
+    "message": "Try fixing this error: `Build Error: Module not found: Can't resolve '@r",
+    "patch_id": "d8f90fa38cfa82b063c5150dd904dd32d0d05042",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "package.json"
+    ]
+  },
+  {
+    "hash": "b243f2afe4f5fba8c834ac9e26fa0a92050a1501",
+    "date": "2025-11-01T20:03:22+00:00",
+    "message": "what if we dont have a dedicated login page at all.\nafter all before log",
+    "patch_id": "20667a19e393ff949d31c62d405139f546e797bf",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/login/page.tsx",
+      "src/app/page.tsx",
+      "src/components/header.tsx",
+      "src/components/login-form.tsx"
+    ]
+  },
+  {
+    "hash": "074fefbcc49aed16acbb9b73b0110e52846e9f0a",
+    "date": "2025-11-01T19:53:56+00:00",
+    "message": "do you see the admin login button in the navbar????\nor the login page???",
+    "patch_id": "2ecb549710d720f0dadae8eac1cb1e1089cc726a",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/login/page.tsx",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "1d067a8aa5d69aaeb3cee4cdfaa70ca703fd2609",
+    "date": "2025-11-01T19:52:13+00:00",
+    "message": "i see no change, want the thinnest borders and make them rounded-sm not",
+    "patch_id": "3e31945fb691913453901d1e6473457df505a506",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css",
+      "src/components/ui/avatar.tsx",
+      "src/components/ui/switch.tsx",
+      "tailwind.config.ts"
+    ]
+  },
+  {
+    "hash": "fc49eae8795588e40582b6413ef991f6644add2f",
+    "date": "2025-11-01T19:49:31+00:00",
+    "message": "okay now there will be no white or black borders. we need only really th",
+    "patch_id": "51ae6897521ee7086c6585c3e9d8aefdd8febb4b",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css"
+    ]
+  },
+  {
+    "hash": "5dee9d2920f1b847839d60670f53cc4bed5caa06",
+    "date": "2025-11-01T19:46:47+00:00",
+    "message": "now lets change upon the aestheic of the website\nno more rounded edges a",
+    "patch_id": "e70ae87866e850dc165f04cccc7f5a8e064a3a74",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css",
+      "src/components/header.tsx",
+      "src/components/ui/avatar.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/switch.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/textarea.tsx",
+      "tailwind.config.ts"
+    ]
+  },
+  {
+    "hash": "98b782d2c533b485446586f341fbee8b5627b656",
+    "date": "2025-11-01T19:42:14+00:00",
+    "message": "now any window or box or button all throughout the website must not have",
+    "patch_id": "d64b31ca2ec76f076c8c4e0f48c2986b4b9ecd23",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css",
+      "src/components/header.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/popover.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/tabs.tsx"
+    ]
+  },
+  {
+    "hash": "227ca47de59f42c821c5fc966035f35e9ded1bc9",
+    "date": "2025-11-01T19:38:25+00:00",
+    "message": "okay now lets fix up some uiux\n\nmake the green dots in dark mode much mo",
+    "patch_id": "cdf0ba72220440231706bc446970daa965fb1846",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css"
+    ]
+  },
+  {
+    "hash": "c336e1c1885d7740e0247037295b61ebb8ecc0eb",
+    "date": "2025-11-01T19:23:25+00:00",
+    "message": "Try fixing this error: `Runtime Error: Error: A <Select.Item /> must hav",
+    "patch_id": "3b60c3fc1d59a089c543dee0f193cf33543db46e",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/admin/page.tsx"
+    ]
+  },
+  {
+    "hash": "03e02422123ecf0cab0eb787c2636653e9062674",
+    "date": "2025-11-01T19:22:19+00:00",
+    "message": "why does it say \"Slot not in DB\" and i cant choose anything",
+    "patch_id": "55e1dea826c885c31610e82a07a5e500fc627bbc",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/admin/page.tsx"
+    ]
+  },
+  {
+    "hash": "8fcadedf0c6d37f40598a3f8f91517415f450d49",
+    "date": "2025-11-01T19:19:15+00:00",
+    "message": "now you can never delete a slot.\na slot always exists.\nnow you can assig",
+    "patch_id": "58e3db35c94de04d79c6d0b29c852cd22de36a8c",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "docs/backend.json",
+      "firestore.rules",
+      "src/app/admin/page.tsx",
+      "src/components/course-registration.tsx",
+      "src/firebase/firestore/admin.ts",
+      "src/firebase/firestore/slots.ts",
+      "src/firebase/firestore/users.ts",
+      "src/lib/types.ts"
+    ]
+  },
+  {
+    "hash": "7017f9b32fd61170e6be4dc013ce6e192fad7454",
+    "date": "2025-11-01T19:10:38+00:00",
+    "message": "now lets make the actual dashboard, right now it has zero function\n\nso t",
+    "patch_id": "8b89cc5e2668ddf40a6160bd77988f0f77df1b21",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/admin/page.tsx",
+      "src/firebase/firestore/users.ts",
+      "src/lib/timetable.ts"
+    ]
+  },
+  {
+    "hash": "c0b8925f27ca385722a87d1bac5b9ae1dc44510f",
+    "date": "2025-11-01T17:05:26+00:00",
+    "message": "okay,\n\ncan i have an admin mode toggler in the navbar. the password is \"",
+    "patch_id": "4e3a3e6f3456b3b554d39b1e25124467f2976926",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "firestore.rules",
+      "package-lock.json",
+      "package.json",
+      "src/app/admin/page.tsx",
+      "src/app/layout.tsx",
+      "src/components/header.tsx",
+      "src/context/AdminProvider.tsx",
+      "src/firebase/firestore/admin.ts"
+    ]
+  },
+  {
+    "hash": "d2e29cf27784cf6690184ec343de9ea9ffab2116",
+    "date": "2025-10-31T12:20:48+00:00",
+    "message": "can you make it impossible for signin option to be shown once signed in.",
+    "patch_id": "e85fd2ed16923acb612d45b71b9d48d410a59190",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/signup/page.tsx"
+    ]
+  },
+  {
+    "hash": "07941040bdd1a1dfb89219bd1e4a95ba62539331",
+    "date": "2025-10-31T12:17:01+00:00",
+    "message": "okay not thin, normal",
+    "patch_id": "4af40aca7bdad41b9aee8415e6caf615446ec960",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/layout.tsx"
+    ]
+  },
+  {
+    "hash": "b75f93abdfd096cbee48548a747f51f13c154360",
+    "date": "2025-10-31T12:16:23+00:00",
+    "message": "now i want the entire website all around to use montserrat thin",
+    "patch_id": "65fecd1f65b7e60d1dcc1ee95f2d969f6b22545a",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/layout.tsx"
+    ]
+  },
+  {
+    "hash": "e24607085eb7c1939bddbbad41b2282e4fde8bd0",
+    "date": "2025-10-31T11:56:11+00:00",
+    "message": "i want an animated bg to every page like a rotating masssive icosahedron",
+    "patch_id": "c28f81c60104204f6158a3cd96bc02f5c06e04c0",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css",
+      "src/app/layout.tsx",
+      "src/components/animated-background.tsx"
+    ]
+  },
+  {
+    "hash": "7d8da4b6dd51aa15e5cbc2702bca34f5b2c7964b",
+    "date": "2025-10-31T11:54:35+00:00",
+    "message": "why do i still see the signin page once im signedin",
+    "patch_id": "f893fa0f23a91b1a1b9b9d05924e0a69d55177cb",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/login/page.tsx",
+      "src/app/my-booked-slots/page.tsx",
+      "src/components/course-registration.tsx",
+      "src/firebase/auth/use-user.tsx"
+    ]
+  },
+  {
+    "hash": "2e8f893c48d823da29bc0b63d6b5ab39e28d675c",
+    "date": "2025-10-31T11:51:21+00:00",
+    "message": "i just signedin thru google but theres nothing behind it",
+    "patch_id": "dbf97240656acf2605a3281b1a0181154933fc8b",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "firestore.rules",
+      "src/app/login/page.tsx",
+      "src/firebase/firestore/users.ts"
+    ]
+  },
+  {
+    "hash": "979d3370dbd7ecc30877d7532092dc7a85a1d51b",
+    "date": "2025-10-31T11:49:39+00:00",
+    "message": "go ahead",
+    "patch_id": "809d82519a6ef390048ac93b18dcbfc446f7906a",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "firestore.rules"
+    ]
+  },
+  {
+    "hash": "ff37196a418104f753131f9207dc4d16547b6b56",
+    "date": "2025-10-31T11:16:08+00:00",
+    "message": "go ahead. continue.",
+    "patch_id": "868013aebb3e33f3291db3c259bc63f2d6b4d909",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "package-lock.json",
+      "package.json",
+      "src/app/globals.css",
+      "src/app/login/page.tsx",
+      "src/app/signup/page.tsx",
+      "src/components/course-registration.tsx",
+      "src/components/header.tsx",
+      "src/firebase/auth/use-user.tsx",
+      "src/firebase/firestore/users.ts",
+      "src/lib/types.ts"
+    ]
+  },
+  {
+    "hash": "a4d5075dde61d0939d03b076c69292c36718f8da",
+    "date": "2025-10-31T11:14:06+00:00",
+    "message": "Try fixing this error: `Build Error: Module not found: Can't resolve '@/",
+    "patch_id": "251c6a44f54e8eb94ec654c9130572f54bbcb97d",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/firebase/auth/use-user.tsx"
+    ]
+  },
+  {
+    "hash": "3f04a2ccb0f008617c704c596bbb7db038cc0040",
+    "date": "2025-10-31T11:13:00+00:00",
+    "message": "continue",
+    "patch_id": "e97db1570c0ca29a2b30a38fbd539f3a19228b50",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "package-lock.json",
+      "package.json",
+      "src/app/layout.tsx",
+      "src/firebase/auth/use-user.tsx",
+      "src/firebase/client-provider.tsx",
+      "src/firebase/config.ts",
+      "src/firebase/firestore/users.ts",
+      "src/firebase/index.ts",
+      "src/firebase/provider.tsx"
+    ]
+  },
+  {
+    "hash": "4ac8fa215b438296db83eb5b16bdb8c1d5efb564",
+    "date": "2025-10-31T10:51:08+00:00",
+    "message": "make it longer and heavy blur transparent bg",
+    "patch_id": "745b785a873004cff9691de18154f7b088e446db",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "bbff4ee784218a0c7e9608385e77bc21dfb28d88",
+    "date": "2025-10-31T10:50:00+00:00",
+    "message": "make a distinct proper navbar",
+    "patch_id": "c86f92c809db4e4d7905ef1e3e4e86a3fd690b52",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/layout.tsx",
+      "src/components/course-registration.tsx",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "ba46589732c29981410934f91c5ba8890c526a53",
+    "date": "2025-10-31T10:48:13+00:00",
+    "message": "make the green like 10% transparency",
+    "patch_id": "106aabe238352b058d1b03748878afbcf4944952",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css"
+    ]
+  },
+  {
+    "hash": "48cdefb3cbc0085672c6709a7d324b50de4ef550",
+    "date": "2025-10-31T10:45:33+00:00",
+    "message": "i need a slower animation and a much more transparent green and a predom",
+    "patch_id": "868e584f812a70013e8b176fd8dc9dc30201fa13",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css"
+    ]
+  },
+  {
+    "hash": "a2a459af0e48ad1cba108db32d7cbbf897ce19ec",
+    "date": "2025-10-31T10:44:16+00:00",
+    "message": "i want it to be totally black and some of that green",
+    "patch_id": "ffdf99102af115b13ab7b071fbc357457394e408",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css"
+    ]
+  },
+  {
+    "hash": "5b8bbd2aff24a0b5acb81eac0a53d3d85eaedb0c",
+    "date": "2025-10-31T10:43:01+00:00",
+    "message": "i want an animated bg to every page. very subtle tho",
+    "patch_id": "6ca480dba87740e19e76a2610177cd2056d60d7c",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/globals.css",
+      "src/app/layout.tsx"
+    ]
+  },
+  {
+    "hash": "c9074ac4e7d49bb32ee4ce896cc5d32cc83b5a50",
+    "date": "2025-10-31T10:41:52+00:00",
+    "message": "i want the font montserrat used all around",
+    "patch_id": "fc14430fed33e5d986cfbd95301ff816ffd49354",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/layout.tsx"
+    ]
+  },
+  {
+    "hash": "8166f681e8079362092a01b01be5d0921ee57fb5",
+    "date": "2025-10-31T09:18:28+00:00",
+    "message": "okay start w a totally new nextjs app",
+    "patch_id": "56de38131a87caf7e16e5b7392e91a3c5fa79dd0",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "README.md",
+      "package-lock.json",
+      "package.json",
+      "src/app/globals.css",
+      "src/app/layout.tsx",
+      "src/app/page.tsx",
+      "tailwind.config.ts"
+    ]
+  }
+]

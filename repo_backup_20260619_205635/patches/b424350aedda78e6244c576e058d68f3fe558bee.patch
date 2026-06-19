@@ -1,0 +1,113 @@
+commit b424350aedda78e6244c576e058d68f3fe558bee
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sat Nov 1 20:00:02 2025 +0000
+
+    error persists
+    
+    i repeat
+    
+    all borders in the entire codebase must be a
+
+diff --git a/src/app/globals.css b/src/app/globals.css
+index f9e1f07..e6d5ffe 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -31,7 +31,7 @@
+     --destructive-foreground: 210 40% 98%;
+ 
+     --border: 240 3.7% 15.9%;
+-    --input: 224 15% 15%;
++    --input: 240 3.7% 15.9%;
+     --ring: 142 76% 46%;
+ 
+     --radius: 0.2rem;
+@@ -65,7 +65,7 @@
+     --destructive-foreground: 210 40% 98%;
+ 
+     --border: 240 3.7% 15.9%;
+-    --input: hsla(224 15% 15% / 0.5);
++    --input: 240 3.7% 15.9%;
+     --ring: 142 76% 46%;
+   }
+ 
+@@ -97,7 +97,7 @@
+     --destructive-foreground: 210 40% 98%;
+ 
+     --border: 240 5.9% 90%;
+-    --input: hsla(0 0% 92% / 0.5);
++    --input: 240 5.9% 90%;
+     --ring: 142 76% 36%;
+   }
+ }
+@@ -111,12 +111,12 @@
+   }
+ 
+   .dark body {
+-    background-image: radial-gradient(hsl(var(--accent) / 0.35) 1px, transparent 1px);
++    background-image: radial-gradient(hsl(var(--accent) / 0.5) 1px, transparent 1px);
+     background-size: 32px 32px;
+   }
+   
+   html.light body {
+-    background-image: radial-gradient(hsl(var(--primary) / 0.25) 1px, transparent 1px);
++    background-image: radial-gradient(hsl(var(--primary) / 0.35) 1px, transparent 1px);
+     background-size: 32px 32px;
+   }
+ }
+@@ -124,7 +124,7 @@
+ /* Glassmorphism styles */
+ @layer components {
+   .glass-effect {
+-    @apply bg-card backdrop-blur-lg border shadow-lg rounded-sm;
++    @apply bg-card/50 backdrop-blur-lg border shadow-lg rounded-sm;
+     box-shadow: 0 0 20px 0 hsla(var(--primary) / 0.3);
+   }
+ 
+@@ -138,7 +138,7 @@
+   }
+ 
+   .button, .input, .textarea, .select-trigger {
+-    @apply glass-effect bg-transparent rounded-sm;
++    @apply glass-effect bg-transparent border-border;
+   }
+ 
+   .button:hover:not(:disabled) {
+diff --git a/src/components/ui/input.tsx b/src/components/ui/input.tsx
+index 213b18f..b3cb708 100644
+--- a/src/components/ui/input.tsx
++++ b/src/components/ui/input.tsx
+@@ -8,7 +8,7 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
+       <input
+         type={type}
+         className={cn(
+-          "input flex h-10 w-full border border-input px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
++          "input flex h-10 w-full px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+           className
+         )}
+         ref={ref}
+diff --git a/src/components/ui/select.tsx b/src/components/ui/select.tsx
+index d03776a..c19c89e 100644
+--- a/src/components/ui/select.tsx
++++ b/src/components/ui/select.tsx
+@@ -19,7 +19,7 @@ const SelectTrigger = React.forwardRef<
+   <SelectPrimitive.Trigger
+     ref={ref}
+     className={cn(
+-      "select-trigger flex h-10 w-full items-center justify-between border-input px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
++      "select-trigger flex h-10 w-full items-center justify-between px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+       className
+     )}
+     {...props}
+diff --git a/src/components/ui/textarea.tsx b/src/components/ui/textarea.tsx
+index c7a19bb..65d2dce 100644
+--- a/src/components/ui/textarea.tsx
++++ b/src/components/ui/textarea.tsx
+@@ -7,7 +7,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentProps<'tex
+     return (
+       <textarea
+         className={cn(
+-          'flex min-h-[80px] w-full border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
++          'textarea flex min-h-[80px] w-full bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+           className
+         )}
+         ref={ref}

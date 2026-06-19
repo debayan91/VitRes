@@ -1,0 +1,1010 @@
+[
+  {
+    "commit_message": "force rebuild",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "3723209911682609c72215729b420d756239d8b7",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Hide Login UI for authenticated users",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "c3b5e03c367798ef2fb0ac5a58681442195ebf4d",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Apply Montserrat typography weight globally",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "39ef8f7eb1819ecd34e1958997a7bda5ab19d5bc",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Debug and repair critical Auth routing failures",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "3816bef845d1ca5c15d003aad32fd0e5269d2a93",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Fix session persistence and middleware checks",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "3fd874e48084bad100f240748114aa3d91a1030d",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Sync booking transactions with Firestore",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "7a33b65f8b095567b063eb3ac5b0ac7d548623fe",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Configure dynamic logo switching for themes",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "4ccf9c57553fca9a08d7e1a6d6ea75c3d50f0b1b",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Optimize light mode palette for readability",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "62b4d55477b0c01544a6806f31ed6b391b9e9d1d",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Style status indicators with green accents",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "1f2bdf2a4faa0a5971b0470e9688c23295f78029",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Improve accessibility through color contrast",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "f8741fb0dcd57e50c4ba60681cd3037f3d060c04",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Optimize background for static professional aesthetic",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "52b7d91f5094b3494789557f2d38eea4d3e31c65",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Integrate 3D icosahedron animation",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "aed7dc270a05d1b593ac4721ee767721bbbd3960",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Add conditional rendering for authenticated routes",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "6f3551cc7f722e8278f16b5e2ef071df24e6b3f9",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Fix post-login redirect and data persistence",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "c95fd64379a2464e9dc3106dc70765af38713eaf",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Enhance state management for user sessions",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "d1b317c793cc131f5c12db8ec478800c5cfdaf38",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Perform project structure and file updates",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "3d48dc92e2a607e3fab603415cd6a162b97390b0",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Configure Firebase environment and SDK",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "a6c0c2d3fad66e5bb261dc7dd6923559c4b7b434",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Implement Firebase Authentication flow",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "b1cd1fefc61f49de135f6ed123860484223b68fd",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Implement additional UI utility components",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "a336c2d351b76e9cddb717e0debc6d89d40ea331",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Resolve module resolution errors for custom aliases",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "12512c32da7e98996fb4262387c7111794fad90e",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Extend slot management logic and error handling",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "2bd2c74919703c296b818d35637c704eb3744816",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Integrate Firebase Free Tier backend",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "ccef3c844412433aa711346dc10d3e0aef8f25a7",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Standardize background to solid dark mode",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "97bc47b544f5e7c8fe66e7b42b1f2c49f82f5b50",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Implement core business logic functions",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "9e01e0a43ea03620eaa1dac00df443d928200eab",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Revert color scheme and extend Navigation height",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "65760debd22921bf24bda33422dcca596e8ee345",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Initialize system documentation and project roles",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "3fcfa716e3887318c97b70d3b9d50ca78e550b4d",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Apply backdrop-filter blur to Navbar",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "01cc917c2784b2e1590f37f252affcc732d257b7",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Implement navigation header component",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "92ba2cc0477468f67142627b0e2314edb337fb92",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Adjust accent color transparency for UI blending",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "d38ad75a8df8f759be04de6ee2a78a3c731b913a",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Refine background animation speed and opacity",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "5d32aef601db8c06ec2f14bdb281171ae2ac825d",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Apply dark theme with green accents",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "ce4b3751bd63d8319c1f9d31480d217df31c81ee",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Implement background animation logic",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "30cabb074e50d57eeed5dfd52e607e4d428283d2",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Configure Montserrat as global application font",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "f46d3b604517e114c2791fc131231871a8675575",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Define core HTML5 document structure",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "19c26f1113c68bcbfe44f2ab53cdccb4a1a0d9c4",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Scaffold fresh Next.js project boilerplate",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "3d10562862fee286aa902aa0da204c0a4a494374",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Setup base Next.js application structure",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "625d2f67927c7d35450ee49f484e405685387bdf",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Initialize project and Firebase configuration",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "57b0264f8159cb15dad745126437c556dc16e776",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Convert uploaded image assets to grayscale",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "eec99f280f2c5a35f4adf52dd15b21965e2421f1",
+    "insertions": 0
+  },
+  {
+    "commit_message": ".We need to remove the current logo from the navbar. Instead use the one",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "4974225fc425ebbd7286ddf0516da4ee0a891a29",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now on clicking the user logo, i see a menu, that has a transparent bg b",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "726bc72f35c467110ef49c10be68262cb8469f7f",
+    "insertions": 0
+  },
+  {
+    "commit_message": "in the navbar top right, I want to see the actual gmail picture of the u",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "9889d3dfa46256ff845c9425d20705177aa97845",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now just for that theme switcher button remove all hover effects border",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "5139b97ab664adfaeab7464d798b9492319ce60b",
+    "insertions": 0
+  },
+  {
+    "commit_message": "go back to what it was",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "11d4e11cbcc1b2b68da6f4a12886ddf353d7dfa4",
+    "insertions": 0
+  },
+  {
+    "commit_message": "the theme switch button cannot look like a button. it needs to rotate--",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "56d8938a215fc4f2faa7ee665263ecef2d2a9596",
+    "insertions": 0
+  },
+  {
+    "commit_message": "including the search one",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "ffefe86e4ecdd0856f46d0f8f2170f479f17489c",
+    "insertions": 0
+  },
+  {
+    "commit_message": "can you remove the shadows behind just the buttons in the 2nd navbar",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "84191478b4990f802f4bd2d46751139b05f86d29",
+    "insertions": 0
+  },
+  {
+    "commit_message": "instead of a search button make a search bar -- we will add fucntion lat",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "46d511b69d52595906259173166b1f5a1cb4507d",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now we need to rename the buttons.",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "72a4f0b9605d9e1f18ee116096a3cb5448a22b2b",
+    "insertions": 0
+  },
+  {
+    "commit_message": "add a 2nd thinner navbar below the current navbar and add  6 buttons",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "7d97534d7be6f9956928ebca65c7486d5e44a158",
+    "insertions": 0
+  },
+  {
+    "commit_message": "in admin mode there must be a button always in the navbar that takes the",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "b3ac344556ca81350065978d6f25c1a3306e48b6",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now add a feature to the admin dashboard that will let the admin add som",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "ddbe63475599dc696155532f6197cf68ba25e45f",
+    "insertions": 0
+  },
+  {
+    "commit_message": "recheck just the entire admin flow route - end to end",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "a56671369595eb54ded66289ea86a62d591dde05",
+    "insertions": 0
+  },
+  {
+    "commit_message": "you messed up somewhere. I am seeing a 404. make sure to recheck everyth",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "ba41ebcf0b4e7c0f361ce5553016b040c303d1b3",
+    "insertions": 0
+  },
+  {
+    "commit_message": "make sure that the admin can get into admin password and no need to sign",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "496cb7ba9b7dfc16190e0ac53bdb9954d7da8a6b",
+    "insertions": 0
+  },
+  {
+    "commit_message": "I cannot see the firestore change",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "94449f6ae5159bcd000824950118fe9a6a779a92",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now in this entire system I need to additional layer of security. So I n",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "b62159f3eef521890a19a91711db1fdba40e9716",
+    "insertions": 0
+  },
+  {
+    "commit_message": "nice finally it works go thry evrything 1 more time",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "1b14d93b104dbb4e0b4f75afa07a4d322f0e0131",
+    "insertions": 0
+  },
+  {
+    "commit_message": "hey can you not use the same query you used foe admin mode why all this",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "4f85c36635a013e15f08f96edd616d135b3f3216",
+    "insertions": 0
+  },
+  {
+    "commit_message": "1/2",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "ec89c33fd881213208c8be5570924d90aa1b7d9a",
+    "insertions": 0
+  },
+  {
+    "commit_message": "1/1",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "f12e7608229ada8ff3f0f0ded7388606b1d5ab2b",
+    "insertions": 0
+  },
+  {
+    "commit_message": "FirebaseError: The query requires an index. You can create it here: http",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "2828521ea6675bb557e9d067596608addaa74b29",
+    "insertions": 0
+  },
+  {
+    "commit_message": "FirebaseError: The query requires an index. You can create it here: http",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "f2a7ac763f746772629fe689b6811316273ad405",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now the thing is when i am in admin mode, i can see what is bookable and",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "29e7a53f2c4b3f788597f9124645e1de8d49943f",
+    "insertions": 0
+  },
+  {
+    "commit_message": "well i still cannot see the bookable slots for a day other than the curr",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "c2236ed993225eeb8c18fe1c775fcf97ef4a554c",
+    "insertions": 0
+  },
+  {
+    "commit_message": "recheck everything",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "7121d6d0d210d847d2adbb241e94133f5f9675e8",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now in cms view i see one more wrong thing the l1 a2 and all of that are",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "965e1aa0053063bcfbf51c01824dacbbf547db43",
+    "insertions": 0
+  },
+  {
+    "commit_message": "at once only one date should look selected the current day can be blue i",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "6b773b9f1496b1e771cd7c932e3f76289213ccc0",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now the main thing",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "ae9ceebf3b31442cfc7f5117a1700413338ca6a9",
+    "insertions": 0
+  },
+  {
+    "commit_message": "can you go thru the backend part and just check if everything is fine in",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "1b02bcc1f488d3ac30e81ad4a3d989c5a90cf4b9",
+    "insertions": 0
+  },
+  {
+    "commit_message": "why do all slots show open in admin view to the rightmost column",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "c9c7261741b7ebec3c0e09a611006f9aca8ca0ac",
+    "insertions": 0
+  },
+  {
+    "commit_message": "one last thing can you let faculties book slots for future days as well",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "3a766b8f1be2dac09cb8a523b45cd6cf759464d0",
+    "insertions": 0
+  },
+  {
+    "commit_message": "make it green",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "598286ac831830f37cb594cfed408f32b0dd5b36",
+    "insertions": 0
+  },
+  {
+    "commit_message": "you see the book logo png to the top left of the navbar",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "301f7383425228666a6f5bc2ea9bc37428c28490",
+    "insertions": 0
+  },
+  {
+    "commit_message": "what happened",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "3573220067ec5b5e1e9f8937be46d940e7419911",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Module not found: Can't resolve '@/firebase/firestore/schedule-managemen",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "e4e7fbad27c1deb7be3fcdd5697aa66a310d6a45",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Console Error",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "eac01a35924eb80d2b83b1b0b0649c5e32eb5351",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Console Error",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "a6fd13165f5a40bc87cb7e3ea7ad87597e07cf0f",
+    "insertions": 0
+  },
+  {
+    "commit_message": "okay so i am in the admin page and i clicked on generate and it said ins",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "b5b36539dd8c059a9aa024289f266ec46dc460f8",
+    "insertions": 0
+  },
+  {
+    "commit_message": "new",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "6c22348e754cab6ca5c2f2a7a9096d7416b21dee",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Try fixing this error: `Runtime Error: Error: Module not found: Can't re",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "bdec99da880f0a9199d0f9188b05df7aa019a1af",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Try fixing this error: `Build Error: Module not found: Can't resolve 're",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "56a809e14498d3038f8d0a0320de6b321846bd4e",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Try fixing this error: `Build Error: Module not found: Can't resolve '@r",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "76e068c5e6d3830e82dc67b3b42d92175bcd2f16",
+    "insertions": 0
+  },
+  {
+    "commit_message": "This is a crucial clarification, and it completely changes the backend a",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "0991d6ba445c9ffd7f54f0c19d7da3ff874921fb",
+    "insertions": 0
+  },
+  {
+    "commit_message": "fix 2",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "57d53af0b4b51d0c62e95cbb085ca2dd2a9f1c0a",
+    "insertions": 0
+  },
+  {
+    "commit_message": "in the home page imagine the page is vertically divided into 2 halves.",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "fb4fb3ebc9d7beb41f79974425cbea0de95bf05c",
+    "insertions": 0
+  },
+  {
+    "commit_message": "what if we dont have a dedicated login page at all.",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "b243f2afe4f5fba8c834ac9e26fa0a92050a1501",
+    "insertions": 0
+  },
+  {
+    "commit_message": "error persists",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "b424350aedda78e6244c576e058d68f3fe558bee",
+    "insertions": 0
+  },
+  {
+    "commit_message": "the borders are still black not grey consistent w everything",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "6155f61f4006361b091d871bf1a2f23164884063",
+    "insertions": 0
+  },
+  {
+    "commit_message": "They still dont look correct.",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "5765813201a7a8808bec09bba2ac603d9c538b35",
+    "insertions": 0
+  },
+  {
+    "commit_message": "do you see the admin login button in the navbar????",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "074fefbcc49aed16acbb9b73b0110e52846e9f0a",
+    "insertions": 0
+  },
+  {
+    "commit_message": "i see no change, want the thinnest borders and make them rounded-sm not",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "1d067a8aa5d69aaeb3cee4cdfaa70ca703fd2609",
+    "insertions": 0
+  },
+  {
+    "commit_message": "okay now there will be no white or black borders. we need only really th",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "fc49eae8795588e40582b6413ef991f6644add2f",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now lets change upon the aestheic of the website",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "5dee9d2920f1b847839d60670f53cc4bed5caa06",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now any window or box or button all throughout the website must not have",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "98b782d2c533b485446586f341fbee8b5627b656",
+    "insertions": 0
+  },
+  {
+    "commit_message": "okay now lets fix up some uiux",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "227ca47de59f42c821c5fc966035f35e9ded1bc9",
+    "insertions": 0
+  },
+  {
+    "commit_message": "let me get this clear,",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "91244878de389bb0452f0f46611ebc30dfaa770b",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Slot not in DB --- what does this mean",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "48b17bc13c8b7aaede461833f1cd9475eed70a78",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Try fixing this error: `Runtime Error: Error: A <Select.Item /> must hav",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "c336e1c1885d7740e0247037295b61ebb8ecc0eb",
+    "insertions": 0
+  },
+  {
+    "commit_message": "why does it say \"Slot not in DB\" and i cant choose anything",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "03e02422123ecf0cab0eb787c2636653e9062674",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now you can never delete a slot.",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "8fcadedf0c6d37f40598a3f8f91517415f450d49",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now lets make the actual dashboard, right now it has zero function",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "7017f9b32fd61170e6be4dc013ce6e192fad7454",
+    "insertions": 0
+  },
+  {
+    "commit_message": "this is not working at all.",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "10c36abf4ccfb74bb1ce2e240fa46cb2f0c9775c",
+    "insertions": 0
+  },
+  {
+    "commit_message": "where is the damn dashboard where the admin can control everything and h",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "0064ebd7582fb49e1507d05cc80d90282b885cca",
+    "insertions": 0
+  },
+  {
+    "commit_message": "the activate admin button doesnt take me to the dashboard i want and whe",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "7dfa3ae2a2dd59be327a53afc67de425f625423e",
+    "insertions": 0
+  },
+  {
+    "commit_message": "na like make 2 buttons where there is login now",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "01420505b1d90f33e706f0d2eb16e0bcd3aa364a",
+    "insertions": 0
+  },
+  {
+    "commit_message": "okay,",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "c0b8925f27ca385722a87d1bac5b9ae1dc44510f",
+    "insertions": 0
+  },
+  {
+    "commit_message": "first commit",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "f0b6047aabde6a57517576ea9b64d096fb12bc9f",
+    "insertions": 0
+  },
+  {
+    "commit_message": "can you make it impossible for signin option to be shown once signed in.",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "d2e29cf27784cf6690184ec343de9ea9ffab2116",
+    "insertions": 0
+  },
+  {
+    "commit_message": "okay not thin, normal",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "07941040bdd1a1dfb89219bd1e4a95ba62539331",
+    "insertions": 0
+  },
+  {
+    "commit_message": "now i want the entire website all around to use montserrat thin",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "b75f93abdfd096cbee48548a747f51f13c154360",
+    "insertions": 0
+  },
+  {
+    "commit_message": "the sign in is completely broken. i cant access anything post signin",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "12192b4bbdb50199fdca8ef405fbf4012a62f54b",
+    "insertions": 0
+  },
+  {
+    "commit_message": "im again being asked to log in even when logged in",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "999dce2d63665d28c8c295e747395b7f516d3726",
+    "insertions": 0
+  },
+  {
+    "commit_message": "for every booking that is made - the backend db needs to be upadated and",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "b042c9432e35135aec1e7fc5aef4227d8898aafd",
+    "insertions": 0
+  },
+  {
+    "commit_message": "interchange night mode and light mode logos",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "bf92d6c7be6d7b50be1df515a9c4c5d4aa3a481a",
+    "insertions": 0
+  },
+  {
+    "commit_message": "in light mode they need to be darker",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "7ba4be4b3ef67a5555c7dd86df6edd267a49f58f",
+    "insertions": 0
+  },
+  {
+    "commit_message": "the dots need a lot more space between them and make them a bright green",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "8c6fba9df4428a8c701f29c666e22d67c5c4b9cd",
+    "insertions": 0
+  },
+  {
+    "commit_message": "that is nice but i need some contrast",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "d17cb9ad326b2daaaf7e68766801e7b318cde812",
+    "insertions": 0
+  },
+  {
+    "commit_message": "actually remove that. is there any static bg that looks very professiona",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "edd133dc4b5e78c22d3dcefd248272a09fe95853",
+    "insertions": 0
+  },
+  {
+    "commit_message": "i want an animated bg to every page like a rotating masssive icosahedron",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "e24607085eb7c1939bddbbad41b2282e4fde8bd0",
+    "insertions": 0
+  },
+  {
+    "commit_message": "why do i still see the signin page once im signedin",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "7d8da4b6dd51aa15e5cbc2702bca34f5b2c7964b",
+    "insertions": 0
+  },
+  {
+    "commit_message": "i just signedin thru google but theres nothing behind it",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "2e8f893c48d823da29bc0b63d6b5ab39e28d675c",
+    "insertions": 0
+  },
+  {
+    "commit_message": "go ahead",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "979d3370dbd7ecc30877d7532092dc7a85a1d51b",
+    "insertions": 0
+  },
+  {
+    "commit_message": "File changes",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "4a9fb9de50e59ecde649b33515fe8195e133ce46",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Set up a Firebase project",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "eb9adbc13fe45e0d034fcfd28ba1fb1fa393c8a4",
+    "insertions": 0
+  },
+  {
+    "commit_message": "do all the auth stuff so i can log in and stuff",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "57e4ff8a722044ada49cf321c2324e0a613034c3",
+    "insertions": 0
+  },
+  {
+    "commit_message": "go ahead. continue.",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "ff37196a418104f753131f9207dc4d16547b6b56",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Try fixing this error: `Build Error: Module not found: Can't resolve '@/",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "a4d5075dde61d0939d03b076c69292c36718f8da",
+    "insertions": 0
+  },
+  {
+    "commit_message": "continue",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "3f04a2ccb0f008617c704c596bbb7db038cc0040",
+    "insertions": 0
+  },
+  {
+    "commit_message": "this is the plan just use firebase free tier for everything",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "9702b91820ccaade47b88622b8074ef8aa235bfa",
+    "insertions": 0
+  },
+  {
+    "commit_message": "go back to a fully black or a fully white static bg",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "ceaac0fff4cb8a872abfc34f8070d8731715d4cc",
+    "insertions": 0
+  },
+  {
+    "commit_message": "create all the functions as in the doc",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "34c1a6ed4ddd83f2ce244f29b7a4f1d4aabe7cc3",
+    "insertions": 0
+  },
+  {
+    "commit_message": "go back to the colors that we had and do the rest and a much longer navb",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "b2462172401917355f2e197f3767ab174c19d880",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Project: Faculty Slot Management System",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "815fe0100045b709873ee730eb9d33ea5fd1fb0a",
+    "insertions": 0
+  },
+  {
+    "commit_message": "make it longer and heavy blur transparent bg",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "4ac8fa215b438296db83eb5b16bdb8c1d5efb564",
+    "insertions": 0
+  },
+  {
+    "commit_message": "make a distinct proper navbar",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "bbff4ee784218a0c7e9608385e77bc21dfb28d88",
+    "insertions": 0
+  },
+  {
+    "commit_message": "make the green like 10% transparency",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "ba46589732c29981410934f91c5ba8890c526a53",
+    "insertions": 0
+  },
+  {
+    "commit_message": "i need a slower animation and a much more transparent green and a predom",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "48cdefb3cbc0085672c6709a7d324b50de4ef550",
+    "insertions": 0
+  },
+  {
+    "commit_message": "i want it to be totally black and some of that green",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "a2a459af0e48ad1cba108db32d7cbbf897ce19ec",
+    "insertions": 0
+  },
+  {
+    "commit_message": "i want an animated bg to every page. very subtle tho",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "5b8bbd2aff24a0b5acb81eac0a53d3d85eaedb0c",
+    "insertions": 0
+  },
+  {
+    "commit_message": "i want the font montserrat used all around",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "c9074ac4e7d49bb32ee4ce896cc5d32cc83b5a50",
+    "insertions": 0
+  },
+  {
+    "commit_message": "<!DOCTYPE html>",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "5fca5c0cf8170a58148dcf9b63ec90412ab9ddd3",
+    "insertions": 0
+  },
+  {
+    "commit_message": "okay start w a totally new nextjs app",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "8166f681e8079362092a01b01be5d0921ee57fb5",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Initial prototype",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "9410c1eaca502e6f63cb5685ed7f659019f337c2",
+    "insertions": 0
+  },
+  {
+    "commit_message": "Initialized workspace with Firebase Studio",
+    "deletions": 0,
+    "files_changed": 0,
+    "hash": "eb3bfa13e3f4486da74cc0ad83673ce5d176e3e1",
+    "insertions": 0
+  }
+]

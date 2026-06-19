@@ -1,0 +1,28 @@
+commit 4a9fb9de50e59ecde649b33515fe8195e133ce46
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Fri Oct 31 11:22:33 2025 +0000
+
+    File changes
+
+diff --git a/src/firebase/config.ts b/src/firebase/config.ts
+index 7c96d6f..c252db7 100644
+--- a/src/firebase/config.ts
++++ b/src/firebase/config.ts
+@@ -4,10 +4,11 @@
+ // To change this configuration, update the Google Cloud project
+ // associated with this project.
+ export const firebaseConfig = {
+-  "apiKey": "mock-api-key",
+-  "authDomain": "mock-auth-domain",
+-  "projectId": "mock-project-id",
+-  "storageBucket": "mock-storage-bucket",
+-  "messagingSenderId": "mock-messaging-sender-id",
+-  "appId": "mock-app-id"
++  "projectId": "studio-5664654425-1c128",
++  "appId": "1:159989474305:web:4e1fa5b129d829ca1c4c00",
++  "apiKey": "AIzaSyCfnqLOmGvqsHbjFele4gukHnJI_Qm3Zko",
++  "authDomain": "studio-5664654425-1c128.firebaseapp.com",
++  "measurementId": "",
++  "messagingSenderId": "159989474305",
++  "storageBucket": "studio-5664654425-1c128.appspot.com"
+ };

@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/firebase/config.ts"
+  ],
+  "metadata": {
+    "author_date": "2025-10-31T11:22:33+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-10-31T11:22:33+00:00",
+    "commit_message": "File changes",
+    "hash": "4a9fb9de50e59ecde649b33515fe8195e133ce46",
+    "parent_hashes": [
+      "eb9adbc13fe45e0d034fcfd28ba1fb1fa393c8a4"
+    ]
+  },
+  "patch_id": "2fc7ff04cbcc6993d417eed2ebe9edd368aa5983"
+}

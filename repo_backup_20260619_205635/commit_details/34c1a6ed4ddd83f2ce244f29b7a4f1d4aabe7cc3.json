@@ -1,0 +1,30 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/admin/page.tsx",
+    "src/app/layout.tsx",
+    "src/app/login/page.tsx",
+    "src/app/page.tsx",
+    "src/app/signup/page.tsx",
+    "src/components/course-registration.tsx",
+    "src/lib/mock-data.ts",
+    "src/lib/types.ts"
+  ],
+  "metadata": {
+    "author_date": "2025-10-31T10:58:38+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-10-31T10:58:38+00:00",
+    "commit_message": "create all the functions as in the doc",
+    "hash": "34c1a6ed4ddd83f2ce244f29b7a4f1d4aabe7cc3",
+    "parent_hashes": [
+      "b2462172401917355f2e197f3767ab174c19d880"
+    ]
+  },
+  "patch_id": "1e82c7e915826e8ec8558b13a213d676b25df7c8"
+}

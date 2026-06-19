@@ -1,0 +1,32 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "package-lock.json",
+    "package.json",
+    "src/app/globals.css",
+    "src/app/login/page.tsx",
+    "src/app/signup/page.tsx",
+    "src/components/course-registration.tsx",
+    "src/components/header.tsx",
+    "src/firebase/auth/use-user.tsx",
+    "src/firebase/firestore/users.ts",
+    "src/lib/types.ts"
+  ],
+  "metadata": {
+    "author_date": "2025-10-31T11:16:08+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-10-31T11:16:08+00:00",
+    "commit_message": "go ahead. continue.",
+    "hash": "ff37196a418104f753131f9207dc4d16547b6b56",
+    "parent_hashes": [
+      "a4d5075dde61d0939d03b076c69292c36718f8da"
+    ]
+  },
+  "patch_id": "868013aebb3e33f3291db3c259bc63f2d6b4d909"
+}

@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "public/unnamed.png"
+  ],
+  "metadata": {
+    "author_date": "2025-06-12T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-06-12T16:17:00+05:30",
+    "commit_message": "Scaffold fresh Next.js project boilerplate",
+    "hash": "3d10562862fee286aa902aa0da204c0a4a494374",
+    "parent_hashes": [
+      "625d2f67927c7d35450ee49f484e405685387bdf"
+    ]
+  },
+  "patch_id": "adb28a0e9eaaefdf564a594da0177c46ae1ae687"
+}

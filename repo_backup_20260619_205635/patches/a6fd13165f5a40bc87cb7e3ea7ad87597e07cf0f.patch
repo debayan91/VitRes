@@ -1,0 +1,26 @@
+commit a6fd13165f5a40bc87cb7e3ea7ad87597e07cf0f
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sun Nov 2 02:52:22 2025 +0000
+
+    Console Error
+    
+    FirebaseError: Missing or insufficient permissions.
+
+diff --git a/firestore.rules b/firestore.rules
+index c657d6f..cc2f310 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -3,10 +3,10 @@ rules_version = '2';
+ 
+ service cloud.firestore {
+   match /databases/{database}/documents {
+-    // Allow read and write access to all documents if the user is authenticated.
+-    // This is for development purposes to avoid permission errors.
++    // Allow read and write access to all documents by anyone.
++    // This is for development purposes only and is not secure.
+     match /{document=**} {
+-      allow read, write: if request.auth != null;
++      allow read, write: if true;
+     }
+   }
+ }

@@ -1,0 +1,98 @@
+commit 2e8f893c48d823da29bc0b63d6b5ab39e28d675c
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Fri Oct 31 11:51:21 2025 +0000
+
+    i just signedin thru google but theres nothing behind it
+
+diff --git a/firestore.rules b/firestore.rules
+index 1953711..aa25004 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -4,9 +4,10 @@ rules_version = '2';
+ service cloud.firestore {
+   match /databases/{database}/documents {
+ 
+-    // Allow read/write access to a user's own faculty document
++    // Allow a user to read and create their own faculty document.
++    // Update and delete are disallowed for now to prevent users from changing their role.
+     match /faculties/{userId} {
+-      allow read, create: if request.auth.uid == userId;
++      allow get, create: if request.auth.uid == userId;
+     }
+ 
+     // Slots can be read by any authenticated user.
+diff --git a/src/app/login/page.tsx b/src/app/login/page.tsx
+index 73dd413..00c7aff 100644
+--- a/src/app/login/page.tsx
++++ b/src/app/login/page.tsx
+@@ -22,7 +22,7 @@ import { Label } from "@/components/ui/label";
+ import Link from "next/link";
+ import { useToast } from "@/hooks/use-toast";
+ import { Separator } from "@/components/ui/separator";
+-import { createFacultyProfile } from "@/firebase/firestore/users";
++import { createFacultyProfile, getFacultyProfile } from "@/firebase/firestore/users";
+ 
+ export default function LoginPage() {
+   const auth = useAuth();
+@@ -57,14 +57,17 @@ export default function LoginPage() {
+     try {
+       const result = await signInWithPopup(auth, provider);
+       const user = result.user;
+-      
++
+       // Check if user profile already exists, if not create one
+-      await createFacultyProfile(firestore, user.uid, {
+-        empId: user.uid.slice(0, 8), // simplified empId
+-        name: user.displayName || 'Google User',
+-        email: user.email!,
+-        role: 'faculty',
+-      });
++      const existingProfile = await getFacultyProfile(firestore, user.uid);
++      if (!existingProfile) {
++        await createFacultyProfile(firestore, user.uid, {
++            empId: user.uid.slice(0, 8), // simplified empId
++            name: user.displayName || 'Google User',
++            email: user.email!,
++            role: 'faculty',
++        });
++      }
+       
+       toast({ title: "Signed in with Google" });
+       router.push("/");
+diff --git a/src/firebase/firestore/users.ts b/src/firebase/firestore/users.ts
+index 7a50745..2314c7f 100644
+--- a/src/firebase/firestore/users.ts
++++ b/src/firebase/firestore/users.ts
+@@ -24,22 +24,20 @@ export async function getFacultyProfile(db: Firestore, userId: string): Promise<
+     if (facultySnap.exists()) {
+         return facultySnap.data() as Faculty;
+     } else {
+-        console.log(`No faculty profile found for user ${userId}`);
++        // Return null instead of logging an error, as this is an expected case for new users.
+         return null;
+     }
+ }
+ 
+ export async function createFacultyProfile(db: Firestore, userId: string, data: Omit<Faculty, 'userId'>) {
+     const facultyRef = doc(db, 'faculties', userId);
+-    const facultySnap = await getDoc(facultyRef);
+-
+-    if (!facultySnap.exists()) {
+-        console.log(`Creating faculty profile for user ${userId}`);
+-        await setDoc(facultyRef, {
+-            ...data,
+-            userId,
+-            createdAt: serverTimestamp(),
+-            updatedAt: serverTimestamp(),
+-        }, { merge: true });
+-    }
++    // The user document may not exist yet, so we don't need to check with getDoc first.
++    // setDoc with { merge: true } will create it if it's missing, or update it if it exists.
++    // For this flow, we only expect to be creating.
++    await setDoc(facultyRef, {
++        ...data,
++        userId,
++        createdAt: serverTimestamp(),
++        updatedAt: serverTimestamp(),
++    });
+ }

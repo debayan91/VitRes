@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/layout.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-10-31T12:17:01+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-10-31T12:17:01+00:00",
+    "commit_message": "okay not thin, normal",
+    "hash": "07941040bdd1a1dfb89219bd1e4a95ba62539331",
+    "parent_hashes": [
+      "b75f93abdfd096cbee48548a747f51f13c154360"
+    ]
+  },
+  "patch_id": "4af40aca7bdad41b9aee8415e6caf615446ec960"
+}

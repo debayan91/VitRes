@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/globals.css"
+  ],
+  "metadata": {
+    "author_date": "2025-10-31T10:45:33+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-10-31T10:45:33+00:00",
+    "commit_message": "i need a slower animation and a much more transparent green and a predom",
+    "hash": "48cdefb3cbc0085672c6709a7d324b50de4ef550",
+    "parent_hashes": [
+      "a2a459af0e48ad1cba108db32d7cbbf897ce19ec"
+    ]
+  },
+  "patch_id": "868e584f812a70013e8b176fd8dc9dc30201fa13"
+}

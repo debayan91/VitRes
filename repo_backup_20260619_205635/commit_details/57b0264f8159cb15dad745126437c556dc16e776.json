@@ -1,0 +1,24 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/components/header.tsx",
+    "tailwind.config.ts"
+  ],
+  "metadata": {
+    "author_date": "2025-06-05T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-06-05T16:17:00+05:30",
+    "commit_message": "Initialize project and Firebase configuration",
+    "hash": "57b0264f8159cb15dad745126437c556dc16e776",
+    "parent_hashes": [
+      "eec99f280f2c5a35f4adf52dd15b21965e2421f1"
+    ]
+  },
+  "patch_id": "16711547bdeb28767c3a8b037c3de45d07ad274c"
+}

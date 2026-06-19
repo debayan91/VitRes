@@ -1,0 +1,31 @@
+commit c9c7261741b7ebec3c0e09a611006f9aca8ca0ac
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sun Nov 2 03:30:15 2025 +0000
+
+    why do all slots show open in admin view to the rightmost column
+    and thw
+
+diff --git a/src/components/course-registration.tsx b/src/components/course-registration.tsx
+index 0863ca1..03f00f5 100644
+--- a/src/components/course-registration.tsx
++++ b/src/components/course-registration.tsx
+@@ -71,7 +71,7 @@ export default function CourseRegistration() {
+ 
+   const handleBookSlot = async (slot: Slot) => {
+     if (!faculty || !user) {
+-        toast({ variant: 'destructive', title: 'Error', description: 'You must be logged in to book a slot.' });
++        toast({ variant: 'destructive', title: 'Error', description: 'You must be logged in as a faculty member to book a slot.' });
+         return;
+     }
+     const formattedTime = format(new Date((slot.slot_datetime as any).toDate()), 'p');
+diff --git a/src/firebase/firestore/slot-booking.ts b/src/firebase/firestore/slot-booking.ts
+index 8a54ad2..dd01484 100644
+--- a/src/firebase/firestore/slot-booking.ts
++++ b/src/firebase/firestore/slot-booking.ts
+@@ -69,4 +69,4 @@ export async function cancelBooking(db: Firestore, slotId: string, facultyEmpId:
+ 
+     
+ 
+-    
+\ No newline at end of file
++

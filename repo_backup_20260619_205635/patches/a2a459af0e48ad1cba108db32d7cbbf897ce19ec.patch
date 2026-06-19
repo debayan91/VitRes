@@ -1,0 +1,66 @@
+commit a2a459af0e48ad1cba108db32d7cbbf897ce19ec
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Fri Oct 31 10:44:16 2025 +0000
+
+    i want it to be totally black and some of that green
+
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 2bd69d0..ea59e61 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -4,22 +4,22 @@
+ 
+ @layer base {
+   :root {
+-    --background: 210 10% 9%; /* Near-black */
++    --background: 0 0% 4%; /* Black */
+     --foreground: 210 40% 98%;
+ 
+-    --card: 210 10% 9%;
++    --card: 0 0% 4%;
+     --card-foreground: 210 40% 98%;
+ 
+-    --popover: 210 10% 9%;
++    --popover: 0 0% 4%;
+     --popover-foreground: 210 40% 98%;
+ 
+     --primary: 158 64% 37%; /* Supabase Green */
+     --primary-foreground: 210 40% 98%;
+ 
+-    --secondary: 210 10% 13%;
++    --secondary: 158 84% 9%; /* Dark Green */
+     --secondary-foreground: 210 40% 98%;
+ 
+-    --muted: 210 10% 13%;
++    --muted: 158 84% 9%;
+     --muted-foreground: 210 40% 60%; /* Lighter gray for muted text */
+ 
+     --accent: 158 64% 37%; /* Using green for accent */
+@@ -36,22 +36,22 @@
+   }
+ 
+   .dark {
+-    --background: 210 10% 9%; /* Near-black */
++    --background: 0 0% 4%; /* Black */
+     --foreground: 210 40% 98%;
+ 
+-    --card: 210 10% 9%;
++    --card: 0 0% 4%;
+     --card-foreground: 210 40% 98%;
+ 
+-    --popover: 210 10% 9%;
++    --popover: 0 0% 4%;
+     --popover-foreground: 210 40% 98%;
+ 
+     --primary: 158 64% 37%; /* Supabase Green */
+     --primary-foreground: 210 40% 98%;
+ 
+-    --secondary: 210 10% 13%;
++    --secondary: 158 84% 9%; /* Dark Green */
+     --secondary-foreground: 210 40% 98%;
+ 
+-    --muted: 210 10% 13%;
++    --muted: 158 84% 9%;
+     --muted-foreground: 210 40% 60%; /* Lighter gray for muted text */
+ 
+     --accent: 158 64% 37%; /* Using green for accent */

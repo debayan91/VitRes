@@ -1,0 +1,17 @@
+commit 76e068c5e6d3830e82dc67b3b42d92175bcd2f16
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sun Nov 2 01:12:12 2025 +0000
+
+    Try fixing this error: `Build Error: Module not found: Can't resolve '@r
+
+diff --git a/package.json b/package.json
+index 382f0f4..8fad98c 100644
+--- a/package.json
++++ b/package.json
+@@ -42,4 +42,4 @@
+     "eslint": "^8",
+     "eslint-config-next": "14.2.3"
+   }
+-}
++}
+\ No newline at end of file

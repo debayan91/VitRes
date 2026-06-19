@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/components/dc-meeting-form.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-08-24T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-08-24T16:17:00+05:30",
+    "commit_message": "Style status indicators with green accents",
+    "hash": "1f2bdf2a4faa0a5971b0470e9688c23295f78029",
+    "parent_hashes": [
+      "f8741fb0dcd57e50c4ba60681cd3037f3d060c04"
+    ]
+  },
+  "patch_id": "8c175aa099a2f0f0c9c542e6377b1cde5f7043df"
+}

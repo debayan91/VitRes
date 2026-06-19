@@ -1,0 +1,14 @@
+commit 3d10562862fee286aa902aa0da204c0a4a494374
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Thu Jun 12 16:17:00 2025 +0530
+
+    Scaffold fresh Next.js project boilerplate
+
+diff --git a/public/unnamed.png b/public/unnamed.png
+new file mode 100644
+index 0000000..25cb0c0
+--- /dev/null
++++ b/public/unnamed.png
+@@ -0,0 +1 @@
++[R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7]
+\ No newline at end of file

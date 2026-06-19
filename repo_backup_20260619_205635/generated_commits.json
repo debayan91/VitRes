@@ -1,0 +1,400 @@
+[
+  {
+    "hash": "3fd874e48084bad100f240748114aa3d91a1030d",
+    "date": "2025-08-30T16:17:00+05:30",
+    "message": "Fix session persistence and middleware checks",
+    "patch_id": "d884db587cac4b27eb9564a17799a5a31affff63",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      ".husky/pre-commit",
+      ".prettierrc",
+      "README.md",
+      "components.json",
+      "docs/backend.json",
+      "docs/blueprint.md",
+      "firebase.json",
+      "firestore.indexes.json",
+      "firestore.rules",
+      "functions/package.json",
+      "functions/src/index.ts",
+      "functions/tsconfig.json",
+      "logo.webp",
+      "next.config.ts",
+      "package-lock.json",
+      "package.json",
+      "public/logo.webp",
+      "src/ai/genkit.ts",
+      "src/app/admin/analytics/page.tsx",
+      "src/app/admin/auth/page.tsx",
+      "src/app/admin/page.tsx",
+      "src/app/admin/templates/page.tsx",
+      "src/app/claim-documents/page.tsx",
+      "src/app/claim/page.tsx",
+      "src/app/documents-for-dcm/page.tsx",
+      "src/app/documents/page.tsx",
+      "src/app/globals.css",
+      "src/app/layout.tsx",
+      "src/app/monthly-target/page.tsx",
+      "src/app/my-booked-slots/page.tsx",
+      "src/app/page.tsx",
+      "src/app/slot-booking-for-dcm/page.tsx",
+      "src/app/unauthorized/page.tsx",
+      "src/components/admin-nav.tsx",
+      "src/components/admin-toggler.tsx",
+      "src/components/analytics-charts.tsx",
+      "src/components/auth-form.tsx",
+      "src/components/auth-guard.tsx",
+      "src/components/course-registration.tsx",
+      "src/components/dc-meeting-form.tsx",
+      "src/components/header.tsx",
+      "src/components/login-form.tsx",
+      "src/components/signup-form.tsx",
+      "src/components/theme-provider.tsx",
+      "src/components/theme-toggle.tsx",
+      "src/components/ui/accordion.tsx",
+      "src/components/ui/alert-dialog.tsx",
+      "src/components/ui/alert.tsx",
+      "src/components/ui/avatar.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/calendar.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/carousel.tsx",
+      "src/components/ui/chart.tsx",
+      "src/components/ui/checkbox.tsx",
+      "src/components/ui/collapsible.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/form.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/menubar.tsx",
+      "src/components/ui/popover.tsx",
+      "src/components/ui/progress.tsx",
+      "src/components/ui/radio-group.tsx",
+      "src/components/ui/scroll-area.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/separator.tsx",
+      "src/components/ui/sheet.tsx",
+      "src/components/ui/sidebar.tsx",
+      "src/components/ui/skeleton.tsx",
+      "src/components/ui/slider.tsx",
+      "src/components/ui/switch.tsx",
+      "src/components/ui/table.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/components/ui/toast.tsx",
+      "src/components/ui/toaster.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/config/nav-links.ts",
+      "src/context/AdminProvider.tsx",
+      "src/context/DCSessionProvider.tsx",
+      "src/firebase/auth/use-user.tsx",
+      "src/firebase/client-provider.tsx",
+      "src/firebase/config.ts",
+      "src/firebase/firestore/admin.ts",
+      "src/firebase/firestore/dc-meeting-logs.ts",
+      "src/firebase/firestore/schedule-management.ts",
+      "src/firebase/firestore/seed.ts",
+      "src/firebase/firestore/slot-booking.ts",
+      "src/firebase/firestore/slots.ts",
+      "src/firebase/firestore/template-setup.ts",
+      "src/firebase/firestore/templates.ts",
+      "src/firebase/firestore/user-profiles.ts",
+      "src/firebase/firestore/users.ts",
+      "src/firebase/index.ts",
+      "src/firebase/init.ts",
+      "src/firebase/provider.tsx",
+      "src/hooks/use-mobile.tsx",
+      "src/hooks/use-toast.ts",
+      "src/lib/mock-data.ts",
+      "src/lib/placeholder-images.json",
+      "src/lib/timetable.ts",
+      "src/lib/types.ts",
+      "src/lib/utils.ts",
+      "tailwind.config.ts"
+    ]
+  },
+  {
+    "hash": "4ccf9c57553fca9a08d7e1a6d6ea75c3d50f0b1b",
+    "date": "2025-08-26T16:17:00+05:30",
+    "message": "Configure dynamic logo switching for themes",
+    "patch_id": "549258dee36ba227be39ad02fa2d937545f15907",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/page.tsx",
+      "src/components/auth-guard.tsx"
+    ]
+  },
+  {
+    "hash": "62b4d55477b0c01544a6806f31ed6b391b9e9d1d",
+    "date": "2025-08-26T16:17:00+05:30",
+    "message": "Optimize light mode palette for readability",
+    "patch_id": "c1a61801446ccbf83cd38bd8bb6ecc7d7695c51a",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/dc-meeting-form.tsx"
+    ]
+  },
+  {
+    "hash": "52b7d91f5094b3494789557f2d38eea4d3e31c65",
+    "date": "2025-08-20T16:17:00+05:30",
+    "message": "Optimize background for static professional aesthetic",
+    "patch_id": "89efa293ed53c1473f521fe58ff09b4430bc7641",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "firestore.rules",
+      "src/app/page.tsx",
+      "src/app/slot-booking-for-dcm/page.tsx",
+      "src/components/auth-guard.tsx",
+      "src/components/course-registration.tsx",
+      "src/components/dc-meeting-form.tsx",
+      "src/context/DCSessionProvider.tsx",
+      "src/firebase/firestore/dc-meeting-logs.ts"
+    ]
+  },
+  {
+    "hash": "aed7dc270a05d1b593ac4721ee767721bbbd3960",
+    "date": "2025-08-20T16:17:00+05:30",
+    "message": "Integrate 3D icosahedron animation",
+    "patch_id": "47a06fc8e8407b23abe205bc79af22986e659eb2",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "firestore.rules",
+      "functions/package.json",
+      "functions/src/index.ts",
+      "functions/tsconfig.json",
+      "src/app/admin/auth/page.tsx",
+      "src/app/admin/page.tsx",
+      "src/app/admin/templates/page.tsx",
+      "src/app/claim/page.tsx",
+      "src/app/documents/page.tsx",
+      "src/app/my-booked-slots/page.tsx",
+      "src/app/slot-booking-for-dcm/page.tsx",
+      "src/components/admin-nav.tsx",
+      "src/components/admin-toggler.tsx",
+      "src/components/course-registration.tsx",
+      "src/config/nav-links.ts",
+      "src/context/AdminProvider.tsx",
+      "src/firebase/firestore/schedule-management.ts",
+      "src/firebase/firestore/seed.ts",
+      "src/firebase/firestore/slot-booking.ts",
+      "src/lib/types.ts"
+    ]
+  },
+  {
+    "hash": "6f3551cc7f722e8278f16b5e2ef071df24e6b3f9",
+    "date": "2025-08-15T16:17:00+05:30",
+    "message": "Add conditional rendering for authenticated routes",
+    "patch_id": "193a1d7bc1aed1ff0c7bc620f50a6e9cab1fb2a6",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/layout.tsx",
+      "src/components/admin-toggler.tsx",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "c95fd64379a2464e9dc3106dc70765af38713eaf",
+    "date": "2025-08-15T16:17:00+05:30",
+    "message": "Fix post-login redirect and data persistence",
+    "patch_id": "e986efca983fbdf93d4cbf165eb009ff93dffc50",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "et --hard f213287",
+      "src/components/header.tsx",
+      "src/config/nav-links.ts"
+    ]
+  },
+  {
+    "hash": "a6c0c2d3fad66e5bb261dc7dd6923559c4b7b434",
+    "date": "2025-08-11T16:17:00+05:30",
+    "message": "Configure Firebase environment and SDK",
+    "patch_id": "d68b1e75b3076d6f25e08c83372ca3374c4d6653",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "b1cd1fefc61f49de135f6ed123860484223b68fd",
+    "date": "2025-08-11T16:17:00+05:30",
+    "message": "Implement Firebase Authentication flow",
+    "patch_id": "effb2b2009b499b87b4f6bde4de634cacb76d740",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/favicon.ico",
+      "src/app/page.tsx"
+    ]
+  },
+  {
+    "hash": "a336c2d351b76e9cddb717e0debc6d89d40ea331",
+    "date": "2025-07-23T16:17:00+05:30",
+    "message": "Implement additional UI utility components",
+    "patch_id": "28b9a37b9d5939a49a8dae3b9fa0bcad2ddb67ff",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/icon.svg"
+    ]
+  },
+  {
+    "hash": "ccef3c844412433aa711346dc10d3e0aef8f25a7",
+    "date": "2025-07-22T16:17:00+05:30",
+    "message": "Integrate Firebase Free Tier backend",
+    "patch_id": "96a0d75796a6968bc31ff5272b08ff6b29c01a49",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/icon.svg"
+    ]
+  },
+  {
+    "hash": "9e01e0a43ea03620eaa1dac00df443d928200eab",
+    "date": "2025-07-16T16:17:00+05:30",
+    "message": "Implement core business logic functions",
+    "patch_id": "e5e011897659641150f17fc2fb94d0beef427f8e",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/page.tsx",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "3fcfa716e3887318c97b70d3b9d50ca78e550b4d",
+    "date": "2025-07-10T16:17:00+05:30",
+    "message": "Initialize system documentation and project roles",
+    "patch_id": "adf36910214a1992c1789d784d558d72e3164a12",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "README.md",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "92ba2cc0477468f67142627b0e2314edb337fb92",
+    "date": "2025-06-30T16:17:00+05:30",
+    "message": "Implement navigation header component",
+    "patch_id": "aa0dea29572f980da820c966a3b11e615ce78b46",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      ".firebaserc",
+      "firebase.json",
+      "src/app/slot-booking-for-dcm/page.tsx",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "30cabb074e50d57eeed5dfd52e607e4d428283d2",
+    "date": "2025-06-20T16:17:00+05:30",
+    "message": "Implement background animation logic",
+    "patch_id": "54acb100b5b64dc2a6ace7c9cef9fc8b4f708e72",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/page.tsx",
+      "src/app/slot-booking-for-dcm/page.tsx"
+    ]
+  },
+  {
+    "hash": "f46d3b604517e114c2791fc131231871a8675575",
+    "date": "2025-06-18T16:17:00+05:30",
+    "message": "Configure Montserrat as global application font",
+    "patch_id": "eb69d391bbc7daea19a167bb51b6cc0c92e7f727",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "public/unnamed.png",
+      "src/app/claim-documents/page.tsx",
+      "src/app/documents-for-dcm/page.tsx",
+      "src/app/monthly-target/page.tsx",
+      "src/app/slot-booking-for-dcm/page.tsx",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "57b0264f8159cb15dad745126437c556dc16e776",
+    "date": "2025-06-05T16:17:00+05:30",
+    "message": "Initialize project and Firebase configuration",
+    "patch_id": "16711547bdeb28767c3a8b037c3de45d07ad274c",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/components/header.tsx",
+      "tailwind.config.ts"
+    ]
+  },
+  {
+    "hash": "7d97534d7be6f9956928ebca65c7486d5e44a158",
+    "date": "2025-11-04T15:07:05+00:00",
+    "message": "add a 2nd thinner navbar below the current navbar and add  6 buttons",
+    "patch_id": "2acbe22665354954233b353ac30bed6393191418",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/layout.tsx",
+      "src/components/header.tsx"
+    ]
+  },
+  {
+    "hash": "57d53af0b4b51d0c62e95cbb085ca2dd2a9f1c0a",
+    "date": "2025-11-01T20:17:51+00:00",
+    "message": "fix 2",
+    "patch_id": "3abc739fa22ce361f254aff5f93631c109fb3410",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/page.tsx"
+    ]
+  },
+  {
+    "hash": "34c1a6ed4ddd83f2ce244f29b7a4f1d4aabe7cc3",
+    "date": "2025-10-31T10:58:38+00:00",
+    "message": "create all the functions as in the doc",
+    "patch_id": "1e82c7e915826e8ec8558b13a213d676b25df7c8",
+    "files_changed": 0,
+    "insertions": 0,
+    "deletions": 0,
+    "file_list": [
+      "src/app/admin/page.tsx",
+      "src/app/layout.tsx",
+      "src/app/login/page.tsx",
+      "src/app/page.tsx",
+      "src/app/signup/page.tsx",
+      "src/components/course-registration.tsx",
+      "src/lib/mock-data.ts",
+      "src/lib/types.ts"
+    ]
+  }
+]

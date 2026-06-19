@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/page.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-01T20:17:51+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-01T20:17:51+00:00",
+    "commit_message": "fix 2",
+    "hash": "57d53af0b4b51d0c62e95cbb085ca2dd2a9f1c0a",
+    "parent_hashes": [
+      "fb4fb3ebc9d7beb41f79974425cbea0de95bf05c"
+    ]
+  },
+  "patch_id": "3abc739fa22ce361f254aff5f93631c109fb3410"
+}

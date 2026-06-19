@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/components/header.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-06-29T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-06-29T16:17:00+05:30",
+    "commit_message": "Refine background animation speed and opacity",
+    "hash": "5d32aef601db8c06ec2f14bdb281171ae2ac825d",
+    "parent_hashes": [
+      "ce4b3751bd63d8319c1f9d31480d217df31c81ee"
+    ]
+  },
+  "patch_id": "6351e50d1da1cfdac303ae123d92d5600fa05b29"
+}

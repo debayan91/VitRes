@@ -1,0 +1,657 @@
+commit c0b8925f27ca385722a87d1bac5b9ae1dc44510f
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sat Nov 1 17:05:26 2025 +0000
+
+    okay,
+    
+    can i have an admin mode toggler in the navbar. the password is "
+
+diff --git a/firestore.rules b/firestore.rules
+index a8363e1..ae8f4e3 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -8,25 +8,35 @@ service cloud.firestore {
+       return request.auth.uid == userId;
+     }
+ 
++    // Check for admin role via custom claims.
++    function isAdmin() {
++      return request.auth.token.role == 'admin';
++    }
++
+     // Allow a user to read and create their own faculty document.
+-    // Update and delete are disallowed for now to prevent users from changing their role.
+     match /faculties/{userId} {
+       allow get, create: if isOwner(userId);
++      // Admins can read/write any faculty profile
++      allow read, write: if isAdmin();
+     }
+ 
+     // Slots can be read by any authenticated user.
+     match /slots/{slotId} {
+       allow read: if request.auth != null;
+-      // Allow a user to update a slot only if they are booking it (isBooked: false -> true)
++      
++      // Allow a user to update a slot only if they are booking it
+       allow update: if request.auth != null
+                     && request.resource.data.isBooked == true
+                     && request.resource.data.bookedBy != null
+                     && resource.data.isBooked == false;
++      
++      // Admins have full read/write access to all slots.
++      allow read, write: if isAdmin();
+     }
+ 
+     // Activity logs are for admins, so we restrict access for now.
+     match /activity_logs/{logId} {
+-      allow read, write: if false; // Admin-only access will be added
++      allow read, write: if isAdmin();
+     }
+   }
+ }
+diff --git a/package-lock.json b/package-lock.json
+index 3fc95d7..256ae7f 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -11,11 +11,14 @@
+         "@radix-ui/react-avatar": "^1.0.4",
+         "@radix-ui/react-dropdown-menu": "^2.0.6",
+         "@radix-ui/react-label": "^2.0.2",
++        "@radix-ui/react-select": "^2.0.0",
+         "@radix-ui/react-separator": "^1.0.3",
+         "@radix-ui/react-slot": "^1.0.2",
++        "@radix-ui/react-tabs": "^1.0.4",
+         "@radix-ui/react-toast": "^1.1.5",
+         "class-variance-authority": "^0.7.0",
+         "clsx": "^2.1.1",
++        "date-fns": "^3.6.0",
+         "firebase": "^10.12.2",
+         "lucide-react": "^0.379.0",
+         "next": "15.3.3",
+@@ -1610,6 +1613,12 @@
+       "integrity": "sha512-Vvn3zZrhQZkkBE8LSuW3em98c0FwgO4nxzv6OdSxPKJIEKY2bGbHn+mhGIPerzI4twdxaP8/0+06HBpwf345Lw==",
+       "license": "BSD-3-Clause"
+     },
++    "node_modules/@radix-ui/number": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/@radix-ui/number/-/number-1.1.1.tgz",
++      "integrity": "sha512-MkKCwxlXTgz6CFoJx3pCwn07GKp36+aZyu/u2Ln2VrA5DcdyCZkASEDBTd8x5whTQQL5CiYf4prXKLcgQdv29g==",
++      "license": "MIT"
++    },
+     "node_modules/@radix-ui/primitive": {
+       "version": "1.1.3",
+       "resolved": "https://registry.npmjs.org/@radix-ui/primitive/-/primitive-1.1.3.tgz",
+@@ -2048,6 +2057,49 @@
+         }
+       }
+     },
++    "node_modules/@radix-ui/react-select": {
++      "version": "2.2.6",
++      "resolved": "https://registry.npmjs.org/@radix-ui/react-select/-/react-select-2.2.6.tgz",
++      "integrity": "sha512-I30RydO+bnn2PQztvo25tswPH+wFBjehVGtmagkU78yMdwTwVf12wnAOF+AeP8S2N8xD+5UPbGhkUfPyvT+mwQ==",
++      "license": "MIT",
++      "dependencies": {
++        "@radix-ui/number": "1.1.1",
++        "@radix-ui/primitive": "1.1.3",
++        "@radix-ui/react-collection": "1.1.7",
++        "@radix-ui/react-compose-refs": "1.1.2",
++        "@radix-ui/react-context": "1.1.2",
++        "@radix-ui/react-direction": "1.1.1",
++        "@radix-ui/react-dismissable-layer": "1.1.11",
++        "@radix-ui/react-focus-guards": "1.1.3",
++        "@radix-ui/react-focus-scope": "1.1.7",
++        "@radix-ui/react-id": "1.1.1",
++        "@radix-ui/react-popper": "1.2.8",
++        "@radix-ui/react-portal": "1.1.9",
++        "@radix-ui/react-primitive": "2.1.3",
++        "@radix-ui/react-slot": "1.2.3",
++        "@radix-ui/react-use-callback-ref": "1.1.1",
++        "@radix-ui/react-use-controllable-state": "1.2.2",
++        "@radix-ui/react-use-layout-effect": "1.1.1",
++        "@radix-ui/react-use-previous": "1.1.1",
++        "@radix-ui/react-visually-hidden": "1.2.3",
++        "aria-hidden": "^1.2.4",
++        "react-remove-scroll": "^2.6.3"
++      },
++      "peerDependencies": {
++        "@types/react": "*",
++        "@types/react-dom": "*",
++        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
++        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
++      },
++      "peerDependenciesMeta": {
++        "@types/react": {
++          "optional": true
++        },
++        "@types/react-dom": {
++          "optional": true
++        }
++      }
++    },
+     "node_modules/@radix-ui/react-separator": {
+       "version": "1.1.7",
+       "resolved": "https://registry.npmjs.org/@radix-ui/react-separator/-/react-separator-1.1.7.tgz",
+@@ -2089,6 +2141,36 @@
+         }
+       }
+     },
++    "node_modules/@radix-ui/react-tabs": {
++      "version": "1.1.13",
++      "resolved": "https://registry.npmjs.org/@radix-ui/react-tabs/-/react-tabs-1.1.13.tgz",
++      "integrity": "sha512-7xdcatg7/U+7+Udyoj2zodtI9H/IIopqo+YOIcZOq1nJwXWBZ9p8xiu5llXlekDbZkca79a/fozEYQXIA4sW6A==",
++      "license": "MIT",
++      "dependencies": {
++        "@radix-ui/primitive": "1.1.3",
++        "@radix-ui/react-context": "1.1.2",
++        "@radix-ui/react-direction": "1.1.1",
++        "@radix-ui/react-id": "1.1.1",
++        "@radix-ui/react-presence": "1.1.5",
++        "@radix-ui/react-primitive": "2.1.3",
++        "@radix-ui/react-roving-focus": "1.1.11",
++        "@radix-ui/react-use-controllable-state": "1.2.2"
++      },
++      "peerDependencies": {
++        "@types/react": "*",
++        "@types/react-dom": "*",
++        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
++        "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
++      },
++      "peerDependenciesMeta": {
++        "@types/react": {
++          "optional": true
++        },
++        "@types/react-dom": {
++          "optional": true
++        }
++      }
++    },
+     "node_modules/@radix-ui/react-toast": {
+       "version": "1.2.15",
+       "resolved": "https://registry.npmjs.org/@radix-ui/react-toast/-/react-toast-1.2.15.tgz",
+@@ -2226,6 +2308,21 @@
+         }
+       }
+     },
++    "node_modules/@radix-ui/react-use-previous": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/@radix-ui/react-use-previous/-/react-use-previous-1.1.1.tgz",
++      "integrity": "sha512-2dHfToCj/pzca2Ck724OZ5L0EVrr3eHRNsG/b3xQJLA2hZpVCS99bLAX+hm1IHXDEnzU6by5z/5MIY794/a8NQ==",
++      "license": "MIT",
++      "peerDependencies": {
++        "@types/react": "*",
++        "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc"
++      },
++      "peerDependenciesMeta": {
++        "@types/react": {
++          "optional": true
++        }
++      }
++    },
+     "node_modules/@radix-ui/react-use-rect": {
+       "version": "1.1.1",
+       "resolved": "https://registry.npmjs.org/@radix-ui/react-use-rect/-/react-use-rect-1.1.1.tgz",
+@@ -3563,6 +3660,16 @@
+         "url": "https://github.com/sponsors/ljharb"
+       }
+     },
++    "node_modules/date-fns": {
++      "version": "3.6.0",
++      "resolved": "https://registry.npmjs.org/date-fns/-/date-fns-3.6.0.tgz",
++      "integrity": "sha512-fRHTG8g/Gif+kSh50gaGEdToemgfj74aRX3swtiouboip5JDLAyDE9F11nHMIcvOaXeOC6D7SpNhi7uFyB7Uww==",
++      "license": "MIT",
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/kossnocorp"
++      }
++    },
+     "node_modules/debug": {
+       "version": "4.4.3",
+       "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+diff --git a/package.json b/package.json
+index d7d71e8..ecb2e1c 100644
+--- a/package.json
++++ b/package.json
+@@ -12,12 +12,14 @@
+     "@radix-ui/react-avatar": "^1.0.4",
+     "@radix-ui/react-dropdown-menu": "^2.0.6",
+     "@radix-ui/react-label": "^2.0.2",
++    "@radix-ui/react-select": "^2.0.0",
+     "@radix-ui/react-separator": "^1.0.3",
+     "@radix-ui/react-slot": "^1.0.2",
++    "@radix-ui/react-tabs": "^1.0.4",
+     "@radix-ui/react-toast": "^1.1.5",
+     "class-variance-authority": "^0.7.0",
+     "clsx": "^2.1.1",
+-
++    "date-fns": "^3.6.0",
+     "firebase": "^10.12.2",
+     "lucide-react": "^0.379.0",
+     "next": "15.3.3",
+diff --git a/src/app/admin/page.tsx b/src/app/admin/page.tsx
+index 2fc2f6e..2813cec 100644
+--- a/src/app/admin/page.tsx
++++ b/src/app/admin/page.tsx
+@@ -1,16 +1,216 @@
+-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
++'use client';
++
++import { useEffect, useMemo, useState } from 'react';
++import { useRouter } from 'next/navigation';
++import { useAdmin } from '@/context/AdminProvider';
++import { useFirestore, useUser } from '@/firebase';
++import { useCollection } from 'react-firebase-hooks/firestore';
++import { collection, doc, getDocs } from 'firebase/firestore';
++import type { Faculty, Slot } from '@/lib/types';
++import {
++  Card,
++  CardContent,
++  CardDescription,
++  CardHeader,
++  CardTitle,
++} from '@/components/ui/card';
++import { Loader2, Trash2, UserX, UserPlus } from 'lucide-react';
++import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
++import {
++  Select,
++  SelectContent,
++  SelectItem,
++  SelectTrigger,
++  SelectValue,
++} from '@/components/ui/select';
++import { Button } from '@/components/ui/button';
++import { useToast } from '@/hooks/use-toast';
++import { releaseSlot, deleteSlot, assignSlot } from '@/firebase/firestore/admin';
++import { format } from 'date-fns';
++
++export default function AdminDashboardPage() {
++  const router = useRouter();
++  const { isAdmin, loading: adminLoading } = useAdmin();
++  const { user, loading: userLoading } = useUser();
++  const firestore = useFirestore();
++  const { toast } = useToast();
++
++  const [slotsData, slotsLoading] = useCollection(
++    collection(firestore, 'slots')
++  );
++  const [faculties, setFaculties] = useState<Faculty[]>([]);
++  const [facultiesLoading, setFacultiesLoading] = useState(true);
++
++  useEffect(() => {
++    if (!adminLoading && !isAdmin) {
++      router.push('/');
++    }
++  }, [isAdmin, adminLoading, router]);
++
++  useEffect(() => {
++    async function fetchFaculties() {
++      if (!firestore) return;
++      setFacultiesLoading(true);
++      const facultySnapshot = await getDocs(collection(firestore, 'faculties'));
++      const facultyList = facultySnapshot.docs.map(
++        (doc) => ({ id: doc.id, ...doc.data() } as Faculty)
++      );
++      setFaculties(facultyList);
++      setFacultiesLoading(false);
++    }
++    fetchFaculties();
++  }, [firestore]);
++
++  const allSlots: Slot[] = useMemo(
++    () =>
++      slotsData
++        ? (slotsData.docs.map((doc) => ({
++            id: doc.id,
++            ...doc.data(),
++          })) as Slot[])
++        : [],
++    [slotsData]
++  );
++
++  const facultyMap = useMemo(() => {
++    const map = new Map<string, string>();
++    faculties.forEach((f) => map.set(f.empId, f.name));
++    return map;
++  }, [faculties]);
++
++  const slotsByDay = useMemo(() => {
++    const groups: Record<string, Slot[]> = {};
++    allSlots.forEach((slot) => {
++      try {
++        const day = format(new Date(slot.slotDatetime), 'yyyy-MM-dd');
++        if (!groups[day]) {
++          groups[day] = [];
++        }
++        groups[day].push(slot);
++      } catch (e) {
++        console.error(`Invalid date for slot ${slot.id}: ${slot.slotDatetime}`);
++      }
++    });
++     // Sort slots within each day
++     for (const day in groups) {
++      groups[day].sort((a, b) => new Date(a.slotDatetime).getTime() - new Date(b.slotDatetime).getTime());
++    }
++    return groups;
++  }, [allSlots]);
++
++  const sortedDays = useMemo(
++    () => Object.keys(slotsByDay).sort(),
++    [slotsByDay]
++  );
++    
++  const loading = userLoading || adminLoading || slotsLoading || facultiesLoading;
++
++  if (loading) {
++    return (
++      <div className="flex items-center justify-center h-screen -mt-24">
++        <Loader2 className="h-12 w-12 animate-spin text-primary" />
++      </div>
++    );
++  }
++
++  if (!isAdmin) {
++    return null; // Or a more explicit access denied message
++  }
++
++  const handleAction = async (
++    action: 'release' | 'delete' | 'assign',
++    slotId: string,
++    facultyEmpId?: string
++  ) => {
++    const confirmAction = confirm(`Are you sure you want to ${action} this slot?`);
++    if (!confirmAction) return;
++
++    try {
++      if (action === 'release') {
++        await releaseSlot(firestore, slotId);
++        toast({ title: 'Slot Released', description: 'The slot is now available.' });
++      } else if (action === 'delete') {
++        await deleteSlot(firestore, slotId);
++        toast({ title: 'Slot Deleted', description: 'The slot has been permanently removed.' });
++      } else if (action === 'assign' && facultyEmpId) {
++        await assignSlot(firestore, slotId, facultyEmpId);
++        toast({ title: 'Slot Assigned', description: 'The slot has been assigned to the selected faculty.' });
++      }
++    } catch (error: any) {
++      toast({ variant: 'destructive', title: `Error: ${action}`, description: error.message });
++    }
++  };
++
+ 
+-export default function AdminPage() {
+   return (
+-    <div className="flex justify-center items-center h-screen">
+-      <Card className="w-full max-w-md">
++    <div className="container mx-auto p-4 md:p-8">
++      <Card>
+         <CardHeader>
+-          <CardTitle className="text-center">Admin Dashboard</CardTitle>
++          <CardTitle>Admin Dashboard</CardTitle>
++          <CardDescription>
++            Manage all course slots from here. You have full control.
++          </CardDescription>
+         </CardHeader>
+         <CardContent>
+-          <p className="text-center text-muted-foreground">
+-            Admin functionality will be implemented here.
+-          </p>
++          {sortedDays.length > 0 ? (
++          <Tabs defaultValue={sortedDays[0]} className="w-full">
++            <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
++              {sortedDays.map((day) => (
++                <TabsTrigger key={day} value={day}>
++                  {format(new Date(day), 'EEE, MMM d')}
++                </TabsTrigger>
++              ))}
++            </TabsList>
++            {sortedDays.map((day) => (
++              <TabsContent key={day} value={day}>
++                <div className="space-y-4 mt-4">
++                  {slotsByDay[day].map((slot) => (
++                    <div key={slot.id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border rounded-lg">
++                      <div className="mb-4 sm:mb-0">
++                        <p className="font-semibold text-lg">
++                          {format(new Date(slot.slotDatetime), 'h:mm a')}
++                        </p>
++                        <p className="text-sm text-muted-foreground">
++                            Course ID: {slot.courseId || 'N/A'}
++                        </p>
++                        <p className={`text-sm font-medium ${slot.isBooked ? 'text-destructive' : 'text-primary'}`}>
++                          {slot.isBooked
++                            ? `Booked by: ${facultyMap.get(slot.bookedBy!) || 'Unknown'}`
++                            : 'Available'}
++                        </p>
++                      </div>
++                      <div className="flex flex-wrap gap-2 w-full sm:w-auto">
++                        {slot.isBooked && (
++                           <Button variant="outline" size="sm" onClick={() => handleAction('release', slot.id)} title="Release Slot">
++                            <UserX className="mr-2 h-4 w-4" /> Release
++                          </Button>
++                        )}
++                        {!slot.isBooked && (
++                           <Select onValueChange={(empId) => handleAction('assign', slot.id, empId)}>
++                            <SelectTrigger className="w-full sm:w-[180px] h-9 text-xs">
++                                <UserPlus className="mr-2 h-4 w-4" />
++                                <SelectValue placeholder="Assign to..." />
++                            </SelectTrigger>
++                            <SelectContent>
++                                {faculties.map(faculty => (
++                                <SelectItem key={faculty.id} value={faculty.empId}>{faculty.name}</SelectItem>
++                                ))}
++                            </SelectContent>
++                            </Select>
++                        )}
++                         <Button variant="destructive" size="sm" onClick={() => handleAction('delete', slot.id)} title="Delete Slot">
++                           <Trash2 className="mr-2 h-4 w-4" /> Delete
++                        </Button>
++                      </div>
++                    </div>
++                  ))}
++                </div>
++              </TabsContent>
++            ))}
++          </Tabs>
++          ) : (
++            <p className="text-center text-muted-foreground py-10">No slots found in the database.</p>
++          )}
+         </CardContent>
+       </Card>
+     </div>
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 27a3d64..d4f970d 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
+ import { cn } from "@/lib/utils";
+ import { Header } from "@/components/header";
+ import { FirebaseClientProvider } from "@/firebase";
++import { AdminProvider } from "@/context/AdminProvider";
+ 
+ const montserrat = Montserrat({
+   subsets: ["latin"],
+@@ -31,9 +32,11 @@ export default function RootLayout({
+           disableTransitionOnChange
+         >
+           <FirebaseClientProvider>
+-            <Header />
+-            {children}
+-            <Toaster />
++            <AdminProvider>
++              <Header />
++              {children}
++              <Toaster />
++            </AdminProvider>
+           </FirebaseClientProvider>
+         </ThemeProvider>
+       </body>
+diff --git a/src/components/header.tsx b/src/components/header.tsx
+index 1effcbd..2ea81b1 100644
+--- a/src/components/header.tsx
++++ b/src/components/header.tsx
+@@ -12,6 +12,7 @@ import {
+   User as UserIcon,
+   LogIn,
+   ShieldCheck,
++  ShieldAlert,
+ } from "lucide-react";
+ import {
+   DropdownMenu,
+@@ -23,16 +24,19 @@ import {
+ } from "./ui/dropdown-menu";
+ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+ import { useToast } from "@/hooks/use-toast";
++import { useAdmin } from "@/context/AdminProvider";
+ 
+ export function Header() {
+   const auth = useAuth();
+   const { user, faculty } = useUser();
+   const router = useRouter();
+   const { toast } = useToast();
++  const { isAdmin, setIsAdmin } = useAdmin();
+ 
+   const handleSignOut = async () => {
+     try {
+       await signOut(auth);
++      setIsAdmin(false); // Clear admin state on sign out
+       toast({ title: "Signed Out", description: "You have been successfully signed out." });
+       router.push("/login");
+     } catch (error: any) {
+@@ -44,6 +48,22 @@ export function Header() {
+     }
+   };
+ 
++  const handleAdminToggle = () => {
++    if (isAdmin) {
++      setIsAdmin(false);
++      toast({ title: "Admin Mode Deactivated" });
++    } else {
++      const pass = prompt("Enter admin password:");
++      if (pass === "password1234") {
++        setIsAdmin(true);
++        toast({ title: "Admin Mode Activated" });
++        router.push("/admin");
++      } else if (pass !== null) {
++        toast({ variant: "destructive", title: "Incorrect Password" });
++      }
++    }
++  };
++
+   const getInitials = (name: string) => {
+     const names = name.split(" ");
+     if (names.length > 1) {
+@@ -94,12 +114,26 @@ export function Header() {
+                   </div>
+                 </DropdownMenuLabel>
+                 <DropdownMenuSeparator />
+-                {faculty?.role === 'admin' && (
++                {isAdmin && (
+                   <DropdownMenuItem onClick={() => router.push('/admin')}>
+                     <ShieldCheck className="mr-2 h-4 w-4" />
+-                    <span>Admin</span>
++                    <span>Admin Dashboard</span>
+                   </DropdownMenuItem>
+                 )}
++                 <DropdownMenuItem onClick={handleAdminToggle}>
++                  {isAdmin ? (
++                    <>
++                      <ShieldAlert className="mr-2 h-4 w-4" />
++                      <span>Deactivate Admin</span>
++                    </>
++                  ) : (
++                    <>
++                      <ShieldCheck className="mr-2 h-4 w-4" />
++                      <span>Activate Admin</span>
++                    </>
++                  )}
++                </DropdownMenuItem>
++                <DropdownMenuSeparator />
+                 <DropdownMenuItem onClick={handleSignOut}>
+                   <LogOut className="mr-2 h-4 w-4" />
+                   <span>Log out</span>
+diff --git a/src/context/AdminProvider.tsx b/src/context/AdminProvider.tsx
+new file mode 100644
+index 0000000..5c3ee7c
+--- /dev/null
++++ b/src/context/AdminProvider.tsx
+@@ -0,0 +1,47 @@
++'use client';
++
++import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
++
++interface AdminContextType {
++  isAdmin: boolean;
++  setIsAdmin: (isAdmin: boolean) => void;
++  loading: boolean;
++}
++
++const AdminContext = createContext<AdminContextType | undefined>(undefined);
++
++export function AdminProvider({ children }: { children: ReactNode }) {
++  const [isAdmin, setIsAdminState] = useState(false);
++  const [loading, setLoading] = useState(true);
++
++  useEffect(() => {
++    // Check session storage for admin status on initial load
++    const storedIsAdmin = sessionStorage.getItem('isAdmin') === 'true';
++    setIsAdminState(storedIsAdmin);
++    setLoading(false);
++  }, []);
++
++  const setIsAdmin = (isAdmin: boolean) => {
++    setIsAdminState(isAdmin);
++    // Persist admin status in session storage
++    if (isAdmin) {
++      sessionStorage.setItem('isAdmin', 'true');
++    } else {
++      sessionStorage.removeItem('isAdmin');
++    }
++  };
++
++  return (
++    <AdminContext.Provider value={{ isAdmin, setIsAdmin, loading }}>
++      {children}
++    </AdminContext.Provider>
++  );
++}
++
++export function useAdmin() {
++  const context = useContext(AdminContext);
++  if (context === undefined) {
++    throw new Error('useAdmin must be used within an AdminProvider');
++  }
++  return context;
++}
+diff --git a/src/firebase/firestore/admin.ts b/src/firebase/firestore/admin.ts
+new file mode 100644
+index 0000000..71ff13d
+--- /dev/null
++++ b/src/firebase/firestore/admin.ts
+@@ -0,0 +1,29 @@
++'use client';
++
++import { doc, updateDoc, serverTimestamp, type Firestore, deleteDoc } from 'firebase/firestore';
++
++// Releases a slot, making it available again
++export async function releaseSlot(db: Firestore, slotId: string) {
++  const slotRef = doc(db, 'slots', slotId);
++  await updateDoc(slotRef, {
++    isBooked: false,
++    bookedBy: null,
++    updatedAt: serverTimestamp(),
++  });
++}
++
++// Deletes a slot document permanently
++export async function deleteSlot(db: Firestore, slotId: string) {
++  const slotRef = doc(db, 'slots', slotId);
++  await deleteDoc(slotRef);
++}
++
++// Assigns a slot to a specific faculty member
++export async function assignSlot(db: Firestore, slotId: string, facultyEmpId: string) {
++  const slotRef = doc(db, 'slots', slotId);
++  await updateDoc(slotRef, {
++    isBooked: true,
++    bookedBy: facultyEmpId,
++    updatedAt: serverTimestamp(),
++  });
++}

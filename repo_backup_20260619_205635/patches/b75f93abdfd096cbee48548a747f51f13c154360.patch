@@ -1,0 +1,38 @@
+commit b75f93abdfd096cbee48548a747f51f13c154360
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Fri Oct 31 12:16:23 2025 +0000
+
+    now i want the entire website all around to use montserrat thin
+
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index e3f2940..8989c3f 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from "next";
+-import { Inter } from "next/font/google";
++import { Montserrat } from "next/font/google";
+ import "./globals.css";
+ import { ThemeProvider } from "@/components/theme-provider";
+ import { Toaster } from "@/components/ui/toaster";
+@@ -7,7 +7,10 @@ import { cn } from "@/lib/utils";
+ import { Header } from "@/components/header";
+ import { FirebaseClientProvider } from "@/firebase";
+ 
+-const inter = Inter({ subsets: ["latin"] });
++const montserrat = Montserrat({
++  subsets: ["latin"],
++  weight: "100",
++});
+ 
+ export const metadata: Metadata = {
+   title: "Faculty Slot Management",
+@@ -21,7 +24,7 @@ export default function RootLayout({
+ }>) {
+   return (
+     <html lang="en" suppressHydrationWarning>
+-      <body className={cn(inter.className)}>
++      <body className={cn(montserrat.className)}>
+         <ThemeProvider
+           attribute="class"
+           defaultTheme="dark"

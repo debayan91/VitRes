@@ -1,0 +1,34 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "docs/backend.json",
+    "firestore.rules",
+    "package-lock.json",
+    "package.json",
+    "src/app/admin/page.tsx",
+    "src/app/my-booked-slots/page.tsx",
+    "src/components/course-registration.tsx",
+    "src/firebase/firestore/admin.ts",
+    "src/firebase/firestore/slots.ts",
+    "src/lib/mock-data.ts",
+    "src/lib/timetable.ts",
+    "src/lib/types.ts"
+  ],
+  "metadata": {
+    "author_date": "2025-11-02T01:11:38+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-02T01:11:38+00:00",
+    "commit_message": "This is a crucial clarification, and it completely changes the backend a",
+    "hash": "0991d6ba445c9ffd7f54f0c19d7da3ff874921fb",
+    "parent_hashes": [
+      "57d53af0b4b51d0c62e95cbb085ca2dd2a9f1c0a"
+    ]
+  },
+  "patch_id": "36367f576476a92855c1797cef075532acb312d1"
+}

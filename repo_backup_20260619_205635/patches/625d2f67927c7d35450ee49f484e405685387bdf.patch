@@ -1,0 +1,10 @@
+commit 625d2f67927c7d35450ee49f484e405685387bdf
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Thu Jun 12 16:17:00 2025 +0530
+
+    Setup base Next.js application structure
+
+diff --git a/unnamed.png b/src/components/ui/unnamed.png
+similarity index 100%
+rename from unnamed.png
+rename to src/components/ui/unnamed.png

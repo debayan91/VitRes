@@ -1,0 +1,26 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "next.config.ts",
+    "package-lock.json",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "metadata": {
+    "author_date": "2025-09-09T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-09-09T16:17:00+05:30",
+    "commit_message": "Debug and repair critical Auth routing failures",
+    "hash": "3816bef845d1ca5c15d003aad32fd0e5269d2a93",
+    "parent_hashes": [
+      "3fd874e48084bad100f240748114aa3d91a1030d"
+    ]
+  },
+  "patch_id": "16e2e7e65ec40782dc3cdbbf74d61ca6f6a2e947"
+}

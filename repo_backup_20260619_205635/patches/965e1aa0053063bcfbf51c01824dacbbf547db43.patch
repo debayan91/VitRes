@@ -1,0 +1,104 @@
+commit 965e1aa0053063bcfbf51c01824dacbbf547db43
+Author: Debayan Dutta <debayan04dutta@gmail.com>
+Date:   Sun Nov 2 04:03:16 2025 +0000
+
+    now in cms view i see one more wrong thing the l1 a2 and all of that are
+
+diff --git a/src/app/admin/page.tsx b/src/app/admin/page.tsx
+index bb8c0ec..442f841 100644
+--- a/src/app/admin/page.tsx
++++ b/src/app/admin/page.tsx
+@@ -281,7 +281,8 @@ export default function AdminDashboardPage() {
+               <Table>
+                 <TableHeader>
+                   <TableRow>
+-                    <TableHead className="w-[100px]">Time</TableHead>
++                    <TableHead className="w-[80px]">Time</TableHead>
++                    <TableHead className="w-[80px]">Code</TableHead>
+                     <TableHead>Course Name</TableHead>
+                     <TableHead>Assigned Faculty</TableHead>
+                     <TableHead>Room</TableHead>
+@@ -294,6 +295,9 @@ export default function AdminDashboardPage() {
+                     <TableRow key={slot.id}>
+                       <TableCell className="font-medium">
+                         {format(new Date((slot.slot_datetime as any).toDate()), 'p')}
++                      </TableCell>
++                       <TableCell className="font-mono text-xs text-muted-foreground">
++                        {slot.slot_code}
+                       </TableCell>
+                       <TableCell>
+                         <EditableCell slotId={slot.id} field="course_name" value={slot.course_name} onSave={handleUpdate} />
+@@ -329,3 +333,4 @@ export default function AdminDashboardPage() {
+     </div>
+   );
+ }
++
+diff --git a/src/firebase/firestore/schedule-management.ts b/src/firebase/firestore/schedule-management.ts
+index fb7318d..973ea64 100644
+--- a/src/firebase/firestore/schedule-management.ts
++++ b/src/firebase/firestore/schedule-management.ts
+@@ -69,7 +69,8 @@ export async function generateScheduleForDate(db: Firestore, date: Date) {
+     const newSlot: Omit<Slot, 'id'> = {
+       slot_datetime: Timestamp.fromDate(slotDateTime),
+       duration_minutes: templateSlot.duration,
+-      course_name: templateSlot.course_name, 
++      slot_code: templateSlot.slot_code,
++      course_name: null, 
+       faculty_name: null,
+       room_number: null,
+       is_bookable: false,
+@@ -125,4 +126,4 @@ export async function updateSlot(db: Firestore, slotId: string, newData: Partial
+   await updateDoc(slotRef, newData);
+ }
+ 
+-    
+\ No newline at end of file
++    
+diff --git a/src/firebase/firestore/template-setup.ts b/src/firebase/firestore/template-setup.ts
+index 973c59f..ff95e8d 100644
+--- a/src/firebase/firestore/template-setup.ts
++++ b/src/firebase/firestore/template-setup.ts
+@@ -46,7 +46,7 @@ export async function seedScheduleTemplates(db: Firestore) {
+         return {
+             startTime: `${String(startTime.getHours()).padStart(2, '0')}:${String(startTime.getMinutes()).padStart(2, '0')}`,
+             duration: duration > 0 ? duration : 50,
+-            course_name: s.code
++            slot_code: s.code
+         }
+     }).sort((a,b) => a.startTime.localeCompare(b.startTime));
+     
+@@ -69,4 +69,4 @@ export async function seedScheduleTemplates(db: Firestore) {
+   return { success: true, message: `Successfully created ${templatesCreated} new schedule templates.` };
+ }
+ 
+-    
+\ No newline at end of file
++    
+diff --git a/src/lib/types.ts b/src/lib/types.ts
+index 2edc47b..46b763e 100644
+--- a/src/lib/types.ts
++++ b/src/lib/types.ts
+@@ -15,7 +15,7 @@ export interface Course {
+ export interface TemplateSlot {
+   startTime: string; // "HH:mm"
+   duration: number; // in minutes
+-  course_name: string;
++  slot_code: string;
+ }
+ 
+ // Represents the template for a whole day
+@@ -30,6 +30,7 @@ export interface Slot {
+   id: string; // The document ID from Firestore
+   slot_datetime: any; // Firestore Timestamp object - use .toDate()
+   duration_minutes: number;
++  slot_code: string;
+   course_name: string | null;
+   faculty_name: string | null;
+   room_number: string | null;
+@@ -38,4 +39,4 @@ export interface Slot {
+   booked_by: string | null; // The faculty's user ID (uid)
+ }
+ 
+-    
+\ No newline at end of file
++

@@ -1,0 +1,31 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "package-lock.json",
+    "package.json",
+    "src/app/globals.css",
+    "src/app/layout.tsx",
+    "src/app/page.tsx",
+    "src/components/course-registration.tsx",
+    "src/components/theme-provider.tsx",
+    "src/components/theme-toggle.tsx",
+    "tailwind.config.ts"
+  ],
+  "metadata": {
+    "author_date": "2025-10-31T09:22:29+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-10-31T09:22:29+00:00",
+    "commit_message": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta",
+    "hash": "5fca5c0cf8170a58148dcf9b63ec90412ab9ddd3",
+    "parent_hashes": [
+      "8166f681e8079362092a01b01be5d0921ee57fb5"
+    ]
+  },
+  "patch_id": "0fb4189a798fd8ef0f3191a048c3d01dc7a16f31"
+}

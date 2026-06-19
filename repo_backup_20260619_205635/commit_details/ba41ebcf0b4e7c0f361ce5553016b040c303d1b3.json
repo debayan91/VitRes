@@ -1,0 +1,24 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/components/auth-guard.tsx",
+    "src/components/header.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-04T14:30:11+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-04T14:30:11+00:00",
+    "commit_message": "you messed up somewhere. I am seeing a 404. make sure to recheck everyth",
+    "hash": "ba41ebcf0b4e7c0f361ce5553016b040c303d1b3",
+    "parent_hashes": [
+      "496cb7ba9b7dfc16190e0ac53bdb9954d7da8a6b"
+    ]
+  },
+  "patch_id": "bdff8fbd84a1d40b9925cfcdeef4773867f5b13a"
+}

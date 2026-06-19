@@ -1,0 +1,29 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/layout.tsx",
+    "src/app/page.tsx",
+    "src/app/signup/page.tsx",
+    "src/components/auth-form.tsx",
+    "src/components/header.tsx",
+    "src/components/login-form.tsx",
+    "src/components/signup-form.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-08-12T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-08-12T16:17:00+05:30",
+    "commit_message": "Enhance state management for user sessions",
+    "hash": "d1b317c793cc131f5c12db8ec478800c5cfdaf38",
+    "parent_hashes": [
+      "3d48dc92e2a607e3fab603415cd6a162b97390b0"
+    ]
+  },
+  "patch_id": "fb9a3d2557ec1f5bc05e89adb0f0dd3909a5a616"
+}

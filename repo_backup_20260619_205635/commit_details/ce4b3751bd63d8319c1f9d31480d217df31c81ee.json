@@ -1,0 +1,23 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/page.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-06-20T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-06-20T16:17:00+05:30",
+    "commit_message": "Apply dark theme with green accents",
+    "hash": "ce4b3751bd63d8319c1f9d31480d217df31c81ee",
+    "parent_hashes": [
+      "30cabb074e50d57eeed5dfd52e607e4d428283d2"
+    ]
+  },
+  "patch_id": "efb9c56b37bf903efda33299fc6cceaeb286ed3f"
+}

@@ -1,0 +1,24 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "firestore.indexes.json",
+    "src/components/course-registration.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-11-02T04:26:35+00:00",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-11-02T04:26:35+00:00",
+    "commit_message": "hey can you not use the same query you used foe admin mode why all this",
+    "hash": "4f85c36635a013e15f08f96edd616d135b3f3216",
+    "parent_hashes": [
+      "ec89c33fd881213208c8be5570924d90aa1b7d9a"
+    ]
+  },
+  "patch_id": "d49aa42fbc5f7ac7b7cc21503fb46340e1c87b0b"
+}

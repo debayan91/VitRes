@@ -1,0 +1,24 @@
+{
+  "diff_stats": {
+    "deletions": 0,
+    "files_changed": 0,
+    "insertions": 0
+  },
+  "file_list": [
+    "src/app/page.tsx",
+    "src/app/slot-booking-for-dcm/page.tsx"
+  ],
+  "metadata": {
+    "author_date": "2025-06-20T16:17:00+05:30",
+    "author_email": "debayan04dutta@gmail.com",
+    "author_name": "Debayan Dutta",
+    "branch_references": [],
+    "commit_date": "2025-06-20T16:17:00+05:30",
+    "commit_message": "Implement background animation logic",
+    "hash": "30cabb074e50d57eeed5dfd52e607e4d428283d2",
+    "parent_hashes": [
+      "f46d3b604517e114c2791fc131231871a8675575"
+    ]
+  },
+  "patch_id": "54acb100b5b64dc2a6ace7c9cef9fc8b4f708e72"
+}
